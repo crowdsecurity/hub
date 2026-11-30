@@ -8,181 +8,181 @@ seclang_rules:
  - Secrule REQUEST_HEADERS:Content-Type "@rx ^application/json" "id:303,phase:1,pass,nolog,noauditlog,ctl:requestBodyProcessor=JSON"
  - Secrule REQUEST_HEADERS:Content-Type "@rx ^text/xml" "id:304,phase:1,pass,nolog,noauditlog,ctl:requestBodyProcessor=XML"
 seclang_files_rules:
- - crs-setup.conf
+ - crs/4.0.0-rc1/crs-setup.conf
  - crs-plugins/*/*-config.conf
  - crs-plugins/*/*-before.conf
- - REQUEST-901-INITIALIZATION.conf
- - REQUEST-905-COMMON-EXCEPTIONS.conf
- - REQUEST-911-METHOD-ENFORCEMENT.conf
- - REQUEST-913-SCANNER-DETECTION.conf
- - REQUEST-920-PROTOCOL-ENFORCEMENT.conf
- - REQUEST-921-PROTOCOL-ATTACK.conf
- - REQUEST-922-MULTIPART-ATTACK.conf
- - REQUEST-930-APPLICATION-ATTACK-LFI.conf
- - REQUEST-931-APPLICATION-ATTACK-RFI.conf
- - REQUEST-932-APPLICATION-ATTACK-RCE.conf
- - REQUEST-933-APPLICATION-ATTACK-PHP.conf
- - REQUEST-934-APPLICATION-ATTACK-GENERIC.conf
- - REQUEST-941-APPLICATION-ATTACK-XSS.conf
- - REQUEST-942-APPLICATION-ATTACK-SQLI.conf
- - REQUEST-943-APPLICATION-ATTACK-SESSION-FIXATION.conf
- - REQUEST-944-APPLICATION-ATTACK-JAVA.conf
- - REQUEST-949-BLOCKING-EVALUATION.conf
- - RESPONSE-950-DATA-LEAKAGES.conf
- - RESPONSE-951-DATA-LEAKAGES-SQL.conf
- - RESPONSE-952-DATA-LEAKAGES-JAVA.conf
- - RESPONSE-953-DATA-LEAKAGES-PHP.conf
- - RESPONSE-954-DATA-LEAKAGES-IIS.conf
- - RESPONSE-955-WEB-SHELLS.conf
- - RESPONSE-959-BLOCKING-EVALUATION.conf
- - RESPONSE-980-CORRELATION.conf
+ - crs/4.0.0-rc1/REQUEST-901-INITIALIZATION.conf
+ - crs/4.0.0-rc1/REQUEST-905-COMMON-EXCEPTIONS.conf
+ - crs/4.0.0-rc1/REQUEST-911-METHOD-ENFORCEMENT.conf
+ - crs/4.0.0-rc1/REQUEST-913-SCANNER-DETECTION.conf
+ - crs/4.0.0-rc1/REQUEST-920-PROTOCOL-ENFORCEMENT.conf
+ - crs/4.0.0-rc1/REQUEST-921-PROTOCOL-ATTACK.conf
+ - crs/4.0.0-rc1/REQUEST-922-MULTIPART-ATTACK.conf
+ - crs/4.0.0-rc1/REQUEST-930-APPLICATION-ATTACK-LFI.conf
+ - crs/4.0.0-rc1/REQUEST-931-APPLICATION-ATTACK-RFI.conf
+ - crs/4.0.0-rc1/REQUEST-932-APPLICATION-ATTACK-RCE.conf
+ - crs/4.0.0-rc1/REQUEST-933-APPLICATION-ATTACK-PHP.conf
+ - crs/4.0.0-rc1/REQUEST-934-APPLICATION-ATTACK-GENERIC.conf
+ - crs/4.0.0-rc1/REQUEST-941-APPLICATION-ATTACK-XSS.conf
+ - crs/4.0.0-rc1/REQUEST-942-APPLICATION-ATTACK-SQLI.conf
+ - crs/4.0.0-rc1/REQUEST-943-APPLICATION-ATTACK-SESSION-FIXATION.conf
+ - crs/4.0.0-rc1/REQUEST-944-APPLICATION-ATTACK-JAVA.conf
+ - crs/4.0.0-rc1/REQUEST-949-BLOCKING-EVALUATION.conf
+ - crs/4.0.0-rc1/RESPONSE-950-DATA-LEAKAGES.conf
+ - crs/4.0.0-rc1/RESPONSE-951-DATA-LEAKAGES-SQL.conf
+ - crs/4.0.0-rc1/RESPONSE-952-DATA-LEAKAGES-JAVA.conf
+ - crs/4.0.0-rc1/RESPONSE-953-DATA-LEAKAGES-PHP.conf
+ - crs/4.0.0-rc1/RESPONSE-954-DATA-LEAKAGES-IIS.conf
+ - crs/4.0.0-rc1/RESPONSE-955-WEB-SHELLS.conf
+ - crs/4.0.0-rc1/RESPONSE-959-BLOCKING-EVALUATION.conf
+ - crs/4.0.0-rc1/RESPONSE-980-CORRELATION.conf
  - crs-plugins/*/*-after.conf
 
 data:
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/crs-setup.conf
-    dest_file: crs-setup.conf
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/crs-setup.conf
+    dest_file: crs/4.0.0-rc1/crs-setup.conf
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/REQUEST-901-INITIALIZATION.conf
-    dest_file: REQUEST-901-INITIALIZATION.conf
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/REQUEST-901-INITIALIZATION.conf
+    dest_file: crs/4.0.0-rc1/REQUEST-901-INITIALIZATION.conf
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/REQUEST-905-COMMON-EXCEPTIONS.conf
-    dest_file: REQUEST-905-COMMON-EXCEPTIONS.conf
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/REQUEST-905-COMMON-EXCEPTIONS.conf
+    dest_file: crs/4.0.0-rc1/REQUEST-905-COMMON-EXCEPTIONS.conf
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/REQUEST-911-METHOD-ENFORCEMENT.conf
-    dest_file: REQUEST-911-METHOD-ENFORCEMENT.conf
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/REQUEST-911-METHOD-ENFORCEMENT.conf
+    dest_file: crs/4.0.0-rc1/REQUEST-911-METHOD-ENFORCEMENT.conf
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/REQUEST-913-SCANNER-DETECTION.conf
-    dest_file: REQUEST-913-SCANNER-DETECTION.conf
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/REQUEST-913-SCANNER-DETECTION.conf
+    dest_file: crs/4.0.0-rc1/REQUEST-913-SCANNER-DETECTION.conf
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/REQUEST-920-PROTOCOL-ENFORCEMENT.conf
-    dest_file: REQUEST-920-PROTOCOL-ENFORCEMENT.conf
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/REQUEST-920-PROTOCOL-ENFORCEMENT.conf
+    dest_file: crs/4.0.0-rc1/REQUEST-920-PROTOCOL-ENFORCEMENT.conf
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/REQUEST-921-PROTOCOL-ATTACK.conf
-    dest_file: REQUEST-921-PROTOCOL-ATTACK.conf
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/REQUEST-921-PROTOCOL-ATTACK.conf
+    dest_file: crs/4.0.0-rc1/REQUEST-921-PROTOCOL-ATTACK.conf
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/REQUEST-922-MULTIPART-ATTACK.conf
-    dest_file: REQUEST-922-MULTIPART-ATTACK.conf
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/REQUEST-922-MULTIPART-ATTACK.conf
+    dest_file: crs/4.0.0-rc1/REQUEST-922-MULTIPART-ATTACK.conf
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/REQUEST-930-APPLICATION-ATTACK-LFI.conf
-    dest_file: REQUEST-930-APPLICATION-ATTACK-LFI.conf
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/REQUEST-930-APPLICATION-ATTACK-LFI.conf
+    dest_file: crs/4.0.0-rc1/REQUEST-930-APPLICATION-ATTACK-LFI.conf
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/REQUEST-931-APPLICATION-ATTACK-RFI.conf
-    dest_file: REQUEST-931-APPLICATION-ATTACK-RFI.conf
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/REQUEST-931-APPLICATION-ATTACK-RFI.conf
+    dest_file: crs/4.0.0-rc1/REQUEST-931-APPLICATION-ATTACK-RFI.conf
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/REQUEST-932-APPLICATION-ATTACK-RCE.conf
-    dest_file: REQUEST-932-APPLICATION-ATTACK-RCE.conf
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/REQUEST-932-APPLICATION-ATTACK-RCE.conf
+    dest_file: crs/4.0.0-rc1/REQUEST-932-APPLICATION-ATTACK-RCE.conf
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/REQUEST-933-APPLICATION-ATTACK-PHP.conf
-    dest_file: REQUEST-933-APPLICATION-ATTACK-PHP.conf
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/REQUEST-933-APPLICATION-ATTACK-PHP.conf
+    dest_file: crs/4.0.0-rc1/REQUEST-933-APPLICATION-ATTACK-PHP.conf
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/REQUEST-934-APPLICATION-ATTACK-GENERIC.conf
-    dest_file: REQUEST-934-APPLICATION-ATTACK-GENERIC.conf
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/REQUEST-934-APPLICATION-ATTACK-GENERIC.conf
+    dest_file: crs/4.0.0-rc1/REQUEST-934-APPLICATION-ATTACK-GENERIC.conf
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/REQUEST-941-APPLICATION-ATTACK-XSS.conf
-    dest_file: REQUEST-941-APPLICATION-ATTACK-XSS.conf
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/REQUEST-941-APPLICATION-ATTACK-XSS.conf
+    dest_file: crs/4.0.0-rc1/REQUEST-941-APPLICATION-ATTACK-XSS.conf
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/REQUEST-942-APPLICATION-ATTACK-SQLI.conf
-    dest_file: REQUEST-942-APPLICATION-ATTACK-SQLI.conf
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/REQUEST-942-APPLICATION-ATTACK-SQLI.conf
+    dest_file: crs/4.0.0-rc1/REQUEST-942-APPLICATION-ATTACK-SQLI.conf
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/REQUEST-943-APPLICATION-ATTACK-SESSION-FIXATION.conf
-    dest_file: REQUEST-943-APPLICATION-ATTACK-SESSION-FIXATION.conf
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/REQUEST-943-APPLICATION-ATTACK-SESSION-FIXATION.conf
+    dest_file: crs/4.0.0-rc1/REQUEST-943-APPLICATION-ATTACK-SESSION-FIXATION.conf
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/REQUEST-944-APPLICATION-ATTACK-JAVA.conf
-    dest_file: REQUEST-944-APPLICATION-ATTACK-JAVA.conf
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/REQUEST-944-APPLICATION-ATTACK-JAVA.conf
+    dest_file: crs/4.0.0-rc1/REQUEST-944-APPLICATION-ATTACK-JAVA.conf
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/REQUEST-949-BLOCKING-EVALUATION.conf
-    dest_file: REQUEST-949-BLOCKING-EVALUATION.conf
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/REQUEST-949-BLOCKING-EVALUATION.conf
+    dest_file: crs/4.0.0-rc1/REQUEST-949-BLOCKING-EVALUATION.conf
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/RESPONSE-950-DATA-LEAKAGES.conf
-    dest_file: RESPONSE-950-DATA-LEAKAGES.conf
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/RESPONSE-950-DATA-LEAKAGES.conf
+    dest_file: crs/4.0.0-rc1/RESPONSE-950-DATA-LEAKAGES.conf
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/RESPONSE-951-DATA-LEAKAGES-SQL.conf
-    dest_file: RESPONSE-951-DATA-LEAKAGES-SQL.conf
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/RESPONSE-951-DATA-LEAKAGES-SQL.conf
+    dest_file: crs/4.0.0-rc1/RESPONSE-951-DATA-LEAKAGES-SQL.conf
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/RESPONSE-952-DATA-LEAKAGES-JAVA.conf
-    dest_file: RESPONSE-952-DATA-LEAKAGES-JAVA.conf
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/RESPONSE-952-DATA-LEAKAGES-JAVA.conf
+    dest_file: crs/4.0.0-rc1/RESPONSE-952-DATA-LEAKAGES-JAVA.conf
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/RESPONSE-953-DATA-LEAKAGES-PHP.conf
-    dest_file: RESPONSE-953-DATA-LEAKAGES-PHP.conf
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/RESPONSE-953-DATA-LEAKAGES-PHP.conf
+    dest_file: crs/4.0.0-rc1/RESPONSE-953-DATA-LEAKAGES-PHP.conf
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/RESPONSE-954-DATA-LEAKAGES-IIS.conf
-    dest_file: RESPONSE-954-DATA-LEAKAGES-IIS.conf
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/RESPONSE-954-DATA-LEAKAGES-IIS.conf
+    dest_file: crs/4.0.0-rc1/RESPONSE-954-DATA-LEAKAGES-IIS.conf
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/RESPONSE-955-WEB-SHELLS.conf
-    dest_file: RESPONSE-955-WEB-SHELLS.conf
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/RESPONSE-955-WEB-SHELLS.conf
+    dest_file: crs/4.0.0-rc1/RESPONSE-955-WEB-SHELLS.conf
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/RESPONSE-959-BLOCKING-EVALUATION.conf
-    dest_file: RESPONSE-959-BLOCKING-EVALUATION.conf
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/RESPONSE-959-BLOCKING-EVALUATION.conf
+    dest_file: crs/4.0.0-rc1/RESPONSE-959-BLOCKING-EVALUATION.conf
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/RESPONSE-980-CORRELATION.conf
-    dest_file: RESPONSE-980-CORRELATION.conf
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/RESPONSE-980-CORRELATION.conf
+    dest_file: crs/4.0.0-rc1/RESPONSE-980-CORRELATION.conf
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/crawlers-user-agents.data
-    dest_file: crawlers-user-agents.data
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/crawlers-user-agents.data
+    dest_file: crs/4.0.0-rc1/crawlers-user-agents.data
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/iis-errors.data
-    dest_file: iis-errors.data
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/iis-errors.data
+    dest_file: crs/4.0.0-rc1/iis-errors.data
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/java-classes.data
-    dest_file: java-classes.data
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/java-classes.data
+    dest_file: crs/4.0.0-rc1/java-classes.data
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/java-code-leakages.data
-    dest_file: java-code-leakages.data
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/java-code-leakages.data
+    dest_file: crs/4.0.0-rc1/java-code-leakages.data
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/java-errors.data
-    dest_file: java-errors.data
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/java-errors.data
+    dest_file: crs/4.0.0-rc1/java-errors.data
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/lfi-os-files.data
-    dest_file: lfi-os-files.data
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/lfi-os-files.data
+    dest_file: crs/4.0.0-rc1/lfi-os-files.data
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/php-config-directives.data
-    dest_file: php-config-directives.data
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/php-config-directives.data
+    dest_file: crs/4.0.0-rc1/php-config-directives.data
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/php-errors.data
-    dest_file: php-errors.data
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/php-errors.data
+    dest_file: crs/4.0.0-rc1/php-errors.data
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/php-errors-pl2.data
-    dest_file: php-errors-pl2.data
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/php-errors-pl2.data
+    dest_file: crs/4.0.0-rc1/php-errors-pl2.data
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/php-function-names-933150.data
-    dest_file: php-function-names-933150.data
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/php-function-names-933150.data
+    dest_file: crs/4.0.0-rc1/php-function-names-933150.data
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/php-function-names-933151.data
-    dest_file: php-function-names-933151.data
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/php-function-names-933151.data
+    dest_file: crs/4.0.0-rc1/php-function-names-933151.data
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/php-variables.data
-    dest_file: php-variables.data
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/php-variables.data
+    dest_file: crs/4.0.0-rc1/php-variables.data
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/restricted-files.data
-    dest_file: restricted-files.data
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/restricted-files.data
+    dest_file: crs/4.0.0-rc1/restricted-files.data
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/restricted-upload.data
-    dest_file: restricted-upload.data
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/restricted-upload.data
+    dest_file: crs/4.0.0-rc1/restricted-upload.data
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/scanners-headers.data
-    dest_file: scanners-headers.data
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/scanners-headers.data
+    dest_file: crs/4.0.0-rc1/scanners-headers.data
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/scanners-urls.data
-    dest_file: scanners-urls.data
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/scanners-urls.data
+    dest_file: crs/4.0.0-rc1/scanners-urls.data
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/scanners-user-agents.data
-    dest_file: scanners-user-agents.data
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/scanners-user-agents.data
+    dest_file: crs/4.0.0-rc1/scanners-user-agents.data
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/scripting-user-agents.data
-    dest_file: scripting-user-agents.data
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/scripting-user-agents.data
+    dest_file: crs/4.0.0-rc1/scripting-user-agents.data
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/sql-errors.data
-    dest_file: sql-errors.data
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/sql-errors.data
+    dest_file: crs/4.0.0-rc1/sql-errors.data
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/ssrf.data
-    dest_file: ssrf.data
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/ssrf.data
+    dest_file: crs/4.0.0-rc1/ssrf.data
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/unix-shell.data
-    dest_file: unix-shell.data
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/unix-shell.data
+    dest_file: crs/4.0.0-rc1/unix-shell.data
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/web-shells-php.data
-    dest_file: web-shells-php.data
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/web-shells-php.data
+    dest_file: crs/4.0.0-rc1/web-shells-php.data
     type: modsec
-  - source_url: https://hub-data.crowdsec.net/appsec/crs/windows-powershell-commands.data
-    dest_file: windows-powershell-commands.data
+  - source_url: https://hub-data.crowdsec.net/appsec/crs/4.0.0-rc1/windows-powershell-commands.data
+    dest_file: crs/4.0.0-rc1/windows-powershell-commands.data
     type: modsec
