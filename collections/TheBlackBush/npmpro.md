@@ -39,6 +39,8 @@ notes:
  -  Both log formats (Log format setting in NPMpro) use the same `type: npmpro`, and a file may even hold both
  -  Depending on your configuration, paths to log files might change
  -  Clients of a host that is disabled, deleted or fails its nginx config keep calling its name, which is then unknown: with the default site set to No Response (444), apps that keep polling it can be banned by `TheBlackBush/npmpro-tls-probe` and `TheBlackBush/npmpro-bad-requests`. Whitelist them, or keep the host answering until they have moved
+ -  The tests and notes assume private ranges are not banned: `crowdsecurity/whitelists` (part of the `crowdsecurity/linux` collection that a CrowdSec install has) covers them
+ -  The collection includes the WordPress scenarios and AppSec rules (`crowdsecurity/wordpress`, `crowdsecurity/appsec-wordpress`), since WordPress sites are a common upstream of NPMpro; they do nothing for other sites
  -  The web UI login scenario matches the admin UI by its host id `npmpro` (any `NPM_PORT`), and the default port 81 for older NPMpro lines without a host id, see `TheBlackBush/npmpro-login-bf`
- -  The request id in AppSec alerts needs CrowdSec 1.6.4 or newer and an NPMpro image that sends `X-Npmpro-Request-Id` to the AppSec; other alerts carry no request id. CrowdSec 1.6.3 and older refuse to start with this context (`unknown name req`): update CrowdSec before installing the collection
- -  please read more [here](https://github.com/TheBlackBush/NPMpro/?tab=readme-ov-file#crowdsec)
+ -  The request id in AppSec alerts needs an NPMpro image that sends `X-Npmpro-Request-Id` to the AppSec; other alerts carry no request id. The context reads the AppSec request (`req`), which needs CrowdSec 1.6.4 or newer, like `crowdsecurity/appsec_base` that the AppSec collections already bring
+ -  please read more [here](https://github.com/TheBlackBush/NPMpro/wiki/CrowdSec)
