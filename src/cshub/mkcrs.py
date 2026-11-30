@@ -27,14 +27,10 @@ AUTHOR = "crowdsecurity"
 HUB_DATA_URL = "https://hub-data.crowdsec.net/appsec/crs"
 
 BODY_PROCESSOR_RULES = [
-    'Secrule REQUEST_HEADERS:Content-Type "@rx ^application/x-www-form-urlencoded" '
-    '"id:300,phase:1,pass,nolog,noauditlog,ctl:requestBodyProcessor=URLENCODED"',
-    'Secrule REQUEST_HEADERS:Content-Type "@rx ^multipart/form-data" '
-    '"id:301,phase:1,pass,nolog,noauditlog,ctl:requestBodyProcessor=MULTIPART"',
-    'Secrule REQUEST_HEADERS:Content-Type "@rx ^application/xml" '
-    '"id:302,phase:1,pass,nolog,noauditlog,ctl:requestBodyProcessor=XML"',
-    'Secrule REQUEST_HEADERS:Content-Type "@rx ^application/json" '
-    '"id:303,phase:1,pass,nolog,noauditlog,ctl:requestBodyProcessor=JSON"',
+    'Secrule REQUEST_HEADERS:Content-Type "@rx ^application/x-www-form-urlencoded" "id:300,phase:1,pass,nolog,noauditlog,ctl:requestBodyProcessor=URLENCODED"',
+    'Secrule REQUEST_HEADERS:Content-Type "@rx ^multipart/form-data" "id:301,phase:1,pass,nolog,noauditlog,ctl:requestBodyProcessor=MULTIPART"',
+    'Secrule REQUEST_HEADERS:Content-Type "@rx ^application/xml" "id:302,phase:1,pass,nolog,noauditlog,ctl:requestBodyProcessor=XML"',
+    'Secrule REQUEST_HEADERS:Content-Type "@rx ^application/json" "id:303,phase:1,pass,nolog,noauditlog,ctl:requestBodyProcessor=JSON"',
     'Secrule REQUEST_HEADERS:Content-Type "@rx ^text/xml" "id:304,phase:1,pass,nolog,noauditlog,ctl:requestBodyProcessor=XML"',
 ]
 
