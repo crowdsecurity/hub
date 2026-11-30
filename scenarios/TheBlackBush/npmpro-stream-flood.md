@@ -1,6 +1,0 @@
-Detects clients that open a flood of connections to an [NPMpro](https://github.com/TheBlackBush/NPMpro) stream (a TCP or UDP proxy).
-
-It counts the lines of the stream log written by `TheBlackBush/npmpro-logs`, grouped by source IP and stream (the stream id, or the port when the line has no stream id). The bucket holds 40 connections (`capacity: 40`) and drains 40 connections per second (`leakspeed: "25ms"`, one connection every 25 milliseconds). A client that opens connections faster than 40 per second for about a second overflows it and is banned for the blackhole time of 1m. A client that stays at or below 40 connections per second never overflows it, however long it lasts, so steady clients such as DNS resolvers, game clients, and MQTT or database connection pools are not detected.
-
- - the threshold is for a plain connection flood. A protocol that legitimately opens more than 40 connections per second from one address needs a local copy of the scenario with a higher capacity, or a whitelist for that address
- - the stream log is only written when Write log files is on, and has to be added to the acquisition (`stream.log`, `type: npmpro`), see the `TheBlackBush/npmpro` collection
