@@ -3,7 +3,7 @@
 This collection enables non blocking [OWASP CRS 4.31](https://github.com/coreruleset/coreruleset/releases):
 
  - The OWASP CRS rules are loaded out-of-band. Requests matching CRS rules won't be blocked but will generate alerts.
- - IPs triggering more than 5 rules get banned.
+ - IPs get banned when they make more than 5 requests matching CRS rules in a short time (the count goes down by one every 30 seconds). Several rules matching the same request count as one.
 
 > The OWASP CRS is a set of generic attack detection rules for use with ModSecurity or compatible web application firewalls. It aims to protect web applications from a wide range of attacks, including the OWASP Top Ten, with a minimum of false alerts.
 

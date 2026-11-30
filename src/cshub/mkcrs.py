@@ -126,7 +126,7 @@ def collection_doc(name: str, line: str, *, inband: bool) -> str:
             "This collection enables **BLOCKING** "
             f"[OWASP CRS {line}](https://github.com/coreruleset/coreruleset/releases):\n\n"
             " - Requests triggering CRS rules will be blocked, and an alert generated.\n"
-            " - IPs get banned after 3 blocked requests (leakspeed 10s).\n"
+            " - IPs get banned when they make more than 3 blocked requests in a short time (the count goes down by one every 30 seconds).\n"
         )
         other = f"{AUTHOR}/crs-{line}"
         legacy = f"{AUTHOR}/appsec-crs-inband"
@@ -136,7 +136,8 @@ def collection_doc(name: str, line: str, *, inband: bool) -> str:
             f"[OWASP CRS {line}](https://github.com/coreruleset/coreruleset/releases):\n\n"
             " - The OWASP CRS rules are loaded out-of-band. Requests matching CRS rules won't be blocked "
             "but will generate alerts.\n"
-            " - IPs triggering more than 5 rules get banned.\n"
+            " - IPs get banned when they make more than 5 requests matching CRS rules in a short time "
+            "(the count goes down by one every 30 seconds). Several rules matching the same request count as one.\n"
         )
         other = f"{AUTHOR}/crs-{line}-inband"
         legacy = f"{AUTHOR}/appsec-crs"

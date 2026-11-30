@@ -3,7 +3,7 @@
 This collection enables **BLOCKING** [OWASP CRS 4.31](https://github.com/coreruleset/coreruleset/releases):
 
  - Requests triggering CRS rules will be blocked, and an alert generated.
- - IPs get banned after 3 blocked requests (leakspeed 10s).
+ - IPs get banned when they make more than 3 blocked requests in a short time (the count goes down by one every 30 seconds).
 
 > The OWASP CRS is a set of generic attack detection rules for use with ModSecurity or compatible web application firewalls. It aims to protect web applications from a wide range of attacks, including the OWASP Top Ten, with a minimum of false alerts.
 
