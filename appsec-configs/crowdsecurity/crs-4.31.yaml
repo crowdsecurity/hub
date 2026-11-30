@@ -1,0 +1,8 @@
+name: crowdsecurity/crs-4.31
+default_remediation: ban
+outofband_rules:
+ - crowdsecurity/crs-4.31
+on_match:
+ - filter: IsOutBand == true
+   apply:
+     - SendAlert()

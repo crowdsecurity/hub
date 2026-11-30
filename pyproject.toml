@@ -24,6 +24,7 @@ mkblockers = "cshub.mkblockers:main"
 scenario-taxonomy = "cshub.scenario_taxonomy:main"
 mitre-db = "cshub.mitre_db:main"
 appsec-vpatch-lint = "cshub.appsec_vpatch_lint:main"
+mkcrs = "cshub.mkcrs:main"
 
 [build-system]
 requires = ["hatchling"]
@@ -99,6 +100,10 @@ line-length = 128
     "COM",      # flake8-commas
     "ERA001",   # Found commented-out code
     "S113",     # Probable use of `requests` call without timeout
+]
+
+"src/cshub/mkcrs.py" = [
+    "E501",     # Line too long (markdown template)
 ]
 
 "src/cshub/mkblockers.py" = [
