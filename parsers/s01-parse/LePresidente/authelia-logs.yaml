@@ -21,10 +21,17 @@ nodes:
       expression: evt.Unmarshaled.authelia.msg
     statics:
       - meta: log_type
-        expression: 'evt.Parsed.auth_status == "Unsuccessful" ? "auth_failed" : "auth_success"'
+        expression: 'evt.Parsed.auth_status == "Unsuccessful" && (evt.Parsed.user not in ["", nil]) ? "auth_failed" : (evt.Parsed.auth_status == "Successful" ? "auth_success" : nil)'
 
   - grok:
-      pattern: "Error .* getting details for user with username input '(%{AUTHELIA_USER:user})?'.*" 
+      pattern: "Error .* getting details for user with username input '%{AUTHELIA_USER:user}'.*" 
+      expression: evt.Unmarshaled.authelia.msg
+    statics:
+      - meta: log_type
+        value: auth_failed
+
+  - grok:
+      pattern: "^Failed to parse (1FA|Duo|TOTP|U2F) request body.*"
       expression: evt.Unmarshaled.authelia.msg
     statics:
       - meta: log_type
