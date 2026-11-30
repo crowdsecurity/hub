@@ -128,8 +128,8 @@ def collection_doc(name: str, line: str, *, inband: bool) -> str:
             " - Requests triggering CRS rules will be blocked, and an alert generated.\n"
             " - IPs get banned when they make more than 3 blocked requests in a short time (the count goes down by one every 30 seconds).\n"
         )
-        other = f"{AUTHOR}/crs-{line}"
-        legacy = f"{AUTHOR}/appsec-crs-inband"
+        band = "in-band"
+        legacy = f"{AUTHOR}/crs-inband"
     else:
         mode = (
             "This collection enables non blocking "
@@ -139,8 +139,8 @@ def collection_doc(name: str, line: str, *, inband: bool) -> str:
             " - IPs get banned when they make more than 5 requests matching CRS rules in a short time "
             "(the count goes down by one every 30 seconds). Several rules matching the same request count as one.\n"
         )
-        other = f"{AUTHOR}/crs-{line}-inband"
-        legacy = f"{AUTHOR}/appsec-crs"
+        band = "out-of-band"
+        legacy = f"{AUTHOR}/crs"
 
     return f"""# OWASP CRS {line}
 
@@ -154,7 +154,7 @@ This collection is pinned to the CRS {line}.x release line:
  - Patch releases ({line}.x) are delivered through `cscli hub upgrade`.
  - Newer CRS versions are published as separate collections (`{AUTHOR}/crs-<version>`), as they can contain breaking changes (for example a different format for variables you may override, such as `tx.allowed_methods`). You only get them by installing them.
 
-Only install one CRS version at a time: do not combine this collection with another `crs-*` collection, `{legacy}` or `{other}`.
+Only load one CRS version per mode: this collection loads CRS {band}, so do not also load another {band} CRS appsec-config (such as `{legacy}` or another `crs-<version>`) in your WAF acquisition. All CRS versions share the same rule IDs, and the WAF fails to start with a `duplicated rule id` error. Combining the in-band and out-of-band collections is possible, but CRS then evaluates each request twice.
 
 To move to this version from another CRS collection, read the [CRS release notes](https://github.com/coreruleset/coreruleset/releases), adapt your customizations, then:
 

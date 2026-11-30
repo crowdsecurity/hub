@@ -14,7 +14,7 @@ This collection is pinned to the CRS 4.31.x release line:
  - Patch releases (4.31.x) are delivered through `cscli hub upgrade`.
  - Newer CRS versions are published as separate collections (`crowdsecurity/crs-<version>`), as they can contain breaking changes (for example a different format for variables you may override, such as `tx.allowed_methods`). You only get them by installing them.
 
-Only install one CRS version at a time: do not combine this collection with another `crs-*` collection, `crowdsecurity/appsec-crs` or `crowdsecurity/crs-4.31-inband`.
+Only load one CRS version per mode: this collection loads CRS out-of-band, so do not also load another out-of-band CRS appsec-config (such as `crowdsecurity/crs` or another `crs-<version>`) in your WAF acquisition. All CRS versions share the same rule IDs, and the WAF fails to start with a `duplicated rule id` error. Combining the in-band and out-of-band collections is possible, but CRS then evaluates each request twice.
 
 To move to this version from another CRS collection, read the [CRS release notes](https://github.com/coreruleset/coreruleset/releases), adapt your customizations, then:
 
