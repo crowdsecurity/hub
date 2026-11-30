@@ -20,9 +20,3 @@ whitelist:
             .GetMeta('http_path') matches '^/_matrix/client/v1/rooms/[^/?]+/relations/[^/?]+(/[^/?]+){0,2}(\\?.*)?$')
         )
       })
-    # http-crawl-non_statics: clients loading media thumbnails (avatars, previews) of a room
-    - |
-      evt.Overflow.Alert.GetScenario() == 'crowdsecurity/http-crawl-non_statics' && all(evt.Overflow.Alert.Events, {
-        .GetMeta('http_verb') == 'GET' && .GetMeta('http_status') in ['200', '304'] &&
-        .GetMeta('http_path') matches '^/_matrix/client/v1/media/thumbnail/[^/?]+/[^/?]+(\\?.*)?$'
-      })

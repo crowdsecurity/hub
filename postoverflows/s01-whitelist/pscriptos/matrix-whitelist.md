@@ -20,11 +20,7 @@ Since every room or event ID is a distinct path, a client opening a few rooms or
 
 ### `crowdsecurity/http-crawl-non_statics`
 
-Only `GET` requests answered with `200` or `304`:
-
-| Path | Reason |
-| --- | --- |
-| `/_matrix/client/v1/media/thumbnail/{serverName}/{mediaId}` | Clients load avatars and previews of a room in a burst. Thumbnails have no file extension and are therefore not detected as static resources. |
+Not handled here: the scenario only keeps the last 5 events of an overflow (`cache_size: 5`), so a postoverflow could not verify the whole crawl. Media thumbnail bursts are covered by the parser whitelist `pscriptos/matrix-media-whitelist` instead.
 
 ### Not whitelisted on purpose
 
