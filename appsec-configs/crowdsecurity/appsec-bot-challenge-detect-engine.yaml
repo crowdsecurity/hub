@@ -17,7 +17,7 @@ inband:
     - filter: >-
         req.UserAgent() contains "Chrome/" &&
         (req.UserAgent() contains "Windows NT" || req.UserAgent() contains "Mac OS X") &&
-        !(req.UserAgent() contains "Edg/" || req.UserAgent() contains "OPR/" || req.UserAgent() contains "YaBrowser") &&
+        !(req.UserAgent() contains "Edg/" || req.UserAgent() contains "OPR/" || req.UserAgent() contains "YaBrowser" || req.UserAgent() contains "Safari/") &&
         !fingerprint.Signals.Browser.Features.USB.Bool()
       apply:
         - AddRequestScore(0, "chrome_without_webusb", "detect-experimental-engine")
@@ -27,7 +27,7 @@ inband:
     - filter: >-
         req.UserAgent() contains "Chrome/" &&
         (req.UserAgent() contains "Windows NT" || req.UserAgent() contains "Mac OS X") &&
-        !(req.UserAgent() contains "Edg/" || req.UserAgent() contains "OPR/" || req.UserAgent() contains "YaBrowser") &&
+        !(req.UserAgent() contains "Edg/" || req.UserAgent() contains "OPR/" || req.UserAgent() contains "YaBrowser" || req.UserAgent() contains "Safari/") &&
         int(fingerprint.Signals.Device.Memory) == 0
       apply:
         - AddRequestScore(0, "chrome_without_device_apis", "detect-experimental-engine") 
