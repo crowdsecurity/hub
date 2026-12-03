@@ -1,0 +1,8 @@
+len(results) == 3
+count(results, .Overflow.Alert.GetScenario() == "crowdsecurity/http-crawl-non_statics") == 3
+count(results, .Overflow.Whitelisted) == 0
+count(results, "203.0.113.50" in .Overflow.GetSources()) == 1
+count(results, "203.0.113.60" in .Overflow.GetSources()) == 1
+count(results, "203.0.113.80" in .Overflow.GetSources()) == 1
+count(results, "203.0.113.40" in .Overflow.GetSources()) == 0
+count(results, "203.0.113.70" in .Overflow.GetSources()) == 0

@@ -1,0 +1,12 @@
+name: pscriptos/matrix-media-whitelist
+description: "Whitelist successful Matrix/Synapse media thumbnail requests"
+filter: "evt.Meta.service == 'http' && evt.Meta.log_type in ['http_access-log', 'http_error-log']"
+whitelist:
+  reason: "Matrix/Synapse media thumbnails"
+  expression:
+    # Clients load avatars and previews of a room in a burst. Thumbnails have no file extension,
+    # so they are not detected as static resources and trigger crawl-non_statics.
+    # Covers the current (client/v1/media) and the deprecated (media/v3) endpoint. Server name,
+    # media ID and query string are restricted to the characters the spec allows, so requests
+    # carrying scanner payloads are not whitelisted.
+    - evt.Meta.http_verb == 'GET' && evt.Meta.http_status in ['200', '304'] && evt.Meta.http_path matches '^/_matrix/(client/v1/media|media/v3)/thumbnail/[A-Za-z0-9.:\\[\\]-]+/[A-Za-z0-9_-]+([?][A-Za-z0-9_=&]*)?$'
