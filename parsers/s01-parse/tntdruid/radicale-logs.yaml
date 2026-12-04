@@ -1,0 +1,23 @@
+onsuccess: next_stage
+filter: "evt.Parsed.program == 'radicale'"
+name: tntdruid/radicale-logs
+description: "Parse Radicale (CalDAV/CardDAV) failed logins"
+nodes:
+  # Behind a reverse proxy Radicale logs the proxy address followed by the
+  # X-Forwarded-For value. The proxy appends the real client to the end of
+  # that list, so only the last entry is used, and only IP characters are
+  # accepted, so a client-sent header cannot inject another address.
+  - grok:
+      pattern: 'Failed login attempt from %{NOTSPACE} \(forwarded for ''(?:[0-9A-Fa-f:.]+,\s*)*%{IP:source_ip}''\): %{GREEDYDATA:radicale_login}'
+      apply_on: message
+  # Direct connection, no reverse proxy.
+  - grok:
+      pattern: 'Failed login attempt from %{IP:source_ip}: %{GREEDYDATA:radicale_login}'
+      apply_on: message
+statics:
+  - meta: service
+    value: radicale
+  - meta: log_type
+    value: radicale_failed-auth
+  - meta: source_ip
+    expression: "evt.Parsed.source_ip"

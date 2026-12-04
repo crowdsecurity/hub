@@ -1,0 +1,115 @@
+len(results) == 3
+len(results["s00-raw"]["crowdsecurity/syslog-logs"]) == 5
+results["s00-raw"]["crowdsecurity/syslog-logs"][0].Success == true
+results["s00-raw"]["crowdsecurity/syslog-logs"][0].Evt.Parsed["logsource"] == "syslog"
+results["s00-raw"]["crowdsecurity/syslog-logs"][0].Evt.Parsed["message"] == "[932/Thread-2605] [WARNING] Failed login attempt from 127.0.0.1 (forwarded for '203.0.113.7'): 'alice@example.com' (dovecot)"
+results["s00-raw"]["crowdsecurity/syslog-logs"][0].Evt.Parsed["pid"] == "932"
+results["s00-raw"]["crowdsecurity/syslog-logs"][0].Evt.Parsed["program"] == "radicale"
+results["s00-raw"]["crowdsecurity/syslog-logs"][0].Evt.Parsed["timestamp"] == "Nov 30 09:22:22"
+basename(results["s00-raw"]["crowdsecurity/syslog-logs"][0].Evt.Meta["datasource_path"]) == "radicale-logs.log"
+results["s00-raw"]["crowdsecurity/syslog-logs"][0].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/syslog-logs"][0].Evt.Meta["machine"] == "dav"
+results["s00-raw"]["crowdsecurity/syslog-logs"][0].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][1].Success == true
+results["s00-raw"]["crowdsecurity/syslog-logs"][1].Evt.Parsed["logsource"] == "syslog"
+results["s00-raw"]["crowdsecurity/syslog-logs"][1].Evt.Parsed["message"] == "[932/Thread-2606] [WARNING] Failed login attempt from 127.0.0.1 (forwarded for '192.0.2.66, 203.0.113.8'): 'alice@example.com' (dovecot)"
+results["s00-raw"]["crowdsecurity/syslog-logs"][1].Evt.Parsed["pid"] == "932"
+results["s00-raw"]["crowdsecurity/syslog-logs"][1].Evt.Parsed["program"] == "radicale"
+results["s00-raw"]["crowdsecurity/syslog-logs"][1].Evt.Parsed["timestamp"] == "Nov 30 09:22:25"
+basename(results["s00-raw"]["crowdsecurity/syslog-logs"][1].Evt.Meta["datasource_path"]) == "radicale-logs.log"
+results["s00-raw"]["crowdsecurity/syslog-logs"][1].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/syslog-logs"][1].Evt.Meta["machine"] == "dav"
+results["s00-raw"]["crowdsecurity/syslog-logs"][1].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][2].Success == true
+results["s00-raw"]["crowdsecurity/syslog-logs"][2].Evt.Parsed["logsource"] == "syslog"
+results["s00-raw"]["crowdsecurity/syslog-logs"][2].Evt.Parsed["message"] == "[932/Thread-2607] [WARNING] Failed login attempt from 127.0.0.1 (forwarded for '2001:db8::7'): 'bob@example.com' (dovecot)"
+results["s00-raw"]["crowdsecurity/syslog-logs"][2].Evt.Parsed["pid"] == "932"
+results["s00-raw"]["crowdsecurity/syslog-logs"][2].Evt.Parsed["program"] == "radicale"
+results["s00-raw"]["crowdsecurity/syslog-logs"][2].Evt.Parsed["timestamp"] == "Nov 30 09:22:28"
+basename(results["s00-raw"]["crowdsecurity/syslog-logs"][2].Evt.Meta["datasource_path"]) == "radicale-logs.log"
+results["s00-raw"]["crowdsecurity/syslog-logs"][2].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/syslog-logs"][2].Evt.Meta["machine"] == "dav"
+results["s00-raw"]["crowdsecurity/syslog-logs"][2].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][3].Success == true
+results["s00-raw"]["crowdsecurity/syslog-logs"][3].Evt.Parsed["logsource"] == "syslog"
+results["s00-raw"]["crowdsecurity/syslog-logs"][3].Evt.Parsed["message"] == "[932/Thread-2608] [WARNING] Failed login attempt from 198.51.100.20: 'carol' (htpasswd)"
+results["s00-raw"]["crowdsecurity/syslog-logs"][3].Evt.Parsed["pid"] == "932"
+results["s00-raw"]["crowdsecurity/syslog-logs"][3].Evt.Parsed["program"] == "radicale"
+results["s00-raw"]["crowdsecurity/syslog-logs"][3].Evt.Parsed["timestamp"] == "Nov 30 09:22:31"
+basename(results["s00-raw"]["crowdsecurity/syslog-logs"][3].Evt.Meta["datasource_path"]) == "radicale-logs.log"
+results["s00-raw"]["crowdsecurity/syslog-logs"][3].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/syslog-logs"][3].Evt.Meta["machine"] == "dav"
+results["s00-raw"]["crowdsecurity/syslog-logs"][3].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][4].Success == true
+results["s00-raw"]["crowdsecurity/syslog-logs"][4].Evt.Parsed["logsource"] == "syslog"
+results["s00-raw"]["crowdsecurity/syslog-logs"][4].Evt.Parsed["message"] == "[932/Thread-2609] [INFO] Successful login: 'alice@example.com'"
+results["s00-raw"]["crowdsecurity/syslog-logs"][4].Evt.Parsed["pid"] == "932"
+results["s00-raw"]["crowdsecurity/syslog-logs"][4].Evt.Parsed["program"] == "radicale"
+results["s00-raw"]["crowdsecurity/syslog-logs"][4].Evt.Parsed["timestamp"] == "Nov 30 09:22:34"
+basename(results["s00-raw"]["crowdsecurity/syslog-logs"][4].Evt.Meta["datasource_path"]) == "radicale-logs.log"
+results["s00-raw"]["crowdsecurity/syslog-logs"][4].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/syslog-logs"][4].Evt.Meta["machine"] == "dav"
+results["s00-raw"]["crowdsecurity/syslog-logs"][4].Evt.Whitelisted == false
+len(results["s01-parse"]["tntdruid/radicale-logs"]) == 5
+results["s01-parse"]["tntdruid/radicale-logs"][0].Success == true
+results["s01-parse"]["tntdruid/radicale-logs"][0].Evt.Parsed["logsource"] == "syslog"
+results["s01-parse"]["tntdruid/radicale-logs"][0].Evt.Parsed["message"] == "[932/Thread-2605] [WARNING] Failed login attempt from 127.0.0.1 (forwarded for '203.0.113.7'): 'alice@example.com' (dovecot)"
+results["s01-parse"]["tntdruid/radicale-logs"][0].Evt.Parsed["pid"] == "932"
+results["s01-parse"]["tntdruid/radicale-logs"][0].Evt.Parsed["program"] == "radicale"
+results["s01-parse"]["tntdruid/radicale-logs"][0].Evt.Parsed["radicale_login"] == "'alice@example.com' (dovecot)"
+results["s01-parse"]["tntdruid/radicale-logs"][0].Evt.Parsed["source_ip"] == "203.0.113.7"
+results["s01-parse"]["tntdruid/radicale-logs"][0].Evt.Parsed["timestamp"] == "Nov 30 09:22:22"
+basename(results["s01-parse"]["tntdruid/radicale-logs"][0].Evt.Meta["datasource_path"]) == "radicale-logs.log"
+results["s01-parse"]["tntdruid/radicale-logs"][0].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["tntdruid/radicale-logs"][0].Evt.Meta["log_type"] == "radicale_failed-auth"
+results["s01-parse"]["tntdruid/radicale-logs"][0].Evt.Meta["machine"] == "dav"
+results["s01-parse"]["tntdruid/radicale-logs"][0].Evt.Meta["service"] == "radicale"
+results["s01-parse"]["tntdruid/radicale-logs"][0].Evt.Meta["source_ip"] == "203.0.113.7"
+results["s01-parse"]["tntdruid/radicale-logs"][0].Evt.Whitelisted == false
+results["s01-parse"]["tntdruid/radicale-logs"][1].Success == true
+results["s01-parse"]["tntdruid/radicale-logs"][1].Evt.Parsed["logsource"] == "syslog"
+results["s01-parse"]["tntdruid/radicale-logs"][1].Evt.Parsed["message"] == "[932/Thread-2606] [WARNING] Failed login attempt from 127.0.0.1 (forwarded for '192.0.2.66, 203.0.113.8'): 'alice@example.com' (dovecot)"
+results["s01-parse"]["tntdruid/radicale-logs"][1].Evt.Parsed["pid"] == "932"
+results["s01-parse"]["tntdruid/radicale-logs"][1].Evt.Parsed["program"] == "radicale"
+results["s01-parse"]["tntdruid/radicale-logs"][1].Evt.Parsed["radicale_login"] == "'alice@example.com' (dovecot)"
+results["s01-parse"]["tntdruid/radicale-logs"][1].Evt.Parsed["source_ip"] == "203.0.113.8"
+results["s01-parse"]["tntdruid/radicale-logs"][1].Evt.Parsed["timestamp"] == "Nov 30 09:22:25"
+basename(results["s01-parse"]["tntdruid/radicale-logs"][1].Evt.Meta["datasource_path"]) == "radicale-logs.log"
+results["s01-parse"]["tntdruid/radicale-logs"][1].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["tntdruid/radicale-logs"][1].Evt.Meta["log_type"] == "radicale_failed-auth"
+results["s01-parse"]["tntdruid/radicale-logs"][1].Evt.Meta["machine"] == "dav"
+results["s01-parse"]["tntdruid/radicale-logs"][1].Evt.Meta["service"] == "radicale"
+results["s01-parse"]["tntdruid/radicale-logs"][1].Evt.Meta["source_ip"] == "203.0.113.8"
+results["s01-parse"]["tntdruid/radicale-logs"][1].Evt.Whitelisted == false
+results["s01-parse"]["tntdruid/radicale-logs"][2].Success == true
+results["s01-parse"]["tntdruid/radicale-logs"][2].Evt.Parsed["logsource"] == "syslog"
+results["s01-parse"]["tntdruid/radicale-logs"][2].Evt.Parsed["message"] == "[932/Thread-2607] [WARNING] Failed login attempt from 127.0.0.1 (forwarded for '2001:db8::7'): 'bob@example.com' (dovecot)"
+results["s01-parse"]["tntdruid/radicale-logs"][2].Evt.Parsed["pid"] == "932"
+results["s01-parse"]["tntdruid/radicale-logs"][2].Evt.Parsed["program"] == "radicale"
+results["s01-parse"]["tntdruid/radicale-logs"][2].Evt.Parsed["radicale_login"] == "'bob@example.com' (dovecot)"
+results["s01-parse"]["tntdruid/radicale-logs"][2].Evt.Parsed["source_ip"] == "2001:db8::7"
+results["s01-parse"]["tntdruid/radicale-logs"][2].Evt.Parsed["timestamp"] == "Nov 30 09:22:28"
+basename(results["s01-parse"]["tntdruid/radicale-logs"][2].Evt.Meta["datasource_path"]) == "radicale-logs.log"
+results["s01-parse"]["tntdruid/radicale-logs"][2].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["tntdruid/radicale-logs"][2].Evt.Meta["log_type"] == "radicale_failed-auth"
+results["s01-parse"]["tntdruid/radicale-logs"][2].Evt.Meta["machine"] == "dav"
+results["s01-parse"]["tntdruid/radicale-logs"][2].Evt.Meta["service"] == "radicale"
+results["s01-parse"]["tntdruid/radicale-logs"][2].Evt.Meta["source_ip"] == "2001:db8::7"
+results["s01-parse"]["tntdruid/radicale-logs"][2].Evt.Whitelisted == false
+results["s01-parse"]["tntdruid/radicale-logs"][3].Success == true
+results["s01-parse"]["tntdruid/radicale-logs"][3].Evt.Parsed["logsource"] == "syslog"
+results["s01-parse"]["tntdruid/radicale-logs"][3].Evt.Parsed["message"] == "[932/Thread-2608] [WARNING] Failed login attempt from 198.51.100.20: 'carol' (htpasswd)"
+results["s01-parse"]["tntdruid/radicale-logs"][3].Evt.Parsed["pid"] == "932"
+results["s01-parse"]["tntdruid/radicale-logs"][3].Evt.Parsed["program"] == "radicale"
+results["s01-parse"]["tntdruid/radicale-logs"][3].Evt.Parsed["radicale_login"] == "'carol' (htpasswd)"
+results["s01-parse"]["tntdruid/radicale-logs"][3].Evt.Parsed["source_ip"] == "198.51.100.20"
+results["s01-parse"]["tntdruid/radicale-logs"][3].Evt.Parsed["timestamp"] == "Nov 30 09:22:31"
+basename(results["s01-parse"]["tntdruid/radicale-logs"][3].Evt.Meta["datasource_path"]) == "radicale-logs.log"
+results["s01-parse"]["tntdruid/radicale-logs"][3].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["tntdruid/radicale-logs"][3].Evt.Meta["log_type"] == "radicale_failed-auth"
+results["s01-parse"]["tntdruid/radicale-logs"][3].Evt.Meta["machine"] == "dav"
+results["s01-parse"]["tntdruid/radicale-logs"][3].Evt.Meta["service"] == "radicale"
+results["s01-parse"]["tntdruid/radicale-logs"][3].Evt.Meta["source_ip"] == "198.51.100.20"
+results["s01-parse"]["tntdruid/radicale-logs"][3].Evt.Whitelisted == false
+results["s01-parse"]["tntdruid/radicale-logs"][4].Success == false
+len(results["success"][""]) == 0

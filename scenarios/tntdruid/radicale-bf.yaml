@@ -1,0 +1,17 @@
+type: leaky
+name: tntdruid/radicale-bf
+description: "Detect Radicale (CalDAV/CardDAV) bruteforce"
+filter: "evt.Meta.log_type == 'radicale_failed-auth'"
+groupby: evt.Meta.source_ip
+capacity: 5
+leakspeed: "2m"
+blackhole: 5m
+labels:
+  service: radicale
+  confidence: 3
+  spoofable: 0
+  classification:
+    - attack.T1110
+  behavior: "http:bruteforce"
+  label: "Radicale Bruteforce"
+  remediation: true
