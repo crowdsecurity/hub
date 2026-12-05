@@ -1,0 +1,40 @@
+# tinyauth BF scan
+type: leaky
+name: Zoey2936/tinyauth-bf
+description: "Detect Tinyauth bruteforce"
+filter: "evt.Meta.service == 'tinyauth' && evt.Meta.log_type == 'tinyauth_failed_auth'"
+#debug: true
+groupby: evt.Meta.source_ip
+leakspeed: 20s
+capacity: 5
+blackhole: 1m
+labels:
+  service: tinyauth
+  behavior: "http:bruteforce"
+  spoofable: 0
+  confidence: 3
+  classification:
+    - attack.T1110
+  label: "Tinyauth Bruteforce"
+  remediation: true
+---
+# tinyauth user-enum
+type: leaky
+name: Zoey2936/tinyauth-bf_user-enum
+description: "Detect Tinyauth user enumeration"
+filter: "evt.Meta.service == 'tinyauth' && evt.Meta.log_type == 'tinyauth_failed_auth'"
+groupby: evt.Meta.source_ip
+distinct: evt.Meta.user
+leakspeed: 1m
+capacity: 5
+blackhole: 1m
+labels:
+  service: tinyauth
+  behavior: "http:bruteforce"
+  spoofable: 0
+  confidence: 3
+  classification:
+    - attack.T1589
+    - attack.T1110
+  label: "Tinyauth User Enumeration"
+  remediation: true
