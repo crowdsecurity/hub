@@ -31,7 +31,7 @@ nodes:
         value: auth_failed
 
   - grok:
-      pattern: "^Failed to parse (1FA|Duo|TOTP|U2F) request body.*"
+      pattern: "^Failed to parse %{WORD:auth_type} request body$"
       expression: evt.Unmarshaled.authelia.msg
     statics:
       - meta: log_type
