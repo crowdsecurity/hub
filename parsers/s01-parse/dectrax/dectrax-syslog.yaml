@@ -4,21 +4,21 @@ description: "Parse DECTRAX decoy and deception syslog events"
 name: dectrax/dectrax-syslog
 nodes:
   # Node 1: Key-Value parsing for structured syslog (RFC 5424 / key-value payloads)
-  - filter: "ParseKVLax(evt.Parsed.message, evt.Unmarshaled, 'dectrax') == nil and (evt.Unmarshaled.dectrax.src_ip != nil or evt.Unmarshaled.dectrax.src != nil or evt.Unmarshaled.dectrax.attacker != nil)"
+  - filter: "ParseKVLax(evt.Parsed.message, evt.Unmarshaled, 'dectrax') == nil and (evt.Unmarshaled.dectrax.src_ip != '' or evt.Unmarshaled.dectrax.src != '' or evt.Unmarshaled.dectrax.attacker != '')"
     onsuccess: next_stage
     statics:
       - meta: log_type
         value: dectrax-decoy-breach
       - meta: service
-        expression: "evt.Unmarshaled.dectrax.decoy != nil ? evt.Unmarshaled.dectrax.decoy : 'dectrax'"
+        expression: "evt.Unmarshaled.dectrax.decoy != '' ? evt.Unmarshaled.dectrax.decoy : 'dectrax'"
       - meta: source_ip
-        expression: "evt.Unmarshaled.dectrax.src_ip != nil ? evt.Unmarshaled.dectrax.src_ip : (evt.Unmarshaled.dectrax.src != nil ? evt.Unmarshaled.dectrax.src : evt.Unmarshaled.dectrax.attacker)"
+        expression: "evt.Unmarshaled.dectrax.src_ip != '' ? evt.Unmarshaled.dectrax.src_ip : (evt.Unmarshaled.dectrax.src != '' ? evt.Unmarshaled.dectrax.src : evt.Unmarshaled.dectrax.attacker)"
       - meta: dest_port
-        expression: "evt.Unmarshaled.dectrax.dest_port != nil ? evt.Unmarshaled.dectrax.dest_port : (evt.Unmarshaled.dectrax.dpt != nil ? evt.Unmarshaled.dectrax.dpt : evt.Unmarshaled.dectrax.port)"
+        expression: "evt.Unmarshaled.dectrax.dest_port != '' ? evt.Unmarshaled.dectrax.dest_port : (evt.Unmarshaled.dectrax.dpt != '' ? evt.Unmarshaled.dectrax.dpt : evt.Unmarshaled.dectrax.port)"
       - meta: threat_level
-        expression: "evt.Unmarshaled.dectrax.threat_level != nil ? evt.Unmarshaled.dectrax.threat_level : (evt.Unmarshaled.dectrax.severity != nil ? evt.Unmarshaled.dectrax.severity : 'critical')"
+        expression: "evt.Unmarshaled.dectrax.threat_level != '' ? evt.Unmarshaled.dectrax.threat_level : (evt.Unmarshaled.dectrax.severity != '' ? evt.Unmarshaled.dectrax.severity : 'critical')"
       - meta: action
-        expression: "evt.Unmarshaled.dectrax.action != nil ? evt.Unmarshaled.dectrax.action : 'alert'"
+        expression: "evt.Unmarshaled.dectrax.action != '' ? evt.Unmarshaled.dectrax.action : 'alert'"
 
   # Node 2: Grok pattern for traditional syslog format
   - grok:
