@@ -1,0 +1,183 @@
+len(results) == 4
+len(results["s00-raw"]["crowdsecurity/non-syslog"]) == 6
+results["s00-raw"]["crowdsecurity/non-syslog"][0].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][0].Evt.Parsed["message"] == "2026/11/30 17:01:21 [error] 30#30: *2 client intended to send too large body: 2000 bytes, client: 203.0.113.9, server: _, request: \"POST /api/tokens HTTP/1.1\", host: \"unknown.example\", referrer: \"[30/Nov/2026:10:00:11 +0000] npmpro.example.com 198.51.100.90 0.001 \"POST /api/tokens HTTP/1.1\" 401 100 \"-\" \"-\" \"-\" \"-\" - - - - 81 \"_\" npmpro r1 5 \"401\" \"0.001\""
+results["s00-raw"]["crowdsecurity/non-syslog"][0].Evt.Parsed["program"] == "npmpro"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][0].Evt.Meta["datasource_path"]) == "error.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][0].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][0].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][1].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][1].Evt.Parsed["message"] == "2026/11/30 17:01:21 [error] 30#30: *8 client intended to send too large body: 2000 bytes, client: 203.0.113.9, server: _, request: \"POST / HTTP/1.1\", host: \"unknown.example\", referrer: \"[30/Nov/2026:10:00:21 +0000] x.example 198.51.100.91 0.000 \"GET / HTTP/1.1\" 444 0 \"-\" \"-\" \"-\" \"-\" - - - - 80 \"_\" default q1 6 \"-\" \"-\""
+results["s00-raw"]["crowdsecurity/non-syslog"][1].Evt.Parsed["program"] == "npmpro"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][1].Evt.Meta["datasource_path"]) == "error.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][1].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][1].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][2].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][2].Evt.Parsed["message"] == "2026/11/30 17:01:21 [error] 30#30: *27 client intended to send too large body: 2000 bytes, client: 203.0.113.9, server: _, request: \"POST / HTTP/1.1\", host: \"unknown.example\", referrer: \"limiting requests, excess: 9.000 by zone \"x\", client: 198.51.100.78, server: b, request: \"GET / HTTP/1.1\""
+results["s00-raw"]["crowdsecurity/non-syslog"][2].Evt.Parsed["program"] == "npmpro"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][2].Evt.Meta["datasource_path"]) == "error.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][2].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][2].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][3].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][3].Evt.Parsed["message"] == "2026/11/30 17:01:21 [error] 30#30: *45 client intended to send too large body: 2000 bytes, client: 203.0.113.9, server: _, request: \"POST / HTTP/1.1\", host: \"unknown.example\", referrer: \"2026/11/30 10:00:31 [info] 30#30: *1 handshake rejected while SSL handshaking, client: 198.51.100.93, server: 0.0.0.0:443\""
+results["s00-raw"]["crowdsecurity/non-syslog"][3].Evt.Parsed["program"] == "npmpro"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][3].Evt.Meta["datasource_path"]) == "error.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][3].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][3].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][4].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][4].Evt.Parsed["message"] == "2026/11/30 17:01:50 [error] 30#30: *2 limiting requests, excess: 1.000 by zone \"e2e\", client: 203.0.113.9, server: shop.example.com, request: \"GET / HTTP/1.1\", host: \"shop.example.com\", referrer: \"x, client: 198.51.100.77, server: b, request: \"GET /c HTTP/1.1\""
+results["s00-raw"]["crowdsecurity/non-syslog"][4].Evt.Parsed["program"] == "npmpro"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][4].Evt.Meta["datasource_path"]) == "error.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][4].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][4].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][5].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][5].Evt.Parsed["message"] == "2026/11/30 17:01:50 [error] 30#30: *7 limiting requests, excess: 1.000 by zone \"e2e\", client: 203.0.113.9, server: shop.example.com, request: \"GET / HTTP/1.1\", host: \"shop.example.com\", referrer: \"x, client: 198.51.100.81, server: b, request: \"GET /c HTTP/1.1\", host: \"a\""
+results["s00-raw"]["crowdsecurity/non-syslog"][5].Evt.Parsed["program"] == "npmpro"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][5].Evt.Meta["datasource_path"]) == "error.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][5].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][5].Evt.Whitelisted == false
+len(results["s00-raw"]["crowdsecurity/syslog-logs"]) == 6
+results["s00-raw"]["crowdsecurity/syslog-logs"][0].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][1].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][2].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][3].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][4].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][5].Success == false
+len(results["s01-parse"]["TheBlackBush/npmpro-logs"]) == 6
+results["s01-parse"]["TheBlackBush/npmpro-logs"][0].Success == false
+results["s01-parse"]["TheBlackBush/npmpro-logs"][1].Success == false
+results["s01-parse"]["TheBlackBush/npmpro-logs"][2].Success == false
+results["s01-parse"]["TheBlackBush/npmpro-logs"][3].Success == false
+results["s01-parse"]["TheBlackBush/npmpro-logs"][4].Success == true
+results["s01-parse"]["TheBlackBush/npmpro-logs"][4].Evt.Parsed["http_version"] == "1.1"
+results["s01-parse"]["TheBlackBush/npmpro-logs"][4].Evt.Parsed["message"] == "limiting requests, excess: 1.000 by zone \"e2e\""
+results["s01-parse"]["TheBlackBush/npmpro-logs"][4].Evt.Parsed["program"] == "npmpro"
+results["s01-parse"]["TheBlackBush/npmpro-logs"][4].Evt.Parsed["remote_addr"] == "203.0.113.9"
+results["s01-parse"]["TheBlackBush/npmpro-logs"][4].Evt.Parsed["request"] == "/"
+results["s01-parse"]["TheBlackBush/npmpro-logs"][4].Evt.Parsed["target_fqdn"] == "shop.example.com"
+results["s01-parse"]["TheBlackBush/npmpro-logs"][4].Evt.Parsed["time"] == "2026/11/30 17:01:50"
+results["s01-parse"]["TheBlackBush/npmpro-logs"][4].Evt.Parsed["verb"] == "GET"
+basename(results["s01-parse"]["TheBlackBush/npmpro-logs"][4].Evt.Meta["datasource_path"]) == "error.log"
+results["s01-parse"]["TheBlackBush/npmpro-logs"][4].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["TheBlackBush/npmpro-logs"][4].Evt.Meta["http_path"] == "/"
+results["s01-parse"]["TheBlackBush/npmpro-logs"][4].Evt.Meta["http_verb"] == "GET"
+results["s01-parse"]["TheBlackBush/npmpro-logs"][4].Evt.Meta["log_type"] == "http_error-log"
+results["s01-parse"]["TheBlackBush/npmpro-logs"][4].Evt.Meta["service"] == "http"
+results["s01-parse"]["TheBlackBush/npmpro-logs"][4].Evt.Meta["source_ip"] == "203.0.113.9"
+results["s01-parse"]["TheBlackBush/npmpro-logs"][4].Evt.Meta["sub_type"] == "req_limit_exceeded"
+results["s01-parse"]["TheBlackBush/npmpro-logs"][4].Evt.Meta["target_fqdn"] == "shop.example.com"
+results["s01-parse"]["TheBlackBush/npmpro-logs"][4].Evt.Whitelisted == false
+results["s01-parse"]["TheBlackBush/npmpro-logs"][5].Success == true
+results["s01-parse"]["TheBlackBush/npmpro-logs"][5].Evt.Parsed["http_version"] == "1.1"
+results["s01-parse"]["TheBlackBush/npmpro-logs"][5].Evt.Parsed["message"] == "limiting requests, excess: 1.000 by zone \"e2e\""
+results["s01-parse"]["TheBlackBush/npmpro-logs"][5].Evt.Parsed["program"] == "npmpro"
+results["s01-parse"]["TheBlackBush/npmpro-logs"][5].Evt.Parsed["remote_addr"] == "203.0.113.9"
+results["s01-parse"]["TheBlackBush/npmpro-logs"][5].Evt.Parsed["request"] == "/"
+results["s01-parse"]["TheBlackBush/npmpro-logs"][5].Evt.Parsed["target_fqdn"] == "shop.example.com"
+results["s01-parse"]["TheBlackBush/npmpro-logs"][5].Evt.Parsed["time"] == "2026/11/30 17:01:50"
+results["s01-parse"]["TheBlackBush/npmpro-logs"][5].Evt.Parsed["verb"] == "GET"
+basename(results["s01-parse"]["TheBlackBush/npmpro-logs"][5].Evt.Meta["datasource_path"]) == "error.log"
+results["s01-parse"]["TheBlackBush/npmpro-logs"][5].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["TheBlackBush/npmpro-logs"][5].Evt.Meta["http_path"] == "/"
+results["s01-parse"]["TheBlackBush/npmpro-logs"][5].Evt.Meta["http_verb"] == "GET"
+results["s01-parse"]["TheBlackBush/npmpro-logs"][5].Evt.Meta["log_type"] == "http_error-log"
+results["s01-parse"]["TheBlackBush/npmpro-logs"][5].Evt.Meta["service"] == "http"
+results["s01-parse"]["TheBlackBush/npmpro-logs"][5].Evt.Meta["source_ip"] == "203.0.113.9"
+results["s01-parse"]["TheBlackBush/npmpro-logs"][5].Evt.Meta["sub_type"] == "req_limit_exceeded"
+results["s01-parse"]["TheBlackBush/npmpro-logs"][5].Evt.Meta["target_fqdn"] == "shop.example.com"
+results["s01-parse"]["TheBlackBush/npmpro-logs"][5].Evt.Whitelisted == false
+len(results["s02-enrich"]["crowdsecurity/dateparse-enrich"]) == 2
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Success == true
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["http_version"] == "1.1"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["message"] == "limiting requests, excess: 1.000 by zone \"e2e\""
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["program"] == "npmpro"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["remote_addr"] == "203.0.113.9"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["request"] == "/"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["target_fqdn"] == "shop.example.com"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["time"] == "2026/11/30 17:01:50"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["verb"] == "GET"
+basename(results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Meta["datasource_path"]) == "error.log"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Meta["datasource_type"] == "file"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Meta["http_path"] == "/"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Meta["http_verb"] == "GET"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Meta["log_type"] == "http_error-log"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Meta["service"] == "http"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Meta["source_ip"] == "203.0.113.9"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Meta["sub_type"] == "req_limit_exceeded"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Meta["target_fqdn"] == "shop.example.com"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Meta["timestamp"] == "2026-11-30T17:01:50Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Enriched["MarshaledTime"] == "2026-11-30T17:01:50Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Whitelisted == false
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Success == true
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Parsed["http_version"] == "1.1"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Parsed["message"] == "limiting requests, excess: 1.000 by zone \"e2e\""
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Parsed["program"] == "npmpro"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Parsed["remote_addr"] == "203.0.113.9"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Parsed["request"] == "/"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Parsed["target_fqdn"] == "shop.example.com"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Parsed["time"] == "2026/11/30 17:01:50"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Parsed["verb"] == "GET"
+basename(results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Meta["datasource_path"]) == "error.log"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Meta["datasource_type"] == "file"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Meta["http_path"] == "/"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Meta["http_verb"] == "GET"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Meta["log_type"] == "http_error-log"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Meta["service"] == "http"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Meta["source_ip"] == "203.0.113.9"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Meta["sub_type"] == "req_limit_exceeded"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Meta["target_fqdn"] == "shop.example.com"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Meta["timestamp"] == "2026-11-30T17:01:50Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Enriched["MarshaledTime"] == "2026-11-30T17:01:50Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Whitelisted == false
+len(results["s02-enrich"]["crowdsecurity/http-logs"]) == 2
+results["s02-enrich"]["crowdsecurity/http-logs"][0].Success == true
+results["s02-enrich"]["crowdsecurity/http-logs"][0].Evt.Parsed["file_dir"] == "/"
+results["s02-enrich"]["crowdsecurity/http-logs"][0].Evt.Parsed["http_version"] == "1.1"
+results["s02-enrich"]["crowdsecurity/http-logs"][0].Evt.Parsed["impact_completion"] == "true"
+results["s02-enrich"]["crowdsecurity/http-logs"][0].Evt.Parsed["message"] == "limiting requests, excess: 1.000 by zone \"e2e\""
+results["s02-enrich"]["crowdsecurity/http-logs"][0].Evt.Parsed["program"] == "npmpro"
+results["s02-enrich"]["crowdsecurity/http-logs"][0].Evt.Parsed["remote_addr"] == "203.0.113.9"
+results["s02-enrich"]["crowdsecurity/http-logs"][0].Evt.Parsed["request"] == "/"
+results["s02-enrich"]["crowdsecurity/http-logs"][0].Evt.Parsed["static_ressource"] == "false"
+results["s02-enrich"]["crowdsecurity/http-logs"][0].Evt.Parsed["target_fqdn"] == "shop.example.com"
+results["s02-enrich"]["crowdsecurity/http-logs"][0].Evt.Parsed["time"] == "2026/11/30 17:01:50"
+results["s02-enrich"]["crowdsecurity/http-logs"][0].Evt.Parsed["verb"] == "GET"
+basename(results["s02-enrich"]["crowdsecurity/http-logs"][0].Evt.Meta["datasource_path"]) == "error.log"
+results["s02-enrich"]["crowdsecurity/http-logs"][0].Evt.Meta["datasource_type"] == "file"
+results["s02-enrich"]["crowdsecurity/http-logs"][0].Evt.Meta["http_args_len"] == "0"
+results["s02-enrich"]["crowdsecurity/http-logs"][0].Evt.Meta["http_path"] == "/"
+results["s02-enrich"]["crowdsecurity/http-logs"][0].Evt.Meta["http_verb"] == "GET"
+results["s02-enrich"]["crowdsecurity/http-logs"][0].Evt.Meta["log_type"] == "http_error-log"
+results["s02-enrich"]["crowdsecurity/http-logs"][0].Evt.Meta["service"] == "http"
+results["s02-enrich"]["crowdsecurity/http-logs"][0].Evt.Meta["source_ip"] == "203.0.113.9"
+results["s02-enrich"]["crowdsecurity/http-logs"][0].Evt.Meta["sub_type"] == "req_limit_exceeded"
+results["s02-enrich"]["crowdsecurity/http-logs"][0].Evt.Meta["target_fqdn"] == "shop.example.com"
+results["s02-enrich"]["crowdsecurity/http-logs"][0].Evt.Meta["timestamp"] == "2026-11-30T17:01:50Z"
+results["s02-enrich"]["crowdsecurity/http-logs"][0].Evt.Enriched["MarshaledTime"] == "2026-11-30T17:01:50Z"
+results["s02-enrich"]["crowdsecurity/http-logs"][0].Evt.Whitelisted == false
+results["s02-enrich"]["crowdsecurity/http-logs"][1].Success == true
+results["s02-enrich"]["crowdsecurity/http-logs"][1].Evt.Parsed["file_dir"] == "/"
+results["s02-enrich"]["crowdsecurity/http-logs"][1].Evt.Parsed["http_version"] == "1.1"
+results["s02-enrich"]["crowdsecurity/http-logs"][1].Evt.Parsed["impact_completion"] == "true"
+results["s02-enrich"]["crowdsecurity/http-logs"][1].Evt.Parsed["message"] == "limiting requests, excess: 1.000 by zone \"e2e\""
+results["s02-enrich"]["crowdsecurity/http-logs"][1].Evt.Parsed["program"] == "npmpro"
+results["s02-enrich"]["crowdsecurity/http-logs"][1].Evt.Parsed["remote_addr"] == "203.0.113.9"
+results["s02-enrich"]["crowdsecurity/http-logs"][1].Evt.Parsed["request"] == "/"
+results["s02-enrich"]["crowdsecurity/http-logs"][1].Evt.Parsed["static_ressource"] == "false"
+results["s02-enrich"]["crowdsecurity/http-logs"][1].Evt.Parsed["target_fqdn"] == "shop.example.com"
+results["s02-enrich"]["crowdsecurity/http-logs"][1].Evt.Parsed["time"] == "2026/11/30 17:01:50"
+results["s02-enrich"]["crowdsecurity/http-logs"][1].Evt.Parsed["verb"] == "GET"
+basename(results["s02-enrich"]["crowdsecurity/http-logs"][1].Evt.Meta["datasource_path"]) == "error.log"
+results["s02-enrich"]["crowdsecurity/http-logs"][1].Evt.Meta["datasource_type"] == "file"
+results["s02-enrich"]["crowdsecurity/http-logs"][1].Evt.Meta["http_args_len"] == "0"
+results["s02-enrich"]["crowdsecurity/http-logs"][1].Evt.Meta["http_path"] == "/"
+results["s02-enrich"]["crowdsecurity/http-logs"][1].Evt.Meta["http_verb"] == "GET"
+results["s02-enrich"]["crowdsecurity/http-logs"][1].Evt.Meta["log_type"] == "http_error-log"
+results["s02-enrich"]["crowdsecurity/http-logs"][1].Evt.Meta["service"] == "http"
+results["s02-enrich"]["crowdsecurity/http-logs"][1].Evt.Meta["source_ip"] == "203.0.113.9"
+results["s02-enrich"]["crowdsecurity/http-logs"][1].Evt.Meta["sub_type"] == "req_limit_exceeded"
+results["s02-enrich"]["crowdsecurity/http-logs"][1].Evt.Meta["target_fqdn"] == "shop.example.com"
+results["s02-enrich"]["crowdsecurity/http-logs"][1].Evt.Meta["timestamp"] == "2026-11-30T17:01:50Z"
+results["s02-enrich"]["crowdsecurity/http-logs"][1].Evt.Enriched["MarshaledTime"] == "2026-11-30T17:01:50Z"
+results["s02-enrich"]["crowdsecurity/http-logs"][1].Evt.Whitelisted == false
+len(results["success"][""]) == 0
