@@ -1,0 +1,15 @@
+parsers:
+- ./parsers/s01-parse/crowdsecurity/traefik-logs.yaml
+- crowdsecurity/syslog-logs
+- crowdsecurity/dateparse-enrich
+- crowdsecurity/http-logs
+- ./parsers/s02-enrich/pscriptos/matrix-media-whitelist.yaml
+scenarios:
+- crowdsecurity/http-crawl-non_statics
+postoverflows:
+- ""
+log_file: matrix-whitelist-crawl.log
+log_type: traefik
+labels: {}
+ignore_parsers: true
+override_statics: []

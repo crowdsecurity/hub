@@ -4371,7 +4371,7 @@
   },
   "crowdsecurity/vpatch-CVE-2026-114938": {
     "name": "crowdsecurity/vpatch-CVE-2026-114938",
-    "description": "Detects Java4Shell (OpenJDK AVX-512 Base64 decoder heap overflow): a base64/base64url token of 32+ chars ending in = whose length is not a multiple of 4, in auth/cookie headers and in parameters targeted by public PoCs",
+    "description": "Detects Java4Shell (OpenJDK AVX-512 Base64 decoder heap overflow): a base64/base64url token ending in = whose length is 1 to 3 chars past a multiple of 64, in auth/cookie headers and in parameters targeted by public PoCs",
     "label": "OpenJDK - RCE",
     "behaviors": [
       "http:exploit"
@@ -4479,6 +4479,29 @@
     ],
     "cwes": [
       "CWE-78"
+    ]
+  },
+  "crowdsecurity/vpatch-CVE-2026-132825": {
+    "name": "crowdsecurity/vpatch-CVE-2026-132825",
+    "description": "Detect 21 or more sharp s bytes in the _method override field, the pre-auth Ruby2Shell vector through Rack method override",
+    "label": "Ruby2Shell - RCE",
+    "behaviors": [
+      "http:exploit"
+    ],
+    "mitre_attacks": [
+      "TA0001:T1190"
+    ],
+    "confidence": 3,
+    "spoofable": 0,
+    "cti": true,
+    "service": "http",
+    "created_at": "2026-11-19T15:57:44",
+    "cves": [
+      "CVE-2026-132825"
+    ],
+    "cwes": [
+      "CWE-122",
+      "CWE-193"
     ]
   },
   "crowdsecurity/vpatch-CVE-2026-1557": {
@@ -5724,6 +5747,39 @@
     "service": "hestiacp",
     "created_at": "2025-05-01T10:24:27"
   },
+  "LearningSpot/ispconfig-bf": {
+    "name": "LearningSpot/ispconfig-bf",
+    "description": "Detect ISPConfig Bruteforce",
+    "label": "ISPConfig Bruteforce",
+    "behaviors": [
+      "http:bruteforce"
+    ],
+    "mitre_attacks": [
+      "TA0006:T1110"
+    ],
+    "confidence": 3,
+    "spoofable": 0,
+    "cti": true,
+    "service": "ispconfig",
+    "created_at": "2026-11-25T17:08:19"
+  },
+  "LearningSpot/ispconfig-bf-user-enum": {
+    "name": "LearningSpot/ispconfig-bf-user-enum",
+    "description": "Detect ISPConfig User Enumeration Bruteforce",
+    "label": "ISPConfig User Enumeration",
+    "behaviors": [
+      "http:bruteforce"
+    ],
+    "mitre_attacks": [
+      "TA0043:T1589",
+      "TA0006:T1110"
+    ],
+    "confidence": 3,
+    "spoofable": 0,
+    "cti": true,
+    "service": "ispconfig",
+    "created_at": "2026-11-25T17:08:19"
+  },
   "LearningSpot/litellm-bf": {
     "name": "LearningSpot/litellm-bf",
     "intent": "reconnaissance",
@@ -6067,6 +6123,22 @@
     "cti": true,
     "service": "webmin",
     "created_at": "2023-08-09T19:16:51"
+  },
+  "andrebrait/plex-unauthorized-probing": {
+    "name": "andrebrait/plex-unauthorized-probing",
+    "description": "Detect unauthenticated requests to many distinct Plex Media Server endpoints",
+    "label": "Plex Unauthorized Probing",
+    "behaviors": [
+      "http:scan"
+    ],
+    "mitre_attacks": [
+      "TA0043:T1595"
+    ],
+    "confidence": 2,
+    "spoofable": 0,
+    "cti": true,
+    "service": "plex",
+    "created_at": "2026-11-25T08:14:46"
   },
   "barnoux/crs-anomaly-score": {
     "name": "barnoux/crs-anomaly-score",
@@ -9647,6 +9719,54 @@
     "cti": true,
     "service": "http",
     "created_at": "2021-02-02T13:15:35"
+  },
+  "martyduniaud98/owncloud-bf": {
+    "name": "martyduniaud98/owncloud-bf",
+    "description": "Detect Owncloud bruteforce",
+    "label": "OwnCloud Bruteforce",
+    "behaviors": [
+      "http:bruteforce"
+    ],
+    "mitre_attacks": [
+      "TA0006:T1110"
+    ],
+    "confidence": 3,
+    "spoofable": 0,
+    "cti": true,
+    "service": "owncloud",
+    "created_at": "2026-11-26T11:04:41"
+  },
+  "martyduniaud98/owncloud-bf_domain_error": {
+    "name": "martyduniaud98/owncloud-bf_domain_error",
+    "description": "Detect Owncloud domain error",
+    "label": "OwnCloud Untrusted Domain",
+    "behaviors": [
+      "http:scan"
+    ],
+    "mitre_attacks": [
+      "TA0043:T1595"
+    ],
+    "confidence": 3,
+    "spoofable": 0,
+    "cti": true,
+    "service": "owncloud",
+    "created_at": "2026-11-26T11:04:41"
+  },
+  "martyduniaud98/owncloud-bf_user_enum": {
+    "name": "martyduniaud98/owncloud-bf_user_enum",
+    "description": "Detect Owncloud user enum bruteforce",
+    "label": "OwnCloud Bruteforce",
+    "behaviors": [
+      "http:bruteforce"
+    ],
+    "mitre_attacks": [
+      "TA0006:T1110"
+    ],
+    "confidence": 3,
+    "spoofable": 0,
+    "cti": true,
+    "service": "owncloud",
+    "created_at": "2026-11-26T11:04:41"
   },
   "melite/dovecot-slow-bf": {
     "name": "melite/dovecot-slow-bf",
