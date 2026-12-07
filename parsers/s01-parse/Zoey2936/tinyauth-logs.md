@@ -4,8 +4,8 @@ Requires the following Tinyauth configuration:
 ```
 TINYAUTH_LOG_JSON=true
 TINYAUTH_LOG_STREAMS_AUDIT_ENABLED=true
-# when running behind a reverse proxy (Traefik, Caddy, nginx...), set its address/CIDR
-TINYAUTH_AUTH_TRUSTEDPROXIES=<reverse proxy IP or CIDR>
+# when running behind a reverse proxy (Traefik, Caddy, nginx...), set its exact IP; a broad CIDR lets hosts in that range spoof their IP
+TINYAUTH_AUTH_TRUSTEDPROXIES=<reverse proxy IP>
 ```
 
 ```yaml
