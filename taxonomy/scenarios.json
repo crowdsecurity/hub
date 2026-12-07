@@ -5878,6 +5878,70 @@
     "service": "cowrie",
     "created_at": "2026-10-14T08:53:12"
   },
+  "TheBlackBush/npmpro-bad-requests": {
+    "name": "TheBlackBush/npmpro-bad-requests",
+    "description": "Detect clients that send many bad requests to NPMpro (400 from nginx itself, or 444 from the default site)",
+    "label": "NPMpro bad requests",
+    "behaviors": [
+      "http:scan"
+    ],
+    "mitre_attacks": [
+      "TA0043:T1595"
+    ],
+    "confidence": 2,
+    "spoofable": 0,
+    "cti": true,
+    "service": "http",
+    "created_at": "2026-12-07T14:46:54"
+  },
+  "TheBlackBush/npmpro-login-bf": {
+    "name": "TheBlackBush/npmpro-login-bf",
+    "description": "Detect bruteforce on the NPMpro web UI login",
+    "label": "NPMpro Login Bruteforce",
+    "behaviors": [
+      "http:bruteforce"
+    ],
+    "mitre_attacks": [
+      "TA0006:T1110"
+    ],
+    "confidence": 3,
+    "spoofable": 0,
+    "cti": true,
+    "service": "npmpro",
+    "created_at": "2026-12-07T14:46:54"
+  },
+  "TheBlackBush/npmpro-stream-tls-probe": {
+    "name": "TheBlackBush/npmpro-stream-tls-probe",
+    "description": "Detect clients whose connections to an NPMpro TLS stream keep failing before the TLS handshake ends (stream log status 500)",
+    "label": "NPMpro TLS stream probe",
+    "behaviors": [
+      "tcp:scan"
+    ],
+    "mitre_attacks": [
+      "TA0043:T1595"
+    ],
+    "confidence": 1,
+    "spoofable": 0,
+    "cti": true,
+    "service": "tcp",
+    "created_at": "2026-12-07T14:46:54"
+  },
+  "TheBlackBush/npmpro-tls-probe": {
+    "name": "TheBlackBush/npmpro-tls-probe",
+    "description": "Detect clients that probe NPMpro at the TLS layer: rejected handshakes, old TLS versions, no shared cipher and data that is not TLS",
+    "label": "NPMpro TLS probe",
+    "behaviors": [
+      "tcp:scan"
+    ],
+    "mitre_attacks": [
+      "TA0043:T1595"
+    ],
+    "confidence": 2,
+    "spoofable": 0,
+    "cti": true,
+    "service": "tcp",
+    "created_at": "2026-12-07T14:46:54"
+  },
   "a1ad/meshcentral-bf": {
     "name": "a1ad/meshcentral-bf",
     "description": "Detect meshcentral bruteforce",
