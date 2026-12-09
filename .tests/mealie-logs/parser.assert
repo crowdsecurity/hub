@@ -1,5 +1,5 @@
 len(results) == 4
-len(results["s00-raw"]["crowdsecurity/non-syslog"]) == 10
+len(results["s00-raw"]["crowdsecurity/non-syslog"]) == 12
 results["s00-raw"]["crowdsecurity/non-syslog"][0].Success == true
 results["s00-raw"]["crowdsecurity/non-syslog"][0].Evt.Parsed["message"] == "ERROR    2025-07-16T19:42:45 - Incorrect username or password from 127.0.0.1"
 results["s00-raw"]["crowdsecurity/non-syslog"][0].Evt.Parsed["program"] == "mealie"
@@ -60,7 +60,19 @@ results["s00-raw"]["crowdsecurity/non-syslog"][9].Evt.Parsed["program"] == "meal
 basename(results["s00-raw"]["crowdsecurity/non-syslog"][9].Evt.Meta["datasource_path"]) == "mealie-logs.log"
 results["s00-raw"]["crowdsecurity/non-syslog"][9].Evt.Meta["datasource_type"] == "file"
 results["s00-raw"]["crowdsecurity/non-syslog"][9].Evt.Whitelisted == false
-len(results["s00-raw"]["crowdsecurity/syslog-logs"]) == 10
+results["s00-raw"]["crowdsecurity/non-syslog"][10].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][10].Evt.Parsed["message"] == "[ERROR|auth|L83] 2025-07-16T19:43:17: Incorrect username or password from 127.0.0.1"
+results["s00-raw"]["crowdsecurity/non-syslog"][10].Evt.Parsed["program"] == "mealie"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][10].Evt.Meta["datasource_path"]) == "mealie-logs.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][10].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][10].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][11].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][11].Evt.Parsed["message"] == "[**ERROR**|auth|L213] 2026-11-07T21:34:44: Incorrect username or password from 127.0.0.1"
+results["s00-raw"]["crowdsecurity/non-syslog"][11].Evt.Parsed["program"] == "mealie"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][11].Evt.Meta["datasource_path"]) == "mealie-logs.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][11].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][11].Evt.Whitelisted == false
+len(results["s00-raw"]["crowdsecurity/syslog-logs"]) == 12
 results["s00-raw"]["crowdsecurity/syslog-logs"][0].Success == false
 results["s00-raw"]["crowdsecurity/syslog-logs"][1].Success == false
 results["s00-raw"]["crowdsecurity/syslog-logs"][2].Success == false
@@ -71,7 +83,9 @@ results["s00-raw"]["crowdsecurity/syslog-logs"][6].Success == false
 results["s00-raw"]["crowdsecurity/syslog-logs"][7].Success == false
 results["s00-raw"]["crowdsecurity/syslog-logs"][8].Success == false
 results["s00-raw"]["crowdsecurity/syslog-logs"][9].Success == false
-len(results["s01-parse"]["Jgigantino31/mealie-logs"]) == 10
+results["s00-raw"]["crowdsecurity/syslog-logs"][10].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][11].Success == false
+len(results["s01-parse"]["Jgigantino31/mealie-logs"]) == 12
 results["s01-parse"]["Jgigantino31/mealie-logs"][0].Success == true
 results["s01-parse"]["Jgigantino31/mealie-logs"][0].Evt.Parsed["message"] == "ERROR    2025-07-16T19:42:45 - Incorrect username or password from 127.0.0.1"
 results["s01-parse"]["Jgigantino31/mealie-logs"][0].Evt.Parsed["program"] == "mealie"
@@ -122,7 +136,29 @@ results["s01-parse"]["Jgigantino31/mealie-logs"][8].Evt.Meta["service"] == "meal
 results["s01-parse"]["Jgigantino31/mealie-logs"][8].Evt.Meta["source_ip"] == "127.0.0.1"
 results["s01-parse"]["Jgigantino31/mealie-logs"][8].Evt.Whitelisted == false
 results["s01-parse"]["Jgigantino31/mealie-logs"][9].Success == false
-len(results["s02-enrich"]["crowdsecurity/dateparse-enrich"]) == 4
+results["s01-parse"]["Jgigantino31/mealie-logs"][10].Success == true
+results["s01-parse"]["Jgigantino31/mealie-logs"][10].Evt.Parsed["message"] == "[ERROR|auth|L83] 2025-07-16T19:43:17: Incorrect username or password from 127.0.0.1"
+results["s01-parse"]["Jgigantino31/mealie-logs"][10].Evt.Parsed["program"] == "mealie"
+results["s01-parse"]["Jgigantino31/mealie-logs"][10].Evt.Parsed["source_ip"] == "127.0.0.1"
+results["s01-parse"]["Jgigantino31/mealie-logs"][10].Evt.Parsed["timestamp"] == "2025-07-16T19:43:17"
+basename(results["s01-parse"]["Jgigantino31/mealie-logs"][10].Evt.Meta["datasource_path"]) == "mealie-logs.log"
+results["s01-parse"]["Jgigantino31/mealie-logs"][10].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["Jgigantino31/mealie-logs"][10].Evt.Meta["log_type"] == "mealie_failed_auth"
+results["s01-parse"]["Jgigantino31/mealie-logs"][10].Evt.Meta["service"] == "mealie"
+results["s01-parse"]["Jgigantino31/mealie-logs"][10].Evt.Meta["source_ip"] == "127.0.0.1"
+results["s01-parse"]["Jgigantino31/mealie-logs"][10].Evt.Whitelisted == false
+results["s01-parse"]["Jgigantino31/mealie-logs"][11].Success == true
+results["s01-parse"]["Jgigantino31/mealie-logs"][11].Evt.Parsed["message"] == "[**ERROR**|auth|L213] 2026-11-07T21:34:44: Incorrect username or password from 127.0.0.1"
+results["s01-parse"]["Jgigantino31/mealie-logs"][11].Evt.Parsed["program"] == "mealie"
+results["s01-parse"]["Jgigantino31/mealie-logs"][11].Evt.Parsed["source_ip"] == "127.0.0.1"
+results["s01-parse"]["Jgigantino31/mealie-logs"][11].Evt.Parsed["timestamp"] == "2026-11-07T21:34:44"
+basename(results["s01-parse"]["Jgigantino31/mealie-logs"][11].Evt.Meta["datasource_path"]) == "mealie-logs.log"
+results["s01-parse"]["Jgigantino31/mealie-logs"][11].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["Jgigantino31/mealie-logs"][11].Evt.Meta["log_type"] == "mealie_failed_auth"
+results["s01-parse"]["Jgigantino31/mealie-logs"][11].Evt.Meta["service"] == "mealie"
+results["s01-parse"]["Jgigantino31/mealie-logs"][11].Evt.Meta["source_ip"] == "127.0.0.1"
+results["s01-parse"]["Jgigantino31/mealie-logs"][11].Evt.Whitelisted == false
+len(results["s02-enrich"]["crowdsecurity/dateparse-enrich"]) == 6
 results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Success == true
 results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["message"] == "ERROR    2025-07-16T19:42:45 - Incorrect username or password from 127.0.0.1"
 results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["program"] == "mealie"
@@ -175,4 +211,30 @@ results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Meta["source_ip"]
 results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Meta["timestamp"] == "2025-07-16T19:43:16Z"
 results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Enriched["MarshaledTime"] == "2025-07-16T19:43:16Z"
 results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Whitelisted == false
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Success == true
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Parsed["message"] == "[ERROR|auth|L83] 2025-07-16T19:43:17: Incorrect username or password from 127.0.0.1"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Parsed["program"] == "mealie"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Parsed["source_ip"] == "127.0.0.1"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Parsed["timestamp"] == "2025-07-16T19:43:17"
+basename(results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Meta["datasource_path"]) == "mealie-logs.log"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Meta["datasource_type"] == "file"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Meta["log_type"] == "mealie_failed_auth"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Meta["service"] == "mealie"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Meta["source_ip"] == "127.0.0.1"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Meta["timestamp"] == "2025-07-16T19:43:17Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Enriched["MarshaledTime"] == "2025-07-16T19:43:17Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Whitelisted == false
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Success == true
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Parsed["message"] == "[**ERROR**|auth|L213] 2026-11-07T21:34:44: Incorrect username or password from 127.0.0.1"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Parsed["program"] == "mealie"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Parsed["source_ip"] == "127.0.0.1"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Parsed["timestamp"] == "2026-11-07T21:34:44"
+basename(results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Meta["datasource_path"]) == "mealie-logs.log"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Meta["datasource_type"] == "file"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Meta["log_type"] == "mealie_failed_auth"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Meta["service"] == "mealie"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Meta["source_ip"] == "127.0.0.1"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Meta["timestamp"] == "2026-11-07T21:34:44Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Enriched["MarshaledTime"] == "2026-11-07T21:34:44Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Whitelisted == false
 len(results["success"][""]) == 0
