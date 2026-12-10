@@ -6,6 +6,9 @@ inband:
     - filter: MatchKnownBot(req.RemoteAddr, req.UserAgent(), req.URL.Path, "legit_bots/meta.json")
       apply:
         - ExemptFromChallenge("meta")
+    - filter: MatchKnownBot(req.RemoteAddr, req.UserAgent(), req.URL.Path, "legit_bots/meta-asn.json")
+      apply:
+        - ExemptFromChallenge("meta")
     - filter: MatchKnownBot(req.RemoteAddr, req.UserAgent(), req.URL.Path, "legit_bots/discord.json")
       apply:
         - ExemptFromChallenge("discord")
@@ -32,6 +35,9 @@ inband:
 data:
   - source_url: https://hub-data.crowdsec.net/whitelists/benign_bots/legit_bots/meta.json
     dest_file: legit_bots/meta.json
+    type: bots
+  - source_url: https://hub-data.crowdsec.net/whitelists/benign_bots/legit_bots/meta-asn.json
+    dest_file: legit_bots/meta-asn.json
     type: bots
   - source_url: https://hub-data.crowdsec.net/whitelists/benign_bots/legit_bots/discord.json
     dest_file: legit_bots/discord.json
