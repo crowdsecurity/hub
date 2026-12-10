@@ -6,6 +6,9 @@ inband:
     - filter: MatchKnownBot(req.RemoteAddr, req.UserAgent(), req.URL.Path, "legit_bots/meta.json")
       apply:
         - ExemptFromChallenge("meta")
+    - filter: MatchKnownBot(req.RemoteAddr, req.UserAgent(), req.URL.Path, "legit_bots/meta-asn.json")
+      apply:
+        - ExemptFromChallenge("meta")
     - filter: MatchKnownBot(req.RemoteAddr, req.UserAgent(), req.URL.Path, "legit_bots/discord.json")
       apply:
         - ExemptFromChallenge("discord")
