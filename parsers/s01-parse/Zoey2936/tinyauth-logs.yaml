@@ -1,0 +1,15 @@
+name: Zoey2936/tinyauth-logs
+description: "Parse Tinyauth audit logs"
+filter: "evt.Parsed.program == 'tinyauth' && evt.Parsed.message startsWith '{' && UnmarshalJSON(evt.Parsed.message, evt.Unmarshaled, 'tinyauth') in ['', nil] && evt.Unmarshaled.tinyauth.stream == 'audit' && evt.Unmarshaled.tinyauth.event == 'login'"
+onsuccess: next_stage
+statics:
+  - meta: log_type
+    expression: "evt.Unmarshaled.tinyauth.result == 'success' ? 'auth_success' : 'tinyauth_failed_auth'"
+  - meta: source_ip
+    expression: evt.Unmarshaled.tinyauth.ip
+  - meta: user
+    expression: evt.Unmarshaled.tinyauth.username
+  - meta: service
+    value: tinyauth
+  - target: evt.StrTime
+    expression: evt.Unmarshaled.tinyauth.time
