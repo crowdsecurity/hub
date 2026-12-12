@@ -4,16 +4,18 @@ name: Jgigantino31/mealie-logs
 description: "Parse mealie logs"
 filter: "evt.Parsed.program == 'mealie'"
 pattern_syntax:
+  # Mealie logs the first X-Forwarded-For entry when the header is present, else the peer.
+  # A dual-stack listener reports IPv4 peers as IPv4-mapped IPv6 (::ffff:a.b.c.d): strip the prefix.
   MEALIE_CUSTOMDATE: "%{YEAR}-%{MONTHNUM}-%{MONTHDAY}T%{HOUR}:%{MINUTE}:%{SECOND}"
 nodes:
   - grok:
-      pattern: 'ERROR    %{MEALIE_CUSTOMDATE:timestamp} - Incorrect username or password from %{IP:source_ip}' # For logs collected directly from docker
+      pattern: '^ERROR +%{MEALIE_CUSTOMDATE:timestamp} - Incorrect username or password from (?:::ffff:)?%{IP:source_ip}$' # For logs collected directly from docker
       apply_on: message
       statics:
         - meta: log_type
           value: mealie_failed_auth
   - grok:
-      pattern: '^\[(?:\*\*)?ERROR(?:\*\*)?\|auth\|L[0-9]+\] %{MEALIE_CUSTOMDATE:timestamp}: Incorrect username or password from %{IP:source_ip}$' # For logs collected from log file
+      pattern: '^\[(?:\*\*)?ERROR(?:\*\*)?\|auth\|L[0-9]+\] %{MEALIE_CUSTOMDATE:timestamp}: Incorrect username or password from (?:::ffff:)?%{IP:source_ip}$' # For logs collected from log file
       apply_on: message
       statics:
         - meta: log_type
