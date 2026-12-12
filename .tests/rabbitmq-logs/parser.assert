@@ -1,0 +1,363 @@
+len(results) == 4
+len(results["s00-raw"]["crowdsecurity/non-syslog"]) == 13
+results["s00-raw"]["crowdsecurity/non-syslog"][0].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][0].Evt.Parsed["message"] == "2026-12-12 16:54:51.300827+00:00 [error] <0.1129.0> Error on AMQP connection <0.1129.0> (203.0.113.10:58670 -> 10.0.0.6:5672, state: starting):"
+results["s00-raw"]["crowdsecurity/non-syslog"][0].Evt.Parsed["program"] == "rabbitmq"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][0].Evt.Meta["datasource_path"]) == "rabbitmq-logs.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][0].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][0].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][1].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][1].Evt.Parsed["message"] == "2026-12-12 16:54:51.297873+00:00 [error] <0.1122.0> Error on AMQP connection <0.1122.0> (203.0.113.10:58660 -> 10.0.0.6:5672, user: 'guest', state: opening):"
+results["s00-raw"]["crowdsecurity/non-syslog"][1].Evt.Parsed["program"] == "rabbitmq"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][1].Evt.Meta["datasource_path"]) == "rabbitmq-logs.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][1].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][1].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][2].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][2].Evt.Parsed["message"] == "2026-12-12 16:50:52.142296+00:00 [error] <0.1080.0> closing AMQP connection 198.51.100.7:54082 -> 10.0.0.6:5672 (duration: '0ms'):"
+results["s00-raw"]["crowdsecurity/non-syslog"][2].Evt.Parsed["program"] == "rabbitmq"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][2].Evt.Meta["datasource_path"]) == "rabbitmq-logs.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][2].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][2].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][3].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][3].Evt.Parsed["message"] == "2025-10-26 09:55:12.302095+01:00 [error] <0.713162.0> closing AMQP connection 198.51.100.7:34344 -> 1.2.3.4:5672 (duration: '1ms'):"
+results["s00-raw"]["crowdsecurity/non-syslog"][3].Evt.Parsed["program"] == "rabbitmq"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][3].Evt.Meta["datasource_path"]) == "rabbitmq-logs.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][3].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][3].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][4].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][4].Evt.Parsed["message"] == "2025-10-27 10:12:03.113522+01:00 [error] <0.751.0> closing AMQP 1.0 connection (198.51.100.7:51270 -> 1.2.3.4:5672, duration: '1s'): RabbitMQ requires SASL security layer (expected protocol ID 3, but client sent protocol ID 2)"
+results["s00-raw"]["crowdsecurity/non-syslog"][4].Evt.Parsed["program"] == "rabbitmq"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][4].Evt.Meta["datasource_path"]) == "rabbitmq-logs.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][4].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][4].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][5].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][5].Evt.Parsed["message"] == "{\"time\":\"2026-12-12 16:52:00.885793+00:00\",\"level\":\"error\",\"msg\":\"Error on AMQP connection <0.1055.0> (203.0.113.10:59468 -> 10.0.0.7:5672, state: starting):\\nPLAIN login refused: user 'admin' - invalid credentials\",\"line\":898,\"pid\":\"<0.1055.0>\",\"file\":\"rabbit_reader.erl\",\"domain\":\"rabbitmq.connection\",\"mfa\":[\"rabbit_reader\",\"handle_exception\",3]}"
+results["s00-raw"]["crowdsecurity/non-syslog"][5].Evt.Parsed["program"] == "rabbitmq"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][5].Evt.Meta["datasource_path"]) == "rabbitmq-logs.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][5].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][5].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][6].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][6].Evt.Parsed["message"] == "{\"time\":\"2026-12-12 16:52:01.055797+00:00\",\"level\":\"error\",\"msg\":\"closing AMQP connection 198.51.100.7:59470 -> 10.0.0.7:5672 (duration: '0ms'):\\nHTTP GET request detected on AMQP port. Ensure the client is connecting to the correct port.\",\"line\":471,\"pid\":\"<0.1061.0>\",\"file\":\"rabbit_reader.erl\",\"domain\":\"rabbitmq.connection\",\"mfa\":[\"rabbit_reader\",\"log_connection_exception_with_severity\",3]}"
+results["s00-raw"]["crowdsecurity/non-syslog"][6].Evt.Parsed["program"] == "rabbitmq"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][6].Evt.Meta["datasource_path"]) == "rabbitmq-logs.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][6].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][6].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][7].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][7].Evt.Parsed["message"] == "2026-12-12 16:50:51.931503+00:00 [info] <0.1055.0> accepting AMQP connection 203.0.113.10:59450 -> 10.0.0.6:5672"
+results["s00-raw"]["crowdsecurity/non-syslog"][7].Evt.Parsed["program"] == "rabbitmq"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][7].Evt.Meta["datasource_path"]) == "rabbitmq-logs.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][7].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][7].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][8].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][8].Evt.Parsed["message"] == "2026-12-12 16:54:51.300827+00:00 [error] <0.1129.0> PLAIN login refused: user 'guest' - invalid credentials"
+results["s00-raw"]["crowdsecurity/non-syslog"][8].Evt.Parsed["program"] == "rabbitmq"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][8].Evt.Meta["datasource_path"]) == "rabbitmq-logs.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][8].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][8].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][9].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][9].Evt.Parsed["message"] == "2026-12-12 16:51:02.174184+00:00 [error] <0.1092.0> closing AMQP connection <0.1092.0> (192.0.2.44:54110 -> 10.0.0.6:5672, duration: '10s'):"
+results["s00-raw"]["crowdsecurity/non-syslog"][9].Evt.Parsed["program"] == "rabbitmq"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][9].Evt.Meta["datasource_path"]) == "rabbitmq-logs.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][9].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][9].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][10].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][10].Evt.Parsed["message"] == "2026-12-12 16:50:51.946351+00:00 [warning] <0.1067.0> closing AMQP connection <0.1067.0> (192.0.2.44:59474 -> 10.0.0.6:5672, vhost: '/', user: 'guest', duration: '8ms'):"
+results["s00-raw"]["crowdsecurity/non-syslog"][10].Evt.Parsed["program"] == "rabbitmq"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][10].Evt.Meta["datasource_path"]) == "rabbitmq-logs.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][10].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][10].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][11].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][11].Evt.Parsed["message"] == "2026-12-12 16:50:51.939641+00:00 [info] <0.1067.0> connection 192.0.2.44:59474 -> 10.0.0.6:5672: user 'guest' authenticated and granted access to vhost '/'"
+results["s00-raw"]["crowdsecurity/non-syslog"][11].Evt.Parsed["program"] == "rabbitmq"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][11].Evt.Meta["datasource_path"]) == "rabbitmq-logs.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][11].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][11].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][12].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][12].Evt.Parsed["message"] == "2026-12-12 16:50:52.112118+00:00 [warning] <0.1074.0> HTTP access denied: user 'admin' - invalid credentials"
+results["s00-raw"]["crowdsecurity/non-syslog"][12].Evt.Parsed["program"] == "rabbitmq"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][12].Evt.Meta["datasource_path"]) == "rabbitmq-logs.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][12].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][12].Evt.Whitelisted == false
+len(results["s00-raw"]["crowdsecurity/syslog-logs"]) == 13
+results["s00-raw"]["crowdsecurity/syslog-logs"][0].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][1].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][2].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][3].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][4].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][5].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][6].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][7].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][8].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][9].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][10].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][11].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][12].Success == false
+len(results["s01-parse"]["zerotracedev/rabbitmq-logs"]) == 13
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][0].Success == true
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][0].Evt.Parsed["dest_ip"] == "10.0.0.6"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][0].Evt.Parsed["dest_port"] == "5672"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][0].Evt.Parsed["level"] == "error"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][0].Evt.Parsed["message"] == "2026-12-12 16:54:51.300827+00:00 [error] <0.1129.0> Error on AMQP connection <0.1129.0> (203.0.113.10:58670 -> 10.0.0.6:5672, state: starting):"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][0].Evt.Parsed["pid"] == "0.1129.0"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][0].Evt.Parsed["program"] == "rabbitmq"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][0].Evt.Parsed["source_ip"] == "203.0.113.10"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][0].Evt.Parsed["source_port"] == "58670"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][0].Evt.Parsed["state"] == "starting"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][0].Evt.Parsed["time"] == "2026-12-12 16:54:51.300827+00:00"
+basename(results["s01-parse"]["zerotracedev/rabbitmq-logs"][0].Evt.Meta["datasource_path"]) == "rabbitmq-logs.log"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][0].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][0].Evt.Meta["log_type"] == "rabbitmq_failed_auth"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][0].Evt.Meta["service"] == "rabbitmq"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][0].Evt.Meta["source_ip"] == "203.0.113.10"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][0].Evt.Whitelisted == false
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][1].Success == true
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][1].Evt.Parsed["dest_ip"] == "10.0.0.6"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][1].Evt.Parsed["dest_port"] == "5672"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][1].Evt.Parsed["level"] == "error"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][1].Evt.Parsed["message"] == "2026-12-12 16:54:51.297873+00:00 [error] <0.1122.0> Error on AMQP connection <0.1122.0> (203.0.113.10:58660 -> 10.0.0.6:5672, user: 'guest', state: opening):"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][1].Evt.Parsed["pid"] == "0.1122.0"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][1].Evt.Parsed["program"] == "rabbitmq"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][1].Evt.Parsed["source_ip"] == "203.0.113.10"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][1].Evt.Parsed["source_port"] == "58660"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][1].Evt.Parsed["state"] == "opening"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][1].Evt.Parsed["time"] == "2026-12-12 16:54:51.297873+00:00"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][1].Evt.Parsed["user"] == "guest"
+basename(results["s01-parse"]["zerotracedev/rabbitmq-logs"][1].Evt.Meta["datasource_path"]) == "rabbitmq-logs.log"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][1].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][1].Evt.Meta["log_type"] == "rabbitmq_failed_auth"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][1].Evt.Meta["service"] == "rabbitmq"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][1].Evt.Meta["source_ip"] == "203.0.113.10"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][1].Evt.Meta["user"] == "guest"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][1].Evt.Whitelisted == false
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][2].Success == true
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][2].Evt.Parsed["dest_ip"] == "10.0.0.6"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][2].Evt.Parsed["dest_port"] == "5672"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][2].Evt.Parsed["duration"] == "0ms"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][2].Evt.Parsed["level"] == "error"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][2].Evt.Parsed["message"] == "2026-12-12 16:50:52.142296+00:00 [error] <0.1080.0> closing AMQP connection 198.51.100.7:54082 -> 10.0.0.6:5672 (duration: '0ms'):"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][2].Evt.Parsed["pid"] == "0.1080.0"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][2].Evt.Parsed["program"] == "rabbitmq"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][2].Evt.Parsed["source_ip"] == "198.51.100.7"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][2].Evt.Parsed["source_port"] == "54082"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][2].Evt.Parsed["time"] == "2026-12-12 16:50:52.142296+00:00"
+basename(results["s01-parse"]["zerotracedev/rabbitmq-logs"][2].Evt.Meta["datasource_path"]) == "rabbitmq-logs.log"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][2].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][2].Evt.Meta["log_type"] == "rabbitmq_protocol_probe"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][2].Evt.Meta["service"] == "rabbitmq"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][2].Evt.Meta["source_ip"] == "198.51.100.7"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][2].Evt.Whitelisted == false
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][3].Success == true
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][3].Evt.Parsed["dest_ip"] == "1.2.3.4"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][3].Evt.Parsed["dest_port"] == "5672"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][3].Evt.Parsed["duration"] == "1ms"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][3].Evt.Parsed["level"] == "error"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][3].Evt.Parsed["message"] == "2025-10-26 09:55:12.302095+01:00 [error] <0.713162.0> closing AMQP connection 198.51.100.7:34344 -> 1.2.3.4:5672 (duration: '1ms'):"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][3].Evt.Parsed["pid"] == "0.713162.0"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][3].Evt.Parsed["program"] == "rabbitmq"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][3].Evt.Parsed["source_ip"] == "198.51.100.7"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][3].Evt.Parsed["source_port"] == "34344"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][3].Evt.Parsed["time"] == "2025-10-26 09:55:12.302095+01:00"
+basename(results["s01-parse"]["zerotracedev/rabbitmq-logs"][3].Evt.Meta["datasource_path"]) == "rabbitmq-logs.log"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][3].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][3].Evt.Meta["log_type"] == "rabbitmq_protocol_probe"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][3].Evt.Meta["service"] == "rabbitmq"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][3].Evt.Meta["source_ip"] == "198.51.100.7"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][3].Evt.Whitelisted == false
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][4].Success == true
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][4].Evt.Parsed["dest_ip"] == "1.2.3.4"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][4].Evt.Parsed["dest_port"] == "5672"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][4].Evt.Parsed["duration"] == "1s"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][4].Evt.Parsed["level"] == "error"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][4].Evt.Parsed["message"] == "2025-10-27 10:12:03.113522+01:00 [error] <0.751.0> closing AMQP 1.0 connection (198.51.100.7:51270 -> 1.2.3.4:5672, duration: '1s'): RabbitMQ requires SASL security layer (expected protocol ID 3, but client sent protocol ID 2)"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][4].Evt.Parsed["pid"] == "0.751.0"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][4].Evt.Parsed["program"] == "rabbitmq"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][4].Evt.Parsed["reason"] == "RabbitMQ requires SASL security layer (expected protocol ID 3, but client sent protocol ID 2)"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][4].Evt.Parsed["source_ip"] == "198.51.100.7"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][4].Evt.Parsed["source_port"] == "51270"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][4].Evt.Parsed["time"] == "2025-10-27 10:12:03.113522+01:00"
+basename(results["s01-parse"]["zerotracedev/rabbitmq-logs"][4].Evt.Meta["datasource_path"]) == "rabbitmq-logs.log"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][4].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][4].Evt.Meta["log_type"] == "rabbitmq_protocol_probe"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][4].Evt.Meta["service"] == "rabbitmq"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][4].Evt.Meta["source_ip"] == "198.51.100.7"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][4].Evt.Whitelisted == false
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][5].Success == true
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][5].Evt.Parsed["dest_ip"] == "10.0.0.7"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][5].Evt.Parsed["dest_port"] == "5672"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][5].Evt.Parsed["mechanism"] == "PLAIN"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][5].Evt.Parsed["message"] == "{\"time\":\"2026-12-12 16:52:00.885793+00:00\",\"level\":\"error\",\"msg\":\"Error on AMQP connection <0.1055.0> (203.0.113.10:59468 -> 10.0.0.7:5672, state: starting):\\nPLAIN login refused: user 'admin' - invalid credentials\",\"line\":898,\"pid\":\"<0.1055.0>\",\"file\":\"rabbit_reader.erl\",\"domain\":\"rabbitmq.connection\",\"mfa\":[\"rabbit_reader\",\"handle_exception\",3]}"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][5].Evt.Parsed["program"] == "rabbitmq"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][5].Evt.Parsed["reason"] == "invalid credentials"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][5].Evt.Parsed["source_ip"] == "203.0.113.10"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][5].Evt.Parsed["source_port"] == "59468"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][5].Evt.Parsed["state"] == "starting"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][5].Evt.Parsed["time"] == "2026-12-12 16:52:00.885793+00:00"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][5].Evt.Parsed["user"] == "admin"
+basename(results["s01-parse"]["zerotracedev/rabbitmq-logs"][5].Evt.Meta["datasource_path"]) == "rabbitmq-logs.log"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][5].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][5].Evt.Meta["log_type"] == "rabbitmq_failed_auth"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][5].Evt.Meta["service"] == "rabbitmq"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][5].Evt.Meta["source_ip"] == "203.0.113.10"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][5].Evt.Meta["user"] == "admin"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][5].Evt.Whitelisted == false
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][6].Success == true
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][6].Evt.Parsed["dest_ip"] == "10.0.0.7"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][6].Evt.Parsed["dest_port"] == "5672"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][6].Evt.Parsed["duration"] == "0ms"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][6].Evt.Parsed["message"] == "{\"time\":\"2026-12-12 16:52:01.055797+00:00\",\"level\":\"error\",\"msg\":\"closing AMQP connection 198.51.100.7:59470 -> 10.0.0.7:5672 (duration: '0ms'):\\nHTTP GET request detected on AMQP port. Ensure the client is connecting to the correct port.\",\"line\":471,\"pid\":\"<0.1061.0>\",\"file\":\"rabbit_reader.erl\",\"domain\":\"rabbitmq.connection\",\"mfa\":[\"rabbit_reader\",\"log_connection_exception_with_severity\",3]}"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][6].Evt.Parsed["program"] == "rabbitmq"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][6].Evt.Parsed["reason"] == "HTTP GET request detected on AMQP port. Ensure the client is connecting to the correct port."
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][6].Evt.Parsed["source_ip"] == "198.51.100.7"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][6].Evt.Parsed["source_port"] == "59470"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][6].Evt.Parsed["time"] == "2026-12-12 16:52:01.055797+00:00"
+basename(results["s01-parse"]["zerotracedev/rabbitmq-logs"][6].Evt.Meta["datasource_path"]) == "rabbitmq-logs.log"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][6].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][6].Evt.Meta["log_type"] == "rabbitmq_protocol_probe"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][6].Evt.Meta["service"] == "rabbitmq"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][6].Evt.Meta["source_ip"] == "198.51.100.7"
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][6].Evt.Whitelisted == false
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][7].Success == false
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][8].Success == false
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][9].Success == false
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][10].Success == false
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][11].Success == false
+results["s01-parse"]["zerotracedev/rabbitmq-logs"][12].Success == false
+len(results["s02-enrich"]["crowdsecurity/dateparse-enrich"]) == 7
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Success == true
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["dest_ip"] == "10.0.0.6"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["dest_port"] == "5672"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["level"] == "error"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["message"] == "2026-12-12 16:54:51.300827+00:00 [error] <0.1129.0> Error on AMQP connection <0.1129.0> (203.0.113.10:58670 -> 10.0.0.6:5672, state: starting):"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["pid"] == "0.1129.0"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["program"] == "rabbitmq"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["source_ip"] == "203.0.113.10"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["source_port"] == "58670"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["state"] == "starting"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["time"] == "2026-12-12 16:54:51.300827+00:00"
+basename(results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Meta["datasource_path"]) == "rabbitmq-logs.log"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Meta["datasource_type"] == "file"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Meta["log_type"] == "rabbitmq_failed_auth"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Meta["service"] == "rabbitmq"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Meta["source_ip"] == "203.0.113.10"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Meta["timestamp"] == "2026-12-12T16:54:51.300827Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Enriched["MarshaledTime"] == "2026-12-12T16:54:51.300827Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Whitelisted == false
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Success == true
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Parsed["dest_ip"] == "10.0.0.6"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Parsed["dest_port"] == "5672"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Parsed["level"] == "error"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Parsed["message"] == "2026-12-12 16:54:51.297873+00:00 [error] <0.1122.0> Error on AMQP connection <0.1122.0> (203.0.113.10:58660 -> 10.0.0.6:5672, user: 'guest', state: opening):"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Parsed["pid"] == "0.1122.0"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Parsed["program"] == "rabbitmq"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Parsed["source_ip"] == "203.0.113.10"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Parsed["source_port"] == "58660"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Parsed["state"] == "opening"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Parsed["time"] == "2026-12-12 16:54:51.297873+00:00"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Parsed["user"] == "guest"
+basename(results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Meta["datasource_path"]) == "rabbitmq-logs.log"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Meta["datasource_type"] == "file"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Meta["log_type"] == "rabbitmq_failed_auth"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Meta["service"] == "rabbitmq"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Meta["source_ip"] == "203.0.113.10"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Meta["timestamp"] == "2026-12-12T16:54:51.297873Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Meta["user"] == "guest"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Enriched["MarshaledTime"] == "2026-12-12T16:54:51.297873Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Whitelisted == false
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Success == true
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Parsed["dest_ip"] == "10.0.0.6"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Parsed["dest_port"] == "5672"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Parsed["duration"] == "0ms"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Parsed["level"] == "error"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Parsed["message"] == "2026-12-12 16:50:52.142296+00:00 [error] <0.1080.0> closing AMQP connection 198.51.100.7:54082 -> 10.0.0.6:5672 (duration: '0ms'):"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Parsed["pid"] == "0.1080.0"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Parsed["program"] == "rabbitmq"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Parsed["source_ip"] == "198.51.100.7"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Parsed["source_port"] == "54082"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Parsed["time"] == "2026-12-12 16:50:52.142296+00:00"
+basename(results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Meta["datasource_path"]) == "rabbitmq-logs.log"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Meta["datasource_type"] == "file"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Meta["log_type"] == "rabbitmq_protocol_probe"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Meta["service"] == "rabbitmq"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Meta["source_ip"] == "198.51.100.7"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Meta["timestamp"] == "2026-12-12T16:50:52.142296Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Enriched["MarshaledTime"] == "2026-12-12T16:50:52.142296Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Whitelisted == false
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Success == true
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Parsed["dest_ip"] == "1.2.3.4"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Parsed["dest_port"] == "5672"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Parsed["duration"] == "1ms"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Parsed["level"] == "error"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Parsed["message"] == "2025-10-26 09:55:12.302095+01:00 [error] <0.713162.0> closing AMQP connection 198.51.100.7:34344 -> 1.2.3.4:5672 (duration: '1ms'):"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Parsed["pid"] == "0.713162.0"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Parsed["program"] == "rabbitmq"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Parsed["source_ip"] == "198.51.100.7"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Parsed["source_port"] == "34344"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Parsed["time"] == "2025-10-26 09:55:12.302095+01:00"
+basename(results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Meta["datasource_path"]) == "rabbitmq-logs.log"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Meta["datasource_type"] == "file"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Meta["log_type"] == "rabbitmq_protocol_probe"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Meta["service"] == "rabbitmq"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Meta["source_ip"] == "198.51.100.7"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Meta["timestamp"] == "2025-10-26T09:55:12.302095+01:00"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Enriched["MarshaledTime"] == "2025-10-26T09:55:12.302095+01:00"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Whitelisted == false
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Success == true
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Parsed["dest_ip"] == "1.2.3.4"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Parsed["dest_port"] == "5672"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Parsed["duration"] == "1s"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Parsed["level"] == "error"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Parsed["message"] == "2025-10-27 10:12:03.113522+01:00 [error] <0.751.0> closing AMQP 1.0 connection (198.51.100.7:51270 -> 1.2.3.4:5672, duration: '1s'): RabbitMQ requires SASL security layer (expected protocol ID 3, but client sent protocol ID 2)"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Parsed["pid"] == "0.751.0"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Parsed["program"] == "rabbitmq"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Parsed["reason"] == "RabbitMQ requires SASL security layer (expected protocol ID 3, but client sent protocol ID 2)"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Parsed["source_ip"] == "198.51.100.7"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Parsed["source_port"] == "51270"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Parsed["time"] == "2025-10-27 10:12:03.113522+01:00"
+basename(results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Meta["datasource_path"]) == "rabbitmq-logs.log"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Meta["datasource_type"] == "file"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Meta["log_type"] == "rabbitmq_protocol_probe"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Meta["service"] == "rabbitmq"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Meta["source_ip"] == "198.51.100.7"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Meta["timestamp"] == "2025-10-27T10:12:03.113522+01:00"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Enriched["MarshaledTime"] == "2025-10-27T10:12:03.113522+01:00"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Whitelisted == false
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Success == true
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Parsed["dest_ip"] == "10.0.0.7"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Parsed["dest_port"] == "5672"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Parsed["mechanism"] == "PLAIN"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Parsed["message"] == "{\"time\":\"2026-12-12 16:52:00.885793+00:00\",\"level\":\"error\",\"msg\":\"Error on AMQP connection <0.1055.0> (203.0.113.10:59468 -> 10.0.0.7:5672, state: starting):\\nPLAIN login refused: user 'admin' - invalid credentials\",\"line\":898,\"pid\":\"<0.1055.0>\",\"file\":\"rabbit_reader.erl\",\"domain\":\"rabbitmq.connection\",\"mfa\":[\"rabbit_reader\",\"handle_exception\",3]}"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Parsed["program"] == "rabbitmq"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Parsed["reason"] == "invalid credentials"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Parsed["source_ip"] == "203.0.113.10"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Parsed["source_port"] == "59468"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Parsed["state"] == "starting"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Parsed["time"] == "2026-12-12 16:52:00.885793+00:00"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Parsed["user"] == "admin"
+basename(results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Meta["datasource_path"]) == "rabbitmq-logs.log"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Meta["datasource_type"] == "file"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Meta["log_type"] == "rabbitmq_failed_auth"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Meta["service"] == "rabbitmq"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Meta["source_ip"] == "203.0.113.10"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Meta["timestamp"] == "2026-12-12T16:52:00.885793Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Meta["user"] == "admin"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Enriched["MarshaledTime"] == "2026-12-12T16:52:00.885793Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Whitelisted == false
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][6].Success == true
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][6].Evt.Parsed["dest_ip"] == "10.0.0.7"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][6].Evt.Parsed["dest_port"] == "5672"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][6].Evt.Parsed["duration"] == "0ms"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][6].Evt.Parsed["message"] == "{\"time\":\"2026-12-12 16:52:01.055797+00:00\",\"level\":\"error\",\"msg\":\"closing AMQP connection 198.51.100.7:59470 -> 10.0.0.7:5672 (duration: '0ms'):\\nHTTP GET request detected on AMQP port. Ensure the client is connecting to the correct port.\",\"line\":471,\"pid\":\"<0.1061.0>\",\"file\":\"rabbit_reader.erl\",\"domain\":\"rabbitmq.connection\",\"mfa\":[\"rabbit_reader\",\"log_connection_exception_with_severity\",3]}"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][6].Evt.Parsed["program"] == "rabbitmq"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][6].Evt.Parsed["reason"] == "HTTP GET request detected on AMQP port. Ensure the client is connecting to the correct port."
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][6].Evt.Parsed["source_ip"] == "198.51.100.7"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][6].Evt.Parsed["source_port"] == "59470"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][6].Evt.Parsed["time"] == "2026-12-12 16:52:01.055797+00:00"
+basename(results["s02-enrich"]["crowdsecurity/dateparse-enrich"][6].Evt.Meta["datasource_path"]) == "rabbitmq-logs.log"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][6].Evt.Meta["datasource_type"] == "file"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][6].Evt.Meta["log_type"] == "rabbitmq_protocol_probe"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][6].Evt.Meta["service"] == "rabbitmq"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][6].Evt.Meta["source_ip"] == "198.51.100.7"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][6].Evt.Meta["timestamp"] == "2026-12-12T16:52:01.055797Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][6].Evt.Enriched["MarshaledTime"] == "2026-12-12T16:52:01.055797Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][6].Evt.Whitelisted == false
+len(results["success"][""]) == 0

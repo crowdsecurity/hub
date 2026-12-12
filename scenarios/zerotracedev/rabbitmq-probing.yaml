@@ -1,0 +1,19 @@
+# Non-AMQP clients hammering the AMQP port
+type: leaky
+#debug: true
+name: zerotracedev/rabbitmq-probing
+description: "Detect non-AMQP protocol probing of the RabbitMQ AMQP port (scanners, HTTP/TLS/SSH probes)"
+filter: "evt.Meta.log_type == 'rabbitmq_protocol_probe'"
+groupby: evt.Meta.source_ip
+leakspeed: "30s"
+capacity: 3
+blackhole: 5m
+labels:
+  service: rabbitmq
+  behavior: "generic:scan"
+  classification:
+    - attack.T1046
+  spoofable: 0
+  confidence: 3
+  label: "RabbitMQ Protocol Probing"
+  remediation: true
