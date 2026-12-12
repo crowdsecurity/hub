@@ -1,0 +1,77 @@
+onsuccess: next_stage
+#debug: true
+name: zerotracedev/rabbitmq-logs
+description: "Parse RabbitMQ broker logs (plain text or JSON): failed AMQP authentication and non-AMQP protocol probes"
+filter: "evt.Parsed.program == 'rabbitmq'"
+pattern_syntax:
+  RMQ_PEER: '%{IP:source_ip}:%{INT:source_port} -> %{IP:dest_ip}:%{INT:dest_port}'
+nodes:
+  # ── Failed authentication during the AMQP 0-9-1 handshake ──
+  # RabbitMQ logs the refusal reason ("PLAIN login refused: user 'x' - invalid credentials")
+  # on the NEXT line, without the client address. The line below is the only one that
+  # carries both the address and the handshake state, so it is the one we match.
+  #   state: starting → credentials refused
+  #   state: opening  → authenticated, but access to the vhost refused
+  # 2026-12-12 16:54:51.300827+00:00 [error] <0.1129.0> Error on AMQP connection <0.1129.0> (172.17.0.1:58670 -> 172.17.0.6:5672, state: starting):
+  # 2026-12-12 16:54:51.297873+00:00 [error] <0.1122.0> Error on AMQP connection <0.1122.0> (172.17.0.1:58660 -> 172.17.0.6:5672, user: 'guest', state: opening):
+  - grok:
+      pattern: '^%{TIMESTAMP_ISO8601:time} \[%{WORD:level}\] <%{DATA:pid}> Error on AMQP connection <%{DATA}> \(%{RMQ_PEER}(, user: ''%{DATA:user}'')?, state: %{WORD:state}\):$'
+      apply_on: message
+      statics:
+        - meta: log_type
+          value: rabbitmq_failed_auth
+  # Same events with `log.console.formatter = json` / `log.file.formatter = json`:
+  # the multi-line message is kept in one JSON line, so the user and reason are available.
+  # {"time":"2026-12-12 16:52:00.885793+00:00","level":"error","msg":"Error on AMQP connection <0.1055.0> (172.17.0.1:59468 -> 172.17.0.7:5672, state: starting):\nPLAIN login refused: user 'admin' - invalid credentials",...}
+  - grok:
+      pattern: '^\{"time":"%{TIMESTAMP_ISO8601:time}".*"msg":"Error on AMQP connection <%{DATA}> \(%{RMQ_PEER}, state: %{WORD:state}\):\\n%{NOTSPACE:mechanism} login refused: user ''%{DATA:user}'' - %{DATA:reason}"'
+      apply_on: message
+      statics:
+        - meta: log_type
+          value: rabbitmq_failed_auth
+  - grok:
+      pattern: '^\{"time":"%{TIMESTAMP_ISO8601:time}".*"msg":"Error on AMQP connection <%{DATA}> \(%{RMQ_PEER}, user: ''%{DATA:user}'', state: %{WORD:state}\):\\n%{DATA:reason}"'
+      apply_on: message
+      statics:
+        - meta: log_type
+          value: rabbitmq_failed_auth
+
+  # ── Non-AMQP clients on the AMQP port (scanners, HTTP/TLS/SSH probes) ──
+  # Only the "address pair without parentheses" form is matched. It is emitted when the
+  # client did not speak AMQP at all (HTTP request, TLS hello, garbage header). Connections
+  # that were closed by the client or timed out during the handshake use a different form
+  # ("closing AMQP connection <pid> (addr, duration):") and are deliberately NOT matched:
+  # TCP health checks from load balancers produce those.
+  # 2026-12-12 16:50:52.142296+00:00 [error] <0.1080.0> closing AMQP connection 172.17.0.1:54082 -> 172.17.0.6:5672 (duration: '0ms'):
+  - grok:
+      pattern: '^%{TIMESTAMP_ISO8601:time} \[%{WORD:level}\] <%{DATA:pid}> closing AMQP connection %{RMQ_PEER} \(duration: ''%{DATA:duration}''\):$'
+      apply_on: message
+      statics:
+        - meta: log_type
+          value: rabbitmq_protocol_probe
+  # AMQP 1.0 listener, client skipped the SASL layer (reason is on the same line)
+  # 2025-10-27 10:12:03.113522+01:00 [error] <0.751.0> closing AMQP 1.0 connection (203.0.113.7:51270 -> 1.2.3.4:5672, duration: '1s'): RabbitMQ requires SASL security layer (expected protocol ID 3, but client sent protocol ID 2)
+  - grok:
+      pattern: '^%{TIMESTAMP_ISO8601:time} \[%{WORD:level}\] <%{DATA:pid}> closing AMQP 1.0 connection \(%{RMQ_PEER}, duration: ''%{DATA:duration}''\): %{GREEDYDATA:reason}$'
+      apply_on: message
+      statics:
+        - meta: log_type
+          value: rabbitmq_protocol_probe
+  # JSON variant
+  # {"time":"2026-12-12 16:52:01.055797+00:00","level":"error","msg":"closing AMQP connection 172.17.0.1:59470 -> 172.17.0.7:5672 (duration: '0ms'):\nHTTP GET request detected on AMQP port. Ensure the client is connecting to the correct port.",...}
+  - grok:
+      pattern: '^\{"time":"%{TIMESTAMP_ISO8601:time}".*"msg":"closing AMQP connection %{RMQ_PEER} \(duration: ''%{DATA:duration}''\):\\n%{DATA:reason}"'
+      apply_on: message
+      statics:
+        - meta: log_type
+          value: rabbitmq_protocol_probe
+
+statics:
+  - meta: service
+    value: rabbitmq
+  - meta: source_ip
+    expression: "evt.Parsed.source_ip"
+  - meta: user
+    expression: "evt.Parsed.user"
+  - target: evt.StrTime
+    expression: evt.Parsed.time
