@@ -7,13 +7,13 @@ pattern_syntax:
   # The IP grok pattern that ships with crowdsec is buggy and does not capture the last digit of an IP if it is the last thing it matches, and the last octet starts with a 2
   # https://github.com/crowdsecurity/crowdsec/issues/938
   IPv4_WORKAROUND: (?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)
-  IP_WORKAROUND: (?:%{IPV6}|%{IPv4_WORKAROUND})
+  IP_WORKAROUND: (?:(?i:::ffff:)%{IPv4_WORKAROUND}|%{IPV6}|%{IPv4_WORKAROUND})
   # sshd logs client-chosen text (usernames, disconnect reasons) as-is, so patterns are anchored to keep it from supplying the IP: https://github.com/crowdsecurity/hub/issues/2003
   # anchored copies of the built-in SSHD_FAIL, SSHD_USER_FAIL, SSHD_DISC_PREAUTH and SSHD_BAD_VERSION
   SSHD_FAIL_ANCHORED: '^Failed %{WORD:sshd_auth_type} for %{USERNAME:sshd_invalid_user} from %{IP:sshd_client_ip} port %{NUMBER:sshd_port} %{WORD:sshd_protocol}'
   SSHD_USER_FAIL_ANCHORED: '^Failed password for invalid user %{USERNAME:sshd_invalid_user} from %{IP:sshd_client_ip} port %{NUMBER:sshd_port} %{WORD:sshd_protocol}$'
   SSHD_DISC_PREAUTH_ANCHORED: '^Disconnected from %{IP:sshd_client_ip} port %{NUMBER:sshd_port}\s*(?:\[%{GREEDYDATA:sshd_privsep}\]|)'
-  SSHD_BAD_VERSION_ANCHORED: '^Bad protocol version identification ''%{GREEDYDATA}'' from %{IP:sshd_client_ip}'
+  SSHD_BAD_VERSION_ANCHORED: '^Bad protocol version identification ''%{GREEDYDATA}'' from %{IP_WORKAROUND:sshd_client_ip}'
   SSHD_AUTH_FAIL: '^pam_%{DATA:pam_type}\(sshd:auth\): authentication failure; logname= uid=%{NUMBER:uid}? euid=%{NUMBER:euid}? tty=ssh ruser= rhost=%{IP_WORKAROUND:sshd_client_ip}( %{SPACE}user=%{USERNAME:sshd_invalid_user})?'
   SSHD_MAGIC_VALUE_FAILED: '^Magic value check failed \(\d+\) on obfuscated handshake from %{IP_WORKAROUND:sshd_client_ip} port \d+'
   SSHD_INVALID_USER: '^Invalid user\s*%{USERNAME:sshd_invalid_user}? from %{IP_WORKAROUND:sshd_client_ip}( port \d+)?$'

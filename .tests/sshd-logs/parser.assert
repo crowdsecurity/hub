@@ -1,5 +1,5 @@
 len(results) == 3
-len(results["s00-raw"]["crowdsecurity/syslog-logs"]) == 26
+len(results["s00-raw"]["crowdsecurity/syslog-logs"]) == 29
 results["s00-raw"]["crowdsecurity/syslog-logs"][0].Success == true
 results["s00-raw"]["crowdsecurity/syslog-logs"][0].Evt.Parsed["logsource"] == "syslog"
 results["s00-raw"]["crowdsecurity/syslog-logs"][0].Evt.Parsed["message"] == "Invalid user pascal from 35.188.49.176 port 53502"
@@ -264,7 +264,37 @@ basename(results["s00-raw"]["crowdsecurity/syslog-logs"][25].Evt.Meta["datasourc
 results["s00-raw"]["crowdsecurity/syslog-logs"][25].Evt.Meta["datasource_type"] == "file"
 results["s00-raw"]["crowdsecurity/syslog-logs"][25].Evt.Meta["machine"] == "alpine"
 results["s00-raw"]["crowdsecurity/syslog-logs"][25].Evt.Whitelisted == false
-len(results["s01-parse"]["crowdsecurity/sshd-logs"]) == 26
+results["s00-raw"]["crowdsecurity/syslog-logs"][26].Success == true
+results["s00-raw"]["crowdsecurity/syslog-logs"][26].Evt.Parsed["logsource"] == "syslog"
+results["s00-raw"]["crowdsecurity/syslog-logs"][26].Evt.Parsed["message"] == "pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=::FFFF:198.51.100.151"
+results["s00-raw"]["crowdsecurity/syslog-logs"][26].Evt.Parsed["pid"] == "50033"
+results["s00-raw"]["crowdsecurity/syslog-logs"][26].Evt.Parsed["program"] == "sshd"
+results["s00-raw"]["crowdsecurity/syslog-logs"][26].Evt.Parsed["timestamp8601"] == "2026-11-16T20:37:38+01:00"
+basename(results["s00-raw"]["crowdsecurity/syslog-logs"][26].Evt.Meta["datasource_path"]) == "sshd-logs.log"
+results["s00-raw"]["crowdsecurity/syslog-logs"][26].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/syslog-logs"][26].Evt.Meta["machine"] == "testhost"
+results["s00-raw"]["crowdsecurity/syslog-logs"][26].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][27].Success == true
+results["s00-raw"]["crowdsecurity/syslog-logs"][27].Evt.Parsed["logsource"] == "syslog"
+results["s00-raw"]["crowdsecurity/syslog-logs"][27].Evt.Parsed["message"] == "pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=::ffff:198.51.100.151"
+results["s00-raw"]["crowdsecurity/syslog-logs"][27].Evt.Parsed["pid"] == "50033"
+results["s00-raw"]["crowdsecurity/syslog-logs"][27].Evt.Parsed["program"] == "sshd"
+results["s00-raw"]["crowdsecurity/syslog-logs"][27].Evt.Parsed["timestamp8601"] == "2026-11-16T20:37:38+01:00"
+basename(results["s00-raw"]["crowdsecurity/syslog-logs"][27].Evt.Meta["datasource_path"]) == "sshd-logs.log"
+results["s00-raw"]["crowdsecurity/syslog-logs"][27].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/syslog-logs"][27].Evt.Meta["machine"] == "testhost"
+results["s00-raw"]["crowdsecurity/syslog-logs"][27].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][28].Success == true
+results["s00-raw"]["crowdsecurity/syslog-logs"][28].Evt.Parsed["logsource"] == "syslog"
+results["s00-raw"]["crowdsecurity/syslog-logs"][28].Evt.Parsed["message"] == "Bad protocol version identification 'TEST-PROTOCOL' from ::FFFF:198.51.100.151"
+results["s00-raw"]["crowdsecurity/syslog-logs"][28].Evt.Parsed["pid"] == "50033"
+results["s00-raw"]["crowdsecurity/syslog-logs"][28].Evt.Parsed["program"] == "sshd"
+results["s00-raw"]["crowdsecurity/syslog-logs"][28].Evt.Parsed["timestamp8601"] == "2026-11-16T20:37:38+01:00"
+basename(results["s00-raw"]["crowdsecurity/syslog-logs"][28].Evt.Meta["datasource_path"]) == "sshd-logs.log"
+results["s00-raw"]["crowdsecurity/syslog-logs"][28].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/syslog-logs"][28].Evt.Meta["machine"] == "testhost"
+results["s00-raw"]["crowdsecurity/syslog-logs"][28].Evt.Whitelisted == false
+len(results["s01-parse"]["crowdsecurity/sshd-logs"]) == 29
 results["s01-parse"]["crowdsecurity/sshd-logs"][0].Success == true
 results["s01-parse"]["crowdsecurity/sshd-logs"][0].Evt.Parsed["logsource"] == "syslog"
 results["s01-parse"]["crowdsecurity/sshd-logs"][0].Evt.Parsed["message"] == "Invalid user pascal from 35.188.49.176 port 53502"
@@ -656,4 +686,52 @@ results["s01-parse"]["crowdsecurity/sshd-logs"][25].Evt.Meta["service"] == "ssh"
 results["s01-parse"]["crowdsecurity/sshd-logs"][25].Evt.Meta["source_ip"] == "2001:db8::42"
 results["s01-parse"]["crowdsecurity/sshd-logs"][25].Evt.Meta["target_user"] == "test"
 results["s01-parse"]["crowdsecurity/sshd-logs"][25].Evt.Whitelisted == false
+results["s01-parse"]["crowdsecurity/sshd-logs"][26].Success == true
+results["s01-parse"]["crowdsecurity/sshd-logs"][26].Evt.Parsed["euid"] == "0"
+results["s01-parse"]["crowdsecurity/sshd-logs"][26].Evt.Parsed["logsource"] == "syslog"
+results["s01-parse"]["crowdsecurity/sshd-logs"][26].Evt.Parsed["message"] == "pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=::FFFF:198.51.100.151"
+results["s01-parse"]["crowdsecurity/sshd-logs"][26].Evt.Parsed["pam_type"] == "unix"
+results["s01-parse"]["crowdsecurity/sshd-logs"][26].Evt.Parsed["pid"] == "50033"
+results["s01-parse"]["crowdsecurity/sshd-logs"][26].Evt.Parsed["program"] == "sshd"
+results["s01-parse"]["crowdsecurity/sshd-logs"][26].Evt.Parsed["sshd_client_ip"] == "::FFFF:198.51.100.151"
+results["s01-parse"]["crowdsecurity/sshd-logs"][26].Evt.Parsed["timestamp8601"] == "2026-11-16T20:37:38+01:00"
+results["s01-parse"]["crowdsecurity/sshd-logs"][26].Evt.Parsed["uid"] == "0"
+basename(results["s01-parse"]["crowdsecurity/sshd-logs"][26].Evt.Meta["datasource_path"]) == "sshd-logs.log"
+results["s01-parse"]["crowdsecurity/sshd-logs"][26].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["crowdsecurity/sshd-logs"][26].Evt.Meta["log_type"] == "ssh_failed-auth"
+results["s01-parse"]["crowdsecurity/sshd-logs"][26].Evt.Meta["machine"] == "testhost"
+results["s01-parse"]["crowdsecurity/sshd-logs"][26].Evt.Meta["service"] == "ssh"
+results["s01-parse"]["crowdsecurity/sshd-logs"][26].Evt.Meta["source_ip"] == "::FFFF:198.51.100.151"
+results["s01-parse"]["crowdsecurity/sshd-logs"][26].Evt.Whitelisted == false
+results["s01-parse"]["crowdsecurity/sshd-logs"][27].Success == true
+results["s01-parse"]["crowdsecurity/sshd-logs"][27].Evt.Parsed["euid"] == "0"
+results["s01-parse"]["crowdsecurity/sshd-logs"][27].Evt.Parsed["logsource"] == "syslog"
+results["s01-parse"]["crowdsecurity/sshd-logs"][27].Evt.Parsed["message"] == "pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=::ffff:198.51.100.151"
+results["s01-parse"]["crowdsecurity/sshd-logs"][27].Evt.Parsed["pam_type"] == "unix"
+results["s01-parse"]["crowdsecurity/sshd-logs"][27].Evt.Parsed["pid"] == "50033"
+results["s01-parse"]["crowdsecurity/sshd-logs"][27].Evt.Parsed["program"] == "sshd"
+results["s01-parse"]["crowdsecurity/sshd-logs"][27].Evt.Parsed["sshd_client_ip"] == "::ffff:198.51.100.151"
+results["s01-parse"]["crowdsecurity/sshd-logs"][27].Evt.Parsed["timestamp8601"] == "2026-11-16T20:37:38+01:00"
+results["s01-parse"]["crowdsecurity/sshd-logs"][27].Evt.Parsed["uid"] == "0"
+basename(results["s01-parse"]["crowdsecurity/sshd-logs"][27].Evt.Meta["datasource_path"]) == "sshd-logs.log"
+results["s01-parse"]["crowdsecurity/sshd-logs"][27].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["crowdsecurity/sshd-logs"][27].Evt.Meta["log_type"] == "ssh_failed-auth"
+results["s01-parse"]["crowdsecurity/sshd-logs"][27].Evt.Meta["machine"] == "testhost"
+results["s01-parse"]["crowdsecurity/sshd-logs"][27].Evt.Meta["service"] == "ssh"
+results["s01-parse"]["crowdsecurity/sshd-logs"][27].Evt.Meta["source_ip"] == "::ffff:198.51.100.151"
+results["s01-parse"]["crowdsecurity/sshd-logs"][27].Evt.Whitelisted == false
+results["s01-parse"]["crowdsecurity/sshd-logs"][28].Success == true
+results["s01-parse"]["crowdsecurity/sshd-logs"][28].Evt.Parsed["logsource"] == "syslog"
+results["s01-parse"]["crowdsecurity/sshd-logs"][28].Evt.Parsed["message"] == "Bad protocol version identification 'TEST-PROTOCOL' from ::FFFF:198.51.100.151"
+results["s01-parse"]["crowdsecurity/sshd-logs"][28].Evt.Parsed["pid"] == "50033"
+results["s01-parse"]["crowdsecurity/sshd-logs"][28].Evt.Parsed["program"] == "sshd"
+results["s01-parse"]["crowdsecurity/sshd-logs"][28].Evt.Parsed["sshd_client_ip"] == "::FFFF:198.51.100.151"
+results["s01-parse"]["crowdsecurity/sshd-logs"][28].Evt.Parsed["timestamp8601"] == "2026-11-16T20:37:38+01:00"
+basename(results["s01-parse"]["crowdsecurity/sshd-logs"][28].Evt.Meta["datasource_path"]) == "sshd-logs.log"
+results["s01-parse"]["crowdsecurity/sshd-logs"][28].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["crowdsecurity/sshd-logs"][28].Evt.Meta["machine"] == "testhost"
+results["s01-parse"]["crowdsecurity/sshd-logs"][28].Evt.Meta["service"] == "ssh"
+results["s01-parse"]["crowdsecurity/sshd-logs"][28].Evt.Meta["source_ip"] == "::FFFF:198.51.100.151"
+results["s01-parse"]["crowdsecurity/sshd-logs"][28].Evt.Whitelisted == false
 len(results["success"][""]) == 0
+
