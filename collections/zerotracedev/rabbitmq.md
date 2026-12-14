@@ -1,12 +1,20 @@
 A collection to protect a [RabbitMQ](https://www.rabbitmq.com/) broker exposed on the network:
 
-- RabbitMQ logs parser (plain text and JSON)
+- RabbitMQ JSON logs parser (IPv4 and IPv6)
 - AMQP authentication bruteforce detection
 - Non-AMQP protocol probing detection (scanners hitting port 5672)
 
-## Acquisition template
+## JSON logging is required
 
-Example acquisition for this collection:
+In `rabbitmq.conf`:
+
+```ini
+log.file.formatter = json
+```
+
+or, for containers logging to stdout, `log.console.formatter = json`. The plain-text format is not supported because a client can forge log lines through its username (see the parser documentation).
+
+## Acquisition template
 
 ```yaml
 ---
