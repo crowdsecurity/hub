@@ -1,0 +1,24 @@
+type: conditional
+name: srisowmya2000/http-anonymous-pagination
+description: Detect bursts of distinct anonymous result pages with high record counts
+filter: |
+  evt.Meta.log_type == 'pagination' && evt.Parsed.auth == 'anonymous' &&
+  evt.Parsed.status == '200' && evt.Parsed.host != '' &&
+  evt.Parsed.route != '' && evt.Parsed.page_key != '' &&
+  evt.Parsed.items matches '^[1-9][0-9]{0,6}$'
+groupby: evt.Meta.source_ip + '|' + evt.Parsed.host + '|' + evt.Parsed.route
+distinct: evt.Parsed.page_key
+capacity: -1
+cache_size: 64
+leakspeed: 10s
+condition: |
+  len(queue.Queue) > 30 &&
+  sum(map(queue.Queue, {int(#.Parsed.items)})) > 600
+blackhole: 5m
+labels:
+  service: http
+  label: High-volume anonymous pagination
+  behavior: "http:crawl"
+  confidence: 1
+  spoofable: 0
+  remediation: false
