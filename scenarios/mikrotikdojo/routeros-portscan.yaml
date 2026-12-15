@@ -1,0 +1,19 @@
+type: leaky
+name: mikrotikdojo/routeros-portscan
+description: "Detect slow port scans against a RouterOS router: one source hitting many distinct logged input ports"
+filter: "evt.Meta.log_type == 'routeros_input_log'"
+groupby: evt.Meta.source_ip
+distinct: evt.Meta.dest_port
+capacity: 10
+leakspeed: "120s"
+blackhole: 5m
+labels:
+  service: tcp
+  behavior: "tcp:scan"
+  confidence: 1
+  spoofable: 2
+  classification:
+    - attack.T1595.001
+    - attack.T1046
+  label: "RouterOS Port Scan"
+  remediation: true

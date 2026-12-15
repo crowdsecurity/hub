@@ -1,0 +1,272 @@
+len(results) == 4
+len(results["s00-raw"]["crowdsecurity/non-syslog"]) == 8
+results["s00-raw"]["crowdsecurity/non-syslog"][0].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][0].Evt.Parsed["message"] == "<30>Dec 15 04:51:05 gw WAN-SCAN input: in:pppoe-out1 out:(unknown 0), connection-state:new proto TCP (SYN), 198.51.100.15:50884->192.0.2.1:8728, len 40"
+results["s00-raw"]["crowdsecurity/non-syslog"][0].Evt.Parsed["program"] == "routeros"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][0].Evt.Meta["datasource_path"]) == "routeros-logs.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][0].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][0].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][1].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][1].Evt.Parsed["message"] == "<30>Dec 15 05:23:41 gw drop input: in:ether1 out:(unknown 0), connection-state:new src-mac 00:00:5e:00:53:01, proto UDP, 203.0.113.40:42105->192.0.2.1:5678, len 48"
+results["s00-raw"]["crowdsecurity/non-syslog"][1].Evt.Parsed["program"] == "routeros"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][1].Evt.Meta["datasource_path"]) == "routeros-logs.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][1].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][1].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][2].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][2].Evt.Parsed["message"] == "<30>Dec 15 05:33:09 gw input: in:ether1 out:(unknown 0), connection-state:new proto TCP (SYN), [2001:db8::66]:53059->[2001:db8::1]:8291, len 80"
+results["s00-raw"]["crowdsecurity/non-syslog"][2].Evt.Parsed["program"] == "routeros"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][2].Evt.Meta["datasource_path"]) == "routeros-logs.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][2].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][2].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][3].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][3].Evt.Parsed["message"] == "<29>Dec 15 06:01:00 gw login failure for user admin from 203.0.113.66 via winbox"
+results["s00-raw"]["crowdsecurity/non-syslog"][3].Evt.Parsed["program"] == "routeros"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][3].Evt.Meta["datasource_path"]) == "routeros-logs.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][3].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][3].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][4].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][4].Evt.Parsed["message"] == "<29>Dec 15 06:01:02 gw login failure for user support from 203.0.113.66 via ssh"
+results["s00-raw"]["crowdsecurity/non-syslog"][4].Evt.Parsed["program"] == "routeros"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][4].Evt.Meta["datasource_path"]) == "routeros-logs.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][4].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][4].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][5].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][5].Evt.Parsed["message"] == "<29>Dec 15 06:01:04 gw login failure for user api-user from 203.0.113.67 via api"
+results["s00-raw"]["crowdsecurity/non-syslog"][5].Evt.Parsed["program"] == "routeros"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][5].Evt.Meta["datasource_path"]) == "routeros-logs.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][5].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][5].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][6].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][6].Evt.Parsed["message"] == "<30>Dec 15 06:02:00 gw user admin logged in from 192.168.88.10 via winbox"
+results["s00-raw"]["crowdsecurity/non-syslog"][6].Evt.Parsed["program"] == "routeros"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][6].Evt.Meta["datasource_path"]) == "routeros-logs.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][6].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][6].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][7].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][7].Evt.Parsed["message"] == "<30>Dec 15 06:03:00 gw forward: in:ether1 out:bridge, connection-state:new proto TCP (SYN), 203.0.113.70:40000->192.168.88.20:443, len 60"
+results["s00-raw"]["crowdsecurity/non-syslog"][7].Evt.Parsed["program"] == "routeros"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][7].Evt.Meta["datasource_path"]) == "routeros-logs.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][7].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][7].Evt.Whitelisted == false
+len(results["s00-raw"]["crowdsecurity/syslog-logs"]) == 8
+results["s00-raw"]["crowdsecurity/syslog-logs"][0].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][1].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][2].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][3].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][4].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][5].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][6].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][7].Success == false
+len(results["s01-parse"]["mikrotikdojo/routeros-logs"]) == 8
+results["s01-parse"]["mikrotikdojo/routeros-logs"][0].Success == true
+results["s01-parse"]["mikrotikdojo/routeros-logs"][0].Evt.Parsed["dest_ip"] == "192.0.2.1"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][0].Evt.Parsed["dest_port"] == "8728"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][0].Evt.Parsed["in_interface"] == "pppoe-out1"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][0].Evt.Parsed["message"] == "<30>Dec 15 04:51:05 gw WAN-SCAN input: in:pppoe-out1 out:(unknown 0), connection-state:new proto TCP (SYN), 198.51.100.15:50884->192.0.2.1:8728, len 40"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][0].Evt.Parsed["program"] == "routeros"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][0].Evt.Parsed["proto"] == "TCP"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][0].Evt.Parsed["source_ip"] == "198.51.100.15"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][0].Evt.Parsed["src_port"] == "50884"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][0].Evt.Parsed["tcp_flags"] == "SYN"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][0].Evt.Parsed["timestamp"] == "Dec 15 04:51:05"
+basename(results["s01-parse"]["mikrotikdojo/routeros-logs"][0].Evt.Meta["datasource_path"]) == "routeros-logs.log"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][0].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][0].Evt.Meta["dest_port"] == "8728"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][0].Evt.Meta["log_type"] == "routeros_input_log"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][0].Evt.Meta["proto"] == "TCP"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][0].Evt.Meta["service"] == "tcp_udp"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][0].Evt.Meta["source_ip"] == "198.51.100.15"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][0].Evt.Whitelisted == false
+results["s01-parse"]["mikrotikdojo/routeros-logs"][1].Success == true
+results["s01-parse"]["mikrotikdojo/routeros-logs"][1].Evt.Parsed["dest_ip"] == "192.0.2.1"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][1].Evt.Parsed["dest_port"] == "5678"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][1].Evt.Parsed["in_interface"] == "ether1"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][1].Evt.Parsed["message"] == "<30>Dec 15 05:23:41 gw drop input: in:ether1 out:(unknown 0), connection-state:new src-mac 00:00:5e:00:53:01, proto UDP, 203.0.113.40:42105->192.0.2.1:5678, len 48"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][1].Evt.Parsed["program"] == "routeros"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][1].Evt.Parsed["proto"] == "UDP"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][1].Evt.Parsed["source_ip"] == "203.0.113.40"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][1].Evt.Parsed["src_port"] == "42105"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][1].Evt.Parsed["timestamp"] == "Dec 15 05:23:41"
+basename(results["s01-parse"]["mikrotikdojo/routeros-logs"][1].Evt.Meta["datasource_path"]) == "routeros-logs.log"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][1].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][1].Evt.Meta["dest_port"] == "5678"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][1].Evt.Meta["log_type"] == "routeros_input_log"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][1].Evt.Meta["proto"] == "UDP"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][1].Evt.Meta["service"] == "tcp_udp"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][1].Evt.Meta["source_ip"] == "203.0.113.40"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][1].Evt.Whitelisted == false
+results["s01-parse"]["mikrotikdojo/routeros-logs"][2].Success == true
+results["s01-parse"]["mikrotikdojo/routeros-logs"][2].Evt.Parsed["dest_ip"] == "2001:db8::1"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][2].Evt.Parsed["dest_port"] == "8291"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][2].Evt.Parsed["in_interface"] == "ether1"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][2].Evt.Parsed["message"] == "<30>Dec 15 05:33:09 gw input: in:ether1 out:(unknown 0), connection-state:new proto TCP (SYN), [2001:db8::66]:53059->[2001:db8::1]:8291, len 80"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][2].Evt.Parsed["program"] == "routeros"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][2].Evt.Parsed["proto"] == "TCP"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][2].Evt.Parsed["source_ip"] == "2001:db8::66"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][2].Evt.Parsed["src_port"] == "53059"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][2].Evt.Parsed["tcp_flags"] == "SYN"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][2].Evt.Parsed["timestamp"] == "Dec 15 05:33:09"
+basename(results["s01-parse"]["mikrotikdojo/routeros-logs"][2].Evt.Meta["datasource_path"]) == "routeros-logs.log"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][2].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][2].Evt.Meta["dest_port"] == "8291"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][2].Evt.Meta["log_type"] == "routeros_input_log"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][2].Evt.Meta["proto"] == "TCP"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][2].Evt.Meta["service"] == "tcp_udp"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][2].Evt.Meta["source_ip"] == "2001:db8::66"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][2].Evt.Whitelisted == false
+results["s01-parse"]["mikrotikdojo/routeros-logs"][3].Success == true
+results["s01-parse"]["mikrotikdojo/routeros-logs"][3].Evt.Parsed["message"] == "<29>Dec 15 06:01:00 gw login failure for user admin from 203.0.113.66 via winbox"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][3].Evt.Parsed["method"] == "winbox"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][3].Evt.Parsed["program"] == "routeros"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][3].Evt.Parsed["source_ip"] == "203.0.113.66"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][3].Evt.Parsed["timestamp"] == "Dec 15 06:01:00"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][3].Evt.Parsed["user"] == "admin"
+basename(results["s01-parse"]["mikrotikdojo/routeros-logs"][3].Evt.Meta["datasource_path"]) == "routeros-logs.log"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][3].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][3].Evt.Meta["log_type"] == "routeros_failed_auth"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][3].Evt.Meta["service"] == "winbox"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][3].Evt.Meta["source_ip"] == "203.0.113.66"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][3].Evt.Meta["target_user"] == "admin"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][3].Evt.Whitelisted == false
+results["s01-parse"]["mikrotikdojo/routeros-logs"][4].Success == true
+results["s01-parse"]["mikrotikdojo/routeros-logs"][4].Evt.Parsed["message"] == "<29>Dec 15 06:01:02 gw login failure for user support from 203.0.113.66 via ssh"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][4].Evt.Parsed["method"] == "ssh"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][4].Evt.Parsed["program"] == "routeros"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][4].Evt.Parsed["source_ip"] == "203.0.113.66"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][4].Evt.Parsed["timestamp"] == "Dec 15 06:01:02"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][4].Evt.Parsed["user"] == "support"
+basename(results["s01-parse"]["mikrotikdojo/routeros-logs"][4].Evt.Meta["datasource_path"]) == "routeros-logs.log"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][4].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][4].Evt.Meta["log_type"] == "routeros_failed_auth"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][4].Evt.Meta["service"] == "ssh"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][4].Evt.Meta["source_ip"] == "203.0.113.66"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][4].Evt.Meta["target_user"] == "support"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][4].Evt.Whitelisted == false
+results["s01-parse"]["mikrotikdojo/routeros-logs"][5].Success == true
+results["s01-parse"]["mikrotikdojo/routeros-logs"][5].Evt.Parsed["message"] == "<29>Dec 15 06:01:04 gw login failure for user api-user from 203.0.113.67 via api"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][5].Evt.Parsed["method"] == "api"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][5].Evt.Parsed["program"] == "routeros"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][5].Evt.Parsed["source_ip"] == "203.0.113.67"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][5].Evt.Parsed["timestamp"] == "Dec 15 06:01:04"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][5].Evt.Parsed["user"] == "api-user"
+basename(results["s01-parse"]["mikrotikdojo/routeros-logs"][5].Evt.Meta["datasource_path"]) == "routeros-logs.log"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][5].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][5].Evt.Meta["log_type"] == "routeros_failed_auth"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][5].Evt.Meta["service"] == "api"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][5].Evt.Meta["source_ip"] == "203.0.113.67"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][5].Evt.Meta["target_user"] == "api-user"
+results["s01-parse"]["mikrotikdojo/routeros-logs"][5].Evt.Whitelisted == false
+results["s01-parse"]["mikrotikdojo/routeros-logs"][6].Success == false
+results["s01-parse"]["mikrotikdojo/routeros-logs"][7].Success == false
+len(results["s02-enrich"]["crowdsecurity/dateparse-enrich"]) == 6
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Success == true
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["dest_ip"] == "192.0.2.1"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["dest_port"] == "8728"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["in_interface"] == "pppoe-out1"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["message"] == "<30>Dec 15 04:51:05 gw WAN-SCAN input: in:pppoe-out1 out:(unknown 0), connection-state:new proto TCP (SYN), 198.51.100.15:50884->192.0.2.1:8728, len 40"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["program"] == "routeros"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["proto"] == "TCP"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["source_ip"] == "198.51.100.15"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["src_port"] == "50884"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["tcp_flags"] == "SYN"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["timestamp"] == "Dec 15 04:51:05"
+basename(results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Meta["datasource_path"]) == "routeros-logs.log"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Meta["datasource_type"] == "file"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Meta["dest_port"] == "8728"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Meta["log_type"] == "routeros_input_log"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Meta["proto"] == "TCP"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Meta["service"] == "tcp_udp"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Meta["source_ip"] == "198.51.100.15"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Meta["timestamp"] == "2026-12-15T04:51:05Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Enriched["MarshaledTime"] == "2026-12-15T04:51:05Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Whitelisted == false
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Success == true
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Parsed["dest_ip"] == "192.0.2.1"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Parsed["dest_port"] == "5678"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Parsed["in_interface"] == "ether1"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Parsed["message"] == "<30>Dec 15 05:23:41 gw drop input: in:ether1 out:(unknown 0), connection-state:new src-mac 00:00:5e:00:53:01, proto UDP, 203.0.113.40:42105->192.0.2.1:5678, len 48"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Parsed["program"] == "routeros"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Parsed["proto"] == "UDP"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Parsed["source_ip"] == "203.0.113.40"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Parsed["src_port"] == "42105"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Parsed["timestamp"] == "Dec 15 05:23:41"
+basename(results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Meta["datasource_path"]) == "routeros-logs.log"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Meta["datasource_type"] == "file"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Meta["dest_port"] == "5678"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Meta["log_type"] == "routeros_input_log"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Meta["proto"] == "UDP"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Meta["service"] == "tcp_udp"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Meta["source_ip"] == "203.0.113.40"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Meta["timestamp"] == "2026-12-15T05:23:41Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Enriched["MarshaledTime"] == "2026-12-15T05:23:41Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Whitelisted == false
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Success == true
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Parsed["dest_ip"] == "2001:db8::1"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Parsed["dest_port"] == "8291"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Parsed["in_interface"] == "ether1"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Parsed["message"] == "<30>Dec 15 05:33:09 gw input: in:ether1 out:(unknown 0), connection-state:new proto TCP (SYN), [2001:db8::66]:53059->[2001:db8::1]:8291, len 80"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Parsed["program"] == "routeros"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Parsed["proto"] == "TCP"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Parsed["source_ip"] == "2001:db8::66"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Parsed["src_port"] == "53059"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Parsed["tcp_flags"] == "SYN"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Parsed["timestamp"] == "Dec 15 05:33:09"
+basename(results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Meta["datasource_path"]) == "routeros-logs.log"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Meta["datasource_type"] == "file"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Meta["dest_port"] == "8291"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Meta["log_type"] == "routeros_input_log"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Meta["proto"] == "TCP"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Meta["service"] == "tcp_udp"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Meta["source_ip"] == "2001:db8::66"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Meta["timestamp"] == "2026-12-15T05:33:09Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Enriched["MarshaledTime"] == "2026-12-15T05:33:09Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Whitelisted == false
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Success == true
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Parsed["message"] == "<29>Dec 15 06:01:00 gw login failure for user admin from 203.0.113.66 via winbox"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Parsed["method"] == "winbox"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Parsed["program"] == "routeros"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Parsed["source_ip"] == "203.0.113.66"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Parsed["timestamp"] == "Dec 15 06:01:00"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Parsed["user"] == "admin"
+basename(results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Meta["datasource_path"]) == "routeros-logs.log"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Meta["datasource_type"] == "file"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Meta["log_type"] == "routeros_failed_auth"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Meta["service"] == "winbox"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Meta["source_ip"] == "203.0.113.66"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Meta["target_user"] == "admin"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Meta["timestamp"] == "2026-12-15T06:01:00Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Enriched["MarshaledTime"] == "2026-12-15T06:01:00Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Whitelisted == false
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Success == true
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Parsed["message"] == "<29>Dec 15 06:01:02 gw login failure for user support from 203.0.113.66 via ssh"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Parsed["method"] == "ssh"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Parsed["program"] == "routeros"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Parsed["source_ip"] == "203.0.113.66"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Parsed["timestamp"] == "Dec 15 06:01:02"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Parsed["user"] == "support"
+basename(results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Meta["datasource_path"]) == "routeros-logs.log"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Meta["datasource_type"] == "file"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Meta["log_type"] == "routeros_failed_auth"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Meta["service"] == "ssh"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Meta["source_ip"] == "203.0.113.66"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Meta["target_user"] == "support"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Meta["timestamp"] == "2026-12-15T06:01:02Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Enriched["MarshaledTime"] == "2026-12-15T06:01:02Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][4].Evt.Whitelisted == false
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Success == true
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Parsed["message"] == "<29>Dec 15 06:01:04 gw login failure for user api-user from 203.0.113.67 via api"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Parsed["method"] == "api"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Parsed["program"] == "routeros"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Parsed["source_ip"] == "203.0.113.67"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Parsed["timestamp"] == "Dec 15 06:01:04"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Parsed["user"] == "api-user"
+basename(results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Meta["datasource_path"]) == "routeros-logs.log"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Meta["datasource_type"] == "file"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Meta["log_type"] == "routeros_failed_auth"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Meta["service"] == "api"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Meta["source_ip"] == "203.0.113.67"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Meta["target_user"] == "api-user"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Meta["timestamp"] == "2026-12-15T06:01:04Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Enriched["MarshaledTime"] == "2026-12-15T06:01:04Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][5].Evt.Whitelisted == false
+len(results["success"][""]) == 0
