@@ -1,0 +1,27 @@
+name: crowdsecurity/appsec-bot-challenge-detect-api-integrity
+# Native APIs rewritten in JavaScript.
+#
+# Stealth kits (pydoll personas, playwright-stealth) override navigator getters
+# and fingerprinting APIs with JavaScript functions. The module reads each
+# API's source through a clean iframe and reports one character per API in
+# cfApiObs; the codes and their order are documented in api-integrity-v1.js.
+data:
+  - source_url: https://hub-data.crowdsec.net/custom-bot-detections/api-integrity-v1.js
+    dest_file: challenge/api-integrity.js
+    type: challenge-js
+
+inband:
+  on_challenge_submit:
+    # Non-native source (~), or native-looking source on a function carrying
+    # .prototype (P). Privacy extensions that patch the same APIs read the same.
+    - filter: 'fingerprint.Custom["cfApiObs"].Str matches "[~P]"'
+      apply:
+        - AddRequestScore(0, "native_api_patched", "detect-experimental-api-integrity")  # intended weight: 50
+
+    # Also track skips: module never ran, or found no clean realm to read from.
+    - filter: '!fingerprint.HasCustom("cfApiObs")'
+      apply:
+        - AddRequestScore(0, "missing_cf_api_obs", "detect-experimental-api-integrity")
+    - filter: 'fingerprint.HasCustom("cfApiObs") && fingerprint.Custom["cfApiObs"].Str == ""'
+      apply:
+        - AddRequestScore(0, "api_integrity_no_realm", "detect-experimental-api-integrity")
