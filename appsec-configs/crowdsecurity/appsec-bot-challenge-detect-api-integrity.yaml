@@ -3,8 +3,8 @@ name: crowdsecurity/appsec-bot-challenge-detect-api-integrity
 #
 # Stealth kits (pydoll personas, playwright-stealth) override navigator getters
 # and fingerprinting APIs with JavaScript functions. The module reads each
-# API's source through a clean iframe and reports one character per API in
-# cfApiObs; the codes and their order are documented in api-integrity-v1.js.
+# API's source through a clean iframe and reports an id and a code per API in
+# cfApiObs, e.g. "00=0fP"; ids and codes are documented in api-integrity-v1.js.
 data:
   - source_url: https://hub-data.crowdsec.net/custom-bot-detections/api-integrity-v1.js
     dest_file: challenge/api-integrity.js
