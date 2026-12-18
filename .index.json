@@ -15559,6 +15559,28 @@
           "digest": "6d338b80fd5259eb67529c88d8428e9ca5f7b8028017861c0183f55509052f03"
         }
       }
+    },
+    "zerotracedev/rabbitmq": {
+      "author": "zerotracedev",
+      "content": "cGFyc2VyczoKICAtIHplcm90cmFjZWRldi9yYWJiaXRtcS1sb2dzCnNjZW5hcmlvczoKICAtIHplcm90cmFjZWRldi9yYWJiaXRtcS1iZgogIC0gemVyb3RyYWNlZGV2L3JhYmJpdG1xLXByb2JpbmcKZGVzY3JpcHRpb246ICJSYWJiaXRNUSBzdXBwb3J0IChKU09OIGxvZ3MpIDogcGFyc2VyLCBBTVFQIGJydXRlZm9yY2UgYW5kIHByb3RvY29sIHByb2JpbmcgZGV0ZWN0aW9uIgphdXRob3I6IHplcm90cmFjZWRldgp0YWdzOgogIC0gbGludXgKICAtIGJydXRlZm9yY2UKICAtIHJhYmJpdG1xCiAgLSBhbXFwCg==",
+      "description": "RabbitMQ support (JSON logs) : parser, AMQP bruteforce and protocol probing detection",
+      "labels": null,
+      "long_description": "QSBjb2xsZWN0aW9uIHRvIHByb3RlY3QgYSBbUmFiYml0TVFdKGh0dHBzOi8vd3d3LnJhYmJpdG1xLmNvbS8pIGJyb2tlciBleHBvc2VkIG9uIHRoZSBuZXR3b3JrOgoKLSBSYWJiaXRNUSBKU09OIGxvZ3MgcGFyc2VyIChJUHY0IGFuZCBJUHY2KQotIEFNUVAgYXV0aGVudGljYXRpb24gYnJ1dGVmb3JjZSBkZXRlY3Rpb24KLSBOb24tQU1RUCBwcm90b2NvbCBwcm9iaW5nIGRldGVjdGlvbiAoc2Nhbm5lcnMgaGl0dGluZyBwb3J0IDU2NzIpCgojIyBKU09OIGxvZ2dpbmcgaXMgcmVxdWlyZWQKCkluIGByYWJiaXRtcS5jb25mYDoKCmBgYGluaQpsb2cuZmlsZS5mb3JtYXR0ZXIgPSBqc29uCmBgYAoKb3IsIGZvciBjb250YWluZXJzIGxvZ2dpbmcgdG8gc3Rkb3V0LCBgbG9nLmNvbnNvbGUuZm9ybWF0dGVyID0ganNvbmAuIFRoZSBwbGFpbi10ZXh0IGZvcm1hdCBpcyBub3Qgc3VwcG9ydGVkIGJlY2F1c2UgYSBjbGllbnQgY2FuIGZvcmdlIGxvZyBsaW5lcyB0aHJvdWdoIGl0cyB1c2VybmFtZSAoc2VlIHRoZSBwYXJzZXIgZG9jdW1lbnRhdGlvbikuCgojIyBBY3F1aXNpdGlvbiB0ZW1wbGF0ZQoKYGBgeWFtbAotLS0KZmlsZW5hbWVzOgogIC0gL3Zhci9sb2cvcmFiYml0bXEvcmFiYml0QCoubG9nCmxhYmVsczoKICB0eXBlOiByYWJiaXRtcQpgYGAKCkZvciBhIGNvbnRhaW5lciwgdXNlIHRoZSBkb2NrZXIgZGF0YXNvdXJjZSB3aXRoIGBsYWJlbHMudHlwZTogcmFiYml0bXFgLgoKRmFpbGVkIGxvZ2lucyB0byB0aGUgbWFuYWdlbWVudCBVSS9BUEkgYXJlIG5vdCBjb3ZlcmVkOiBSYWJiaXRNUSBkb2VzIG5vdCBsb2cgdGhlIGNsaWVudCBhZGRyZXNzIGZvciB0aGVtLiBGcm9udCB0aGUgbWFuYWdlbWVudCBwbHVnaW4gd2l0aCBhIHJldmVyc2UgcHJveHkgYW5kIHVzZSBpdHMgSFRUUCBjb2xsZWN0aW9uLgo=",
+      "parsers": [
+        "zerotracedev/rabbitmq-logs"
+      ],
+      "path": "collections/zerotracedev/rabbitmq.yaml",
+      "scenarios": [
+        "zerotracedev/rabbitmq-bf",
+        "zerotracedev/rabbitmq-probing"
+      ],
+      "version": "0.1",
+      "versions": {
+        "0.1": {
+          "deprecated": false,
+          "digest": "2fb81ebdb474d04365bbb46f598e338a8ae14583c3530b83593fd0caae4971af"
+        }
+      }
     }
   },
   "contexts": {
@@ -20268,6 +20290,22 @@
         "0.2": {
           "deprecated": false,
           "digest": "359f6e31425e97398bcac0b77d2fafa236e203551a0feabb6dcbed3effe59c86"
+        }
+      }
+    },
+    "zerotracedev/rabbitmq-logs": {
+      "author": "zerotracedev",
+      "content": "b25zdWNjZXNzOiBuZXh0X3N0YWdlCiNkZWJ1ZzogdHJ1ZQpuYW1lOiB6ZXJvdHJhY2VkZXYvcmFiYml0bXEtbG9ncwpkZXNjcmlwdGlvbjogIlBhcnNlIFJhYmJpdE1RIEpTT04gbG9nczogZmFpbGVkIEFNUVAgYXV0aGVudGljYXRpb24gYW5kIG5vbi1BTVFQIHByb3RvY29sIHByb2JlcyIKZmlsdGVyOiAiZXZ0LlBhcnNlZC5wcm9ncmFtID09ICdyYWJiaXRtcSciCiMgT25seSB0aGUgSlNPTiBsb2cgZm9ybWF0IGlzIHN1cHBvcnRlZCAobG9nLmZpbGUuZm9ybWF0dGVyID0ganNvbiwgb3IKIyBsb2cuY29uc29sZS5mb3JtYXR0ZXIgPSBqc29uIGZvciBjb250YWluZXJzKS4gSW4gdGhlIHBsYWluLXRleHQgZm9ybWF0IFJhYmJpdE1RCiMgcmVwZWF0cyB0aGUgInRpbWVzdGFtcCBbbGV2ZWxdIDxwaWQ+IiBwcmVmaXggb24gZXZlcnkgbGluZSBvZiBhIG11bHRpLWxpbmUKIyBtZXNzYWdlIGFuZCBkb2VzIG5vdCBlc2NhcGUgbmV3bGluZXMsIHNvIGEgY2xpZW50IGNhbiBmb3JnZSBhIGNvbXBsZXRlIGxvZwojIGxpbmUgdGhyb3VnaCBpdHMgdXNlcm5hbWUgYW5kIGdldCBhbiBhcmJpdHJhcnkgYWRkcmVzcyBiYW5uZWQuIFRoZSBKU09OCiMgZm9ybWF0dGVyIGVzY2FwZXMgbmV3bGluZXMgYW5kIHF1b3Rlczogb25lIHJlY29yZCBpcyBhbHdheXMgb25lIGxpbmUsIGFuZCB0aGUKIyBhZGRyZXNzIFJhYmJpdE1RIHdyaXRlcyBhdCB0aGUgc3RhcnQgb2YgIm1zZyIgaXMgYWx3YXlzIHRoZSByZWFsIHBlZXIuCnBhdHRlcm5fc3ludGF4OgogIFJNUV9KU09OX0hFQUQ6ICdeXHsidGltZSI6IiV7VElNRVNUQU1QX0lTTzg2MDE6dGltZX0iLCJsZXZlbCI6IiV7V09SRDpsZXZlbH0iLCJtc2ciOiInCiAgIyBJUHY2IHBlZXJzIGFyZSBsb2dnZWQgd2l0aCBicmFja2V0czogWzIwMDE6ZGI4OjoxXTo1MzUwOCAtPiBbMjAwMTpkYjg6OjJdOjU2NzIKICBSTVFfUEVFUjogJ1xbPyV7SVA6c291cmNlX2lwfVxdPzole0lOVDpzb3VyY2VfcG9ydH0gLT4gXFs/JXtJUDpkZXN0X2lwfVxdPzole0lOVDpkZXN0X3BvcnR9JwogICMgdGhlIHJlc3Qgb2YgYSBKU09OIHN0cmluZyB2YWx1ZSwgZXNjYXBlZCBjaGFyYWN0ZXJzIGluY2x1ZGVkCiAgUk1RX0pTVFI6ICcoPzpbXiJcXF18XFwuKSonCiAgUk1RX0pTVFJfTEFaWTogJyg/OlteIlxcXXxcXC4pKj8nCm5vZGVzOgogICMg4pSA4pSAIENyZWRlbnRpYWxzIHJlZnVzZWQgZHVyaW5nIHRoZSBBTVFQIDAtOS0xIGhhbmRzaGFrZSDilIDilIAKICAjIE9ubHkgInN0YXRlOiBzdGFydGluZyIgZm9sbG93ZWQgYnkgIuKApiBsb2dpbiByZWZ1c2VkIiBpcyBhIGZhaWxlZCBsb2dpbi4KICAjICJzdGF0ZTogb3BlbmluZyIgKHZob3N0IHJlZnVzZWQpIG1lYW5zIHRoZSBjcmVkZW50aWFscyB3ZXJlIGFjY2VwdGVkLCBzbyBpdCBpcyBub3QgbWF0Y2hlZC4KICAjIHsidGltZSI6IjIwMjYtMTItMTQgMTk6NTA6MjMuNTMwMDAwKzAwOjAwIiwibGV2ZWwiOiJlcnJvciIsIm1zZyI6IkVycm9yIG9uIEFNUVAgY29ubmVjdGlvbiA8MC4xMDU1LjA+ICgxOTguNTEuMTAwLjE6MzU5MjIgLT4gMjAzLjAuMTEzLjI6NTY3Miwgc3RhdGU6IHN0YXJ0aW5nKTpcblBMQUlOIGxvZ2luIHJlZnVzZWQ6IHVzZXIgJ2FkbWluJyAtIGludmFsaWQgY3JlZGVudGlhbHMiLC4uLn0KICAtIGdyb2s6CiAgICAgIHBhdHRlcm46ICcle1JNUV9KU09OX0hFQUR9RXJyb3Igb24gQU1RUCBjb25uZWN0aW9uIDwle0RBVEF9PiBcKCV7Uk1RX1BFRVJ9LCBzdGF0ZTogc3RhcnRpbmdcKTpcXG4le05PVFNQQUNFOm1lY2hhbmlzbX0gbG9naW4gcmVmdXNlZDogdXNlciAnJyV7Uk1RX0pTVFJfTEFaWTp1c2VyfScnIC0gJXtSTVFfSlNUUjpyZWFzb259IicKICAgICAgYXBwbHlfb246IG1lc3NhZ2UKICAgICAgc3RhdGljczoKICAgICAgICAtIG1ldGE6IGxvZ190eXBlCiAgICAgICAgICB2YWx1ZTogcmFiYml0bXFfZmFpbGVkX2F1dGgKCiAgIyDilIDilIAgTm9uLUFNUVAgY2xpZW50cyBvbiB0aGUgQU1RUCBwb3J0IChzY2FubmVycywgSFRUUC9UTFMvU1NIIHByb2Jlcykg4pSA4pSACiAgIyBPbmx5IHRoZSAiYWRkcmVzcyBwYWlyIHdpdGhvdXQgcGFyZW50aGVzZXMiIGZvcm0gaXMgbWF0Y2hlZC4gSXQgaXMgZW1pdHRlZCB3aGVuIHRoZQogICMgY2xpZW50IGRpZCBub3Qgc3BlYWsgQU1RUCBhdCBhbGwuIENvbm5lY3Rpb25zIGNsb3NlZCBieSB0aGUgY2xpZW50IG9yIHRpbWVkIG91dCBkdXJpbmcKICAjIHRoZSBoYW5kc2hha2UgdXNlICJjbG9zaW5nIEFNUVAgY29ubmVjdGlvbiA8cGlkPiAoYWRkciwgZHVyYXRpb24pOiIgYW5kIGFyZSBkZWxpYmVyYXRlbHkKICAjIG5vdCBtYXRjaGVkOyBhIGJhcmUgVENQIGNvbm5lY3QvY2xvc2UgKGxvYWQgYmFsYW5jZXIgaGVhbHRoIGNoZWNrKSBsb2dzIG5vdGhpbmcuCiAgIyB7InRpbWUiOiIyMDI2LTEyLTE0IDE5OjUwOjIzLjY4MTUyNCswMDowMCIsImxldmVsIjoiZXJyb3IiLCJtc2ciOiJjbG9zaW5nIEFNUVAgY29ubmVjdGlvbiAxOTguNTEuMTAwLjE6MzU5NzYgLT4gMjAzLjAuMTEzLjI6NTY3MiAoZHVyYXRpb246ICcwbXMnKTpcbkhUVFAgR0VUIHJlcXVlc3QgZGV0ZWN0ZWQgb24gQU1RUCBwb3J0LiBFbnN1cmUgdGhlIGNsaWVudCBpcyBjb25uZWN0aW5nIHRvIHRoZSBjb3JyZWN0IHBvcnQuIiwuLi59CiAgLSBncm9rOgogICAgICBwYXR0ZXJuOiAnJXtSTVFfSlNPTl9IRUFEfWNsb3NpbmcgQU1RUCBjb25uZWN0aW9uICV7Uk1RX1BFRVJ9IFwoZHVyYXRpb246ICcnJXtEQVRBOmR1cmF0aW9ufScnXCk6XFxuJXtSTVFfSlNUUjpyZWFzb259IicKICAgICAgYXBwbHlfb246IG1lc3NhZ2UKICAgICAgc3RhdGljczoKICAgICAgICAtIG1ldGE6IGxvZ190eXBlCiAgICAgICAgICB2YWx1ZTogcmFiYml0bXFfcHJvdG9jb2xfcHJvYmUKICAjIEFNUVAgMS4wIGxpc3RlbmVyLCBjbGllbnQgc2tpcHBlZCB0aGUgU0FTTCBsYXllcgogICMgeyJ0aW1lIjoiMjAyNi0xMi0xNCAxOTo1MDoyMy43MTU5ODcrMDA6MDAiLCJsZXZlbCI6ImVycm9yIiwibXNnIjoiY2xvc2luZyBBTVFQIDEuMCBjb25uZWN0aW9uICgxOTguNTEuMTAwLjE6MzYwMDYgLT4gMjAzLjAuMTEzLjI6NTY3MiwgZHVyYXRpb246ICcwbXMnKTogUmFiYml0TVEgcmVxdWlyZXMgU0FTTCBzZWN1cml0eSBsYXllciAoZXhwZWN0ZWQgcHJvdG9jb2wgSUQgMywgYnV0IGNsaWVudCBzZW50IHByb3RvY29sIElEIDApIiwuLi59CiAgLSBncm9rOgogICAgICBwYXR0ZXJuOiAnJXtSTVFfSlNPTl9IRUFEfWNsb3NpbmcgQU1RUCAxLjAgY29ubmVjdGlvbiBcKCV7Uk1RX1BFRVJ9LCBkdXJhdGlvbjogJycle0RBVEE6ZHVyYXRpb259JydcKTogJXtSTVFfSlNUUjpyZWFzb259IicKICAgICAgYXBwbHlfb246IG1lc3NhZ2UKICAgICAgc3RhdGljczoKICAgICAgICAtIG1ldGE6IGxvZ190eXBlCiAgICAgICAgICB2YWx1ZTogcmFiYml0bXFfcHJvdG9jb2xfcHJvYmUKCnN0YXRpY3M6CiAgLSBtZXRhOiBzZXJ2aWNlCiAgICB2YWx1ZTogcmFiYml0bXEKICAtIG1ldGE6IHNvdXJjZV9pcAogICAgZXhwcmVzc2lvbjogImV2dC5QYXJzZWQuc291cmNlX2lwIgogIC0gbWV0YTogdXNlcgogICAgZXhwcmVzc2lvbjogImV2dC5QYXJzZWQudXNlciIKICAtIHRhcmdldDogZXZ0LlN0clRpbWUKICAgIGV4cHJlc3Npb246IGV2dC5QYXJzZWQudGltZQo=",
+      "description": "Parse RabbitMQ JSON logs: failed AMQP authentication and non-AMQP protocol probes",
+      "labels": null,
+      "long_description": "UGFyc2VyIGZvciBbUmFiYml0TVFdKGh0dHBzOi8vd3d3LnJhYmJpdG1xLmNvbS8pIGJyb2tlciBsb2dzIGluICoqSlNPTiBmb3JtYXQqKi4KCkl0IGV4dHJhY3RzIHR3byBraW5kcyBvZiBldmVudHMsIGJvdGggY2FycnlpbmcgdGhlIGNsaWVudCBJUCAoSVB2NCBhbmQgSVB2Nik6CgotIGByYWJiaXRtcV9mYWlsZWRfYXV0aGA6IGFuIEFNUVAgY2xpZW50J3MgY3JlZGVudGlhbHMgd2VyZSByZWZ1c2VkIGR1cmluZyB0aGUgaGFuZHNoYWtlIChgc3RhdGU6IHN0YXJ0aW5nYCArIGDigKYgbG9naW4gcmVmdXNlZGApLiBBIGNsaWVudCB3aG9zZSBjcmVkZW50aWFscyB3ZXJlIGFjY2VwdGVkIGJ1dCBoYXMgbm8gYWNjZXNzIHRvIHRoZSByZXF1ZXN0ZWQgdmhvc3QgaXMgbm90IGNvdW50ZWQuCi0gYHJhYmJpdG1xX3Byb3RvY29sX3Byb2JlYDogYSBjbGllbnQgY29ubmVjdGVkIHRvIHRoZSBBTVFQIHBvcnQgd2l0aG91dCBzcGVha2luZyBBTVFQIChIVFRQIHJlcXVlc3QsIFRMUyBoZWxsbyBvbiBhIHBsYWluIHBvcnQsIHJhbmRvbSBieXRlcywgQU1RUCAxLjAgd2l0aG91dCBTQVNMKS4gVGhpcyBpcyB3aGF0IHBvcnQgc2Nhbm5lcnMgYW5kIG1pc2NvbmZpZ3VyZWQgY2xpZW50cyBwcm9kdWNlLgoKIyMgSlNPTiBsb2dnaW5nIGlzIHJlcXVpcmVkCgpTd2l0Y2ggUmFiYml0TVEgdG8gdGhlIEpTT04gZm9ybWF0dGVyIGluIGByYWJiaXRtcS5jb25mYDoKCmBgYGluaQpsb2cuZmlsZS5mb3JtYXR0ZXIgPSBqc29uCmBgYAoKRm9yIGNvbnRhaW5lcnMgdGhhdCBsb2cgdG8gc3Rkb3V0OgoKYGBgaW5pCmxvZy5jb25zb2xlLmZvcm1hdHRlciA9IGpzb24KYGBgCgpUaGUgZGVmYXVsdCBwbGFpbi10ZXh0IGZvcm1hdCBpcyBub3Qgc3VwcG9ydGVkIG9uIHB1cnBvc2U6IFJhYmJpdE1RIGRvZXMgbm90IGVzY2FwZSBuZXdsaW5lcyBpbiBpdCBhbmQgcmVwZWF0cyB0aGUgYHRpbWVzdGFtcCBbbGV2ZWxdIDxwaWQ+YCBwcmVmaXggb24gZXZlcnkgbGluZSBvZiBhIG11bHRpLWxpbmUgbWVzc2FnZSwgc28gYSBjbGllbnQgY291bGQgZm9yZ2UgYSBjb21wbGV0ZSBsb2cgbGluZSB0aHJvdWdoIGl0cyB1c2VybmFtZSBhbmQgZ2V0IGFuIGFyYml0cmFyeSBhZGRyZXNzIGJhbm5lZC4gVGhlIEpTT04gZm9ybWF0dGVyIGVzY2FwZXMgbmV3bGluZXMgYW5kIHF1b3Rlcywgc28gb25lIHJlY29yZCBpcyBhbHdheXMgb25lIGxpbmUgYW5kIHRoZSBhZGRyZXNzIGF0IHRoZSBzdGFydCBvZiB0aGUgbWVzc2FnZSBpcyBhbHdheXMgdGhlIHJlYWwgcGVlci4KCk5vdCBjb3ZlcmVkOiBmYWlsZWQgbG9naW5zIHRvIHRoZSBtYW5hZ2VtZW50IFVJL0FQSSAoYEhUVFAgYWNjZXNzIGRlbmllZDogdXNlciAneCdgKS4gUmFiYml0TVEgZG9lcyBub3QgbG9nIHRoZSBjbGllbnQgYWRkcmVzcyBmb3IgdGhvc2U7IHB1dCB0aGUgbWFuYWdlbWVudCBwbHVnaW4gYmVoaW5kIGEgcmV2ZXJzZSBwcm94eSBhbmQgdXNlIHRoZSBtYXRjaGluZyBIVFRQIGNvbGxlY3Rpb24gaW5zdGVhZC4KCiMjIEFjcXVpc2l0aW9uIHRlbXBsYXRlCgpgYGB5YW1sCi0tLQpmaWxlbmFtZXM6CiAgLSAvdmFyL2xvZy9yYWJiaXRtcS9yYWJiaXRAKi5sb2cKbGFiZWxzOgogIHR5cGU6IHJhYmJpdG1xCmBgYAoKRG9ja2VyOgoKYGBgeWFtbAotLS0Kc291cmNlOiBkb2NrZXIKY29udGFpbmVyX25hbWU6CiAgLSByYWJiaXRtcQpsYWJlbHM6CiAgdHlwZTogcmFiYml0bXEKYGBgCg==",
+      "path": "parsers/s01-parse/zerotracedev/rabbitmq-logs.yaml",
+      "stage": "s01-parse",
+      "version": "0.1",
+      "versions": {
+        "0.1": {
+          "deprecated": false,
+          "digest": "0ec122f87b3127845fcb897ef666fe6c2fca494cf5089acd879c501bed06808f"
         }
       }
     }
@@ -44530,6 +44568,56 @@
         "0.3": {
           "deprecated": false,
           "digest": "edb791f6bdcaca842a71097a78202b717ba499dad029513f71154e4a22e5b67e"
+        }
+      }
+    },
+    "zerotracedev/rabbitmq-bf": {
+      "author": "zerotracedev",
+      "content": "IyBSYWJiaXRNUSBBTVFQIGJydXRlZm9yY2UKdHlwZTogbGVha3kKI2RlYnVnOiB0cnVlCm5hbWU6IHplcm90cmFjZWRldi9yYWJiaXRtcS1iZgpkZXNjcmlwdGlvbjogIkRldGVjdCBSYWJiaXRNUSBBTVFQIGF1dGhlbnRpY2F0aW9uIGJydXRlZm9yY2UiCmZpbHRlcjogImV2dC5NZXRhLmxvZ190eXBlID09ICdyYWJiaXRtcV9mYWlsZWRfYXV0aCciCmdyb3VwYnk6IGV2dC5NZXRhLnNvdXJjZV9pcApsZWFrc3BlZWQ6ICIxMHMiCmNhcGFjaXR5OiA1CmJsYWNraG9sZTogNW0KbGFiZWxzOgogIHNlcnZpY2U6IHJhYmJpdG1xCiAgYmVoYXZpb3I6ICJnZW5lcmljOmJydXRlZm9yY2UiCiAgY2xhc3NpZmljYXRpb246CiAgICAtIGF0dGFjay5UMTExMAogIHNwb29mYWJsZTogMAogIGNvbmZpZGVuY2U6IDMKICBsYWJlbDogIlJhYmJpdE1RIEJydXRlZm9yY2UiCiAgcmVtZWRpYXRpb246IHRydWUK",
+      "description": "Detect RabbitMQ AMQP authentication bruteforce",
+      "labels": {
+        "behavior": "generic:bruteforce",
+        "classification": [
+          "attack.T1110"
+        ],
+        "confidence": 3,
+        "label": "RabbitMQ Bruteforce",
+        "remediation": true,
+        "service": "rabbitmq",
+        "spoofable": 0
+      },
+      "long_description": "RGV0ZWN0IGJydXRlZm9yY2UgYWdhaW5zdCB0aGUgUmFiYml0TVEgQU1RUCBsaXN0ZW5lci4KCkxlYWt5IGJ1Y2tldCBwZXIgc291cmNlIElQIHdpdGggYGNhcGFjaXR5OiA1YCBhbmQgYGxlYWtzcGVlZDogMTBzYDogdGhlIHNjZW5hcmlvIGZpcmVzIG9uIHRoZSA2dGggcmVmdXNlZCBsb2dpbiBpbiBhIGJ1cnN0LCBvciB3aGVuIHJlZnVzZWQgbG9naW5zIGtlZXAgY29taW5nIGZhc3RlciB0aGFuIG9uZSBldmVyeSAxMCBzZWNvbmRzLiBPbmx5IHJlZnVzZWQgY3JlZGVudGlhbHMgY291bnQ7IGEgY2xpZW50IHRoYXQgYXV0aGVudGljYXRlZCBidXQgd2FzIHJlZnVzZWQgYWNjZXNzIHRvIGEgdmhvc3QgZG9lcyBub3QuCgpSZXF1aXJlcyBSYWJiaXRNUSBKU09OIGxvZ2dpbmcgKHNlZSB0aGUgYHJhYmJpdG1xLWxvZ3NgIHBhcnNlcikuCg==",
+      "path": "scenarios/zerotracedev/rabbitmq-bf.yaml",
+      "version": "0.1",
+      "versions": {
+        "0.1": {
+          "deprecated": false,
+          "digest": "e3b3be0059885018ccd5cb4597eaaea77e5d94b4bd57f8b80df937ab23b63022"
+        }
+      }
+    },
+    "zerotracedev/rabbitmq-probing": {
+      "author": "zerotracedev",
+      "content": "IyBOb24tQU1RUCBjbGllbnRzIGhhbW1lcmluZyB0aGUgQU1RUCBwb3J0CnR5cGU6IGxlYWt5CiNkZWJ1ZzogdHJ1ZQpuYW1lOiB6ZXJvdHJhY2VkZXYvcmFiYml0bXEtcHJvYmluZwpkZXNjcmlwdGlvbjogIkRldGVjdCBub24tQU1RUCBwcm90b2NvbCBwcm9iaW5nIG9mIHRoZSBSYWJiaXRNUSBBTVFQIHBvcnQgKHNjYW5uZXJzLCBIVFRQL1RMUy9TU0ggcHJvYmVzKSIKZmlsdGVyOiAiZXZ0Lk1ldGEubG9nX3R5cGUgPT0gJ3JhYmJpdG1xX3Byb3RvY29sX3Byb2JlJyIKZ3JvdXBieTogZXZ0Lk1ldGEuc291cmNlX2lwCmxlYWtzcGVlZDogIjMwcyIKY2FwYWNpdHk6IDMKYmxhY2tob2xlOiA1bQpsYWJlbHM6CiAgc2VydmljZTogcmFiYml0bXEKICBiZWhhdmlvcjogImdlbmVyaWM6c2NhbiIKICBjbGFzc2lmaWNhdGlvbjoKICAgIC0gYXR0YWNrLlQxMDQ2CiAgc3Bvb2ZhYmxlOiAwCiAgY29uZmlkZW5jZTogMgogIGxhYmVsOiAiUmFiYml0TVEgUHJvdG9jb2wgUHJvYmluZyIKICByZW1lZGlhdGlvbjogdHJ1ZQo=",
+      "description": "Detect non-AMQP protocol probing of the RabbitMQ AMQP port (scanners, HTTP/TLS/SSH probes)",
+      "labels": {
+        "behavior": "generic:scan",
+        "classification": [
+          "attack.T1046"
+        ],
+        "confidence": 2,
+        "label": "RabbitMQ Protocol Probing",
+        "remediation": true,
+        "service": "rabbitmq",
+        "spoofable": 0
+      },
+      "long_description": "RGV0ZWN0IGNsaWVudHMgdGhhdCByZXBlYXRlZGx5IGNvbm5lY3QgdG8gdGhlIFJhYmJpdE1RIEFNUVAgcG9ydCB3aXRob3V0IHNwZWFraW5nIEFNUVAgKEhUVFAgcmVxdWVzdHMsIFRMUyBvbiB0aGUgcGxhaW4gcG9ydCwgU1NIIGJhbm5lcnMsIHJhbmRvbSBieXRlcywgQU1RUCAxLjAgd2l0aG91dCBTQVNMKS4KCkxlYWt5IGJ1Y2tldCBwZXIgc291cmNlIElQIHdpdGggYGNhcGFjaXR5OiAzYCBhbmQgYGxlYWtzcGVlZDogMzBzYDogdGhlIHNjZW5hcmlvIGZpcmVzIG9uIHRoZSA0dGggc3VjaCBjb25uZWN0aW9uIGluIGEgYnVyc3QsIG9yIHdoZW4gdGhleSBrZWVwIGNvbWluZyBmYXN0ZXIgdGhhbiBvbmUgZXZlcnkgMzAgc2Vjb25kcy4gQ29uZmlkZW5jZSBpcyAyIGJlY2F1c2UgYSBsZWdpdGltYXRlIGNsaWVudCB3aXRoIGEgYnJva2VuIFRMUyBjb25maWd1cmF0aW9uIHRoYXQga2VlcHMgcmV0cnlpbmcgdHJpZ2dlcnMgaXQgYXMgd2VsbC4KCkNvbm5lY3Rpb25zIGNsb3NlZCBieSB0aGUgY2xpZW50IG9yIHRpbWVkIG91dCBkdXJpbmcgdGhlIGhhbmRzaGFrZSBhcmUgbm90IGNvdW50ZWQsIGFuZCBhIGJhcmUgVENQIGNvbm5lY3QvY2xvc2UgKGxvYWQgYmFsYW5jZXIgaGVhbHRoIGNoZWNrKSBpcyBub3QgbG9nZ2VkIGF0IGFsbC4KClJlcXVpcmVzIFJhYmJpdE1RIEpTT04gbG9nZ2luZyAoc2VlIHRoZSBgcmFiYml0bXEtbG9nc2AgcGFyc2VyKS4K",
+      "path": "scenarios/zerotracedev/rabbitmq-probing.yaml",
+      "version": "0.1",
+      "versions": {
+        "0.1": {
+          "deprecated": false,
+          "digest": "28f32aec8345ef2e735a45f7a3e89049c4914fb1d13e6803d3013ec7ba6993cc"
         }
       }
     }
