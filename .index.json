@@ -837,6 +837,91 @@
         }
       }
     },
+    "crowdsecurity/generic-agentic-pentest-markers": {
+      "author": "crowdsecurity",
+      "content": "bmFtZTogY3Jvd2RzZWN1cml0eS9nZW5lcmljLWFnZW50aWMtcGVudGVzdC1tYXJrZXJzCmRlc2NyaXB0aW9uOiAiRGV0ZWN0IHByb2JlIG1hcmtlcnMgYW5kIGhlYWRlcnMgbGVmdCBieSBBSS1kcml2ZW4gb2ZmZW5zaXZlIHNlY3VyaXR5IGZyYW1ld29ya3MgKEFSVEVYLCBIZXhTdHJpa2UsIEN5YmVyU3RyaWtlQUkpIgpydWxlczoKICAtIG9yOgogICAgICAjIyBIYXJkY29kZWQgcGxhY2Vob2xkZXIgLyBjYW5hcnkgc3RyaW5ncyB0aGUgZnJhbWV3b3JrcyBwdXQgaW4gcGF0aHMgYW5kIHF1ZXJ5IHN0cmluZ3MKICAgICAgLSB6b25lczoKICAgICAgICAgIC0gVVJJCiAgICAgICAgICAtIEFSR1MKICAgICAgICAgIC0gQVJHU19OQU1FUwogICAgICAgIHRyYW5zZm9ybToKICAgICAgICAgIC0gdXJsZGVjb2RlCiAgICAgICAgICAtIGxvd2VyY2FzZQogICAgICAgIG1hdGNoOgogICAgICAgICAgdHlwZTogcmVnZXgKICAgICAgICAgIHZhbHVlOiAnKD86XnxbXmEtejAtOV0pKD86enp6Wy1fXW5vbmV4aXN0ZW50fG5vdGV4aXN0LXh5enxhcnRleF93cml0ZV9wcm9iZXxhcnR4X3BlcnNpc3Rfb2t8YXJ0ZXhfY29udHJvbF9tYXJrZXJfeno5cXxhcnRleC1wcm9iZS18aGV4c3RyaWtleHNzdGVzdDEyM3xvc3Byb2JlXyknCiAgICAgICMjIEFSVEVYLXNwZWNpZmljIHJlcXVlc3QgaGVhZGVycwogICAgICAtIHpvbmVzOgogICAgICAgICAgLSBIRUFERVJTX05BTUVTCiAgICAgICAgdHJhbnNmb3JtOgogICAgICAgICAgLSBsb3dlcmNhc2UKICAgICAgICBtYXRjaDoKICAgICAgICAgIHR5cGU6IHJlZ2V4CiAgICAgICAgICB2YWx1ZTogJ154LSg/OmFydHgta2V5fGFydGV4LXJlcGxheS1ub25jZSkkJwoKbGFiZWxzOgogICB0eXBlOiBzY2FuCiAgIHNlcnZpY2U6IGh0dHAKICAgY29uZmlkZW5jZTogMwogICBzcG9vZmFibGU6IDAKICAgYmVoYXZpb3I6ICJodHRwOnNjYW4iCiAgIGxhYmVsOiAiQUktRHJpdmVuIE9mZmVuc2l2ZSBGcmFtZXdvcmsgUHJvYmUiCiAgIHJlZmVyZW5jZXM6CiAgICAgLSBodHRwczovL2dpdGh1Yi5jb20vVGhyZWF0RGVmZW5jZS9hZ2VudGljLWF0dGFjay1kZXRlY3Rpb25zCiAgIGNsYXNzaWZpY2F0aW9uOgogICAgIC0gYXR0YWNrLlQxNTk1CiAgICAgLSBhdHRhY2suVDExOTAK",
+      "description": "Detect probe markers and headers left by AI-driven offensive security frameworks (ARTEX, HexStrike, CyberStrikeAI)",
+      "labels": {
+        "behavior": "http:scan",
+        "classification": [
+          "attack.T1595",
+          "attack.T1190"
+        ],
+        "confidence": 3,
+        "label": "AI-Driven Offensive Framework Probe",
+        "references": [
+          "https://github.com/ThreatDefence/agentic-attack-detections"
+        ],
+        "service": "http",
+        "spoofable": 0,
+        "type": "scan"
+      },
+      "path": "appsec-rules/crowdsecurity/generic-agentic-pentest-markers.yaml",
+      "version": "0.1",
+      "versions": {
+        "0.1": {
+          "deprecated": false,
+          "digest": "bb033bbeea8ac2f81f6d9b0995edba83d43e51ed7bebde36714c17278abcb3c1"
+        }
+      }
+    },
+    "crowdsecurity/generic-agentic-pentest-user-agent": {
+      "author": "crowdsecurity",
+      "content": "bmFtZTogY3Jvd2RzZWN1cml0eS9nZW5lcmljLWFnZW50aWMtcGVudGVzdC11c2VyLWFnZW50CmRlc2NyaXB0aW9uOiAiRGV0ZWN0IFVzZXItQWdlbnRzIG9mIEFJLWRyaXZlbiBvZmZlbnNpdmUgc2VjdXJpdHkgZnJhbWV3b3JrcyAoQVJURVggYW5kIHNpbWlsYXIpIgpydWxlczoKICAtIG9yOgogICAgICAjIyBBUlRFWCBmYW1pbHk6ICJhcnRleC1hZ2VudCIsICJhcnRleC1wZW50ZXN0LzEuMCIsICJNb3ppbGxhLzUuMCAoQVJURVgpIiwgIkFydEV4VmVyaWZ5LzEuMCIsIC4uLgogICAgICAjIyBUb2tlbi1ib3VuZGVkIHNvIHRoYXQgIkNhcnRleC8xLjAiIG9yICJzbWFydGV4LWFnZW50IiBkbyBub3QgbWF0Y2guCiAgICAgIC0gem9uZXM6CiAgICAgICAgICAtIEhFQURFUlMKICAgICAgICB2YXJpYWJsZXM6CiAgICAgICAgICAtIFVzZXItQWdlbnQKICAgICAgICB0cmFuc2Zvcm06CiAgICAgICAgICAtIGxvd2VyY2FzZQogICAgICAgIG1hdGNoOgogICAgICAgICAgdHlwZTogcmVnZXgKICAgICAgICAgIHZhbHVlOiAnKD86XnxbXmEtejAtOV0pYXJ0ZXgoPzp2ZXJpZnkpPyg/OiR8W15hLXowLTldKScKICAgICAgIyMgT3RoZXIgYWdlbnRpYyBhdHRhY2sgZnJhbWV3b3JrcwogICAgICAtIHpvbmVzOgogICAgICAgICAgLSBIRUFERVJTCiAgICAgICAgdmFyaWFibGVzOgogICAgICAgICAgLSBVc2VyLUFnZW50CiAgICAgICAgdHJhbnNmb3JtOgogICAgICAgICAgLSBsb3dlcmNhc2UKICAgICAgICBtYXRjaDoKICAgICAgICAgIHR5cGU6IHJlZ2V4CiAgICAgICAgICB2YWx1ZTogJyg/Ol58W15hLXowLTldKSg/OmhleHN0cmlrZXxjeWJlcnN0cmlrZWFpfHNjb3Bld2VhdmVyfGFudGlmb3gtfHNwYS1hcGktcmVjb258ZGVjZXB0aWNvbnxuZXVyb3NwbG9pdHxibGl0enN0cmlrZXxueXhzdHJpa2V8cmVkYW1vbnxwZW50ZXN0c3dhcm18cGVudGVzdGVyZmxvd3xsYXp5b3dufGN5YmVybWVzfHhhbGdvcml4fG51bWFzZWN8Y2xlYXJ3aW5nfGFnZW50aWMtYnVnLWh1bnRlcnx2aWJlLXBlbnRlc3R8cGVudGVzdGNvcGlsb3R8cGVudGVzdC1oYXJuZXNzL3xwZW50ZXN0LWFpWy8tXXxwdGFpLWFwaS1kaXNjb3ZlcnkvfGFyaWEteC98YXV0b3B0LyknCgpsYWJlbHM6CiAgIHR5cGU6IHNjYW4KICAgc2VydmljZTogaHR0cAogICBjb25maWRlbmNlOiAyCiAgIHNwb29mYWJsZTogMAogICBiZWhhdmlvcjogImh0dHA6c2NhbiIKICAgbGFiZWw6ICJBSS1Ecml2ZW4gT2ZmZW5zaXZlIEZyYW1ld29yayBVc2VyLUFnZW50IgogICByZWZlcmVuY2VzOgogICAgIC0gaHR0cHM6Ly9naXRodWIuY29tL1RocmVhdERlZmVuY2UvYWdlbnRpYy1hdHRhY2stZGV0ZWN0aW9ucwogICBjbGFzc2lmaWNhdGlvbjoKICAgICAtIGF0dGFjay5UMTU5NQogICAgIC0gYXR0YWNrLlQxMTkwCg==",
+      "description": "Detect User-Agents of AI-driven offensive security frameworks (ARTEX and similar)",
+      "labels": {
+        "behavior": "http:scan",
+        "classification": [
+          "attack.T1595",
+          "attack.T1190"
+        ],
+        "confidence": 2,
+        "label": "AI-Driven Offensive Framework User-Agent",
+        "references": [
+          "https://github.com/ThreatDefence/agentic-attack-detections"
+        ],
+        "service": "http",
+        "spoofable": 0,
+        "type": "scan"
+      },
+      "path": "appsec-rules/crowdsecurity/generic-agentic-pentest-user-agent.yaml",
+      "version": "0.1",
+      "versions": {
+        "0.1": {
+          "deprecated": false,
+          "digest": "d80f5dac7e539bfc1355e33b86e752abecc207433b593edcee7102db57a44634"
+        }
+      }
+    },
+    "crowdsecurity/generic-ai-assistant-config-probe": {
+      "author": "crowdsecurity",
+      "content": "bmFtZTogY3Jvd2RzZWN1cml0eS9nZW5lcmljLWFpLWFzc2lzdGFudC1jb25maWctcHJvYmUKZGVzY3JpcHRpb246ICJEZXRlY3QgcmVxdWVzdHMgZm9yIEFJIGNvZGluZyBhc3Npc3RhbnQgY3JlZGVudGlhbHMgYW5kIE1DUCBjb25maWd1cmF0aW9uIGZpbGVzIGF0IHRoZSB3ZWIgcm9vdCIKcnVsZXM6CiAgLSBhbmQ6CiAgICAgICMjIENsYXVkZSBDb2RlIE9BdXRoIHRva2VucyAvIHNldHRpbmdzLCBhbmQgQ2xhdWRlIENvZGUsIEN1cnNvciBhbmQgVlMgQ29kZSBNQ1AgY2xpZW50IGNvbmZpZ3MuCiAgICAgICMjIEFuY2hvcmVkIGF0IHRoZSB3ZWIgcm9vdCwgd2hlcmUgdGhleSBoYXZlIG5vIHJlYXNvbiB0byBiZSBzZXJ2ZWQuCiAgICAgIC0gem9uZXM6CiAgICAgICAgICAtIFVSSQogICAgICAgIHRyYW5zZm9ybToKICAgICAgICAgIC0gdXJsZGVjb2RlCiAgICAgICAgICAtIG5vcm1hbGl6ZXBhdGgKICAgICAgICAgIC0gbG93ZXJjYXNlCiAgICAgICAgbWF0Y2g6CiAgICAgICAgICB0eXBlOiByZWdleAogICAgICAgICAgdmFsdWU6ICdeLyg/OlwuY2xhdWRlLyg/OlwuY3JlZGVudGlhbHN8c2V0dGluZ3N8c2V0dGluZ3NcLmxvY2FsfG1jcClcLmpzb258XC5jb25maWcvY2xhdWRlL1wuY3JlZGVudGlhbHNcLmpzb258XC5tY3BcLmpzb258XC5tY3AvY29uZmlnXC5qc29ufFwuY3Vyc29yL21jcCg/Ol9jb25maWcpP1wuanNvbnxcLnZzY29kZS9tY3BcLmpzb24pJwoKbGFiZWxzOgogICB0eXBlOiBzY2FuCiAgIHNlcnZpY2U6IGh0dHAKICAgY29uZmlkZW5jZTogMgogICBzcG9vZmFibGU6IDAKICAgYmVoYXZpb3I6ICJodHRwOnNjYW4iCiAgIGxhYmVsOiAiQUkgQXNzaXN0YW50IENyZWRlbnRpYWxzL0NvbmZpZyBQcm9iaW5nIgogICByZWZlcmVuY2VzOgogICAgIC0gaHR0cHM6Ly9pc2Muc2Fucy5lZHUvZGlhcnkvMzMxNTAKICAgICAtIGh0dHBzOi8vZ2l0aHViLmNvbS9UaHJlYXREZWZlbmNlL2FnZW50aWMtYXR0YWNrLWRldGVjdGlvbnMKICAgY2xhc3NpZmljYXRpb246CiAgICAgLSBhdHRhY2suVDE1OTUKICAgICAtIGF0dGFjay5UMTU1Mgo=",
+      "description": "Detect requests for AI coding assistant credentials and MCP configuration files at the web root",
+      "labels": {
+        "behavior": "http:scan",
+        "classification": [
+          "attack.T1595",
+          "attack.T1552"
+        ],
+        "confidence": 2,
+        "label": "AI Assistant Credentials/Config Probing",
+        "references": [
+          "https://isc.sans.edu/diary/33150",
+          "https://github.com/ThreatDefence/agentic-attack-detections"
+        ],
+        "service": "http",
+        "spoofable": 0,
+        "type": "scan"
+      },
+      "path": "appsec-rules/crowdsecurity/generic-ai-assistant-config-probe.yaml",
+      "version": "0.1",
+      "versions": {
+        "0.1": {
+          "deprecated": false,
+          "digest": "f7b4b6a78fa3fab63a001d05610514c78701b2d5bf3ff9a23d25a25f72859656"
+        }
+      }
+    },
     "crowdsecurity/generic-freemarker-ssti": {
       "author": "crowdsecurity",
       "content": "bmFtZTogY3Jvd2RzZWN1cml0eS9nZW5lcmljLWZyZWVtYXJrZXItc3N0aQpkZXNjcmlwdGlvbjogIkdlbmVyaWMgRnJlZU1hcmtlciBTU1RJIgpydWxlczoKICAtIGFuZDoKICAgIC0gem9uZXM6IAogICAgICAtIFJBV19CT0RZCiAgICAgIC0gQVJHUwogICAgICB0cmFuc2Zvcm06CiAgICAgIC0gbG93ZXJjYXNlCiAgICAgIG1hdGNoOgogICAgICAgIHR5cGU6IGNvbnRhaW5zCiAgICAgICAgdmFsdWU6ICdmcmVlbWFya2VyLnRlbXBsYXRlLnV0aWxpdHkuZXhlY3V0ZScKCmxhYmVsczoKICAgdHlwZTogZXhwbG9pdAogICBzZXJ2aWNlOiBodHRwCiAgIGNvbmZpZGVuY2U6IDIKICAgc3Bvb2ZhYmxlOiAwCiAgIGJlaGF2aW9yOiAiaHR0cDpleHBsb2l0IgogICBsYWJlbDogIkZyZWVNYXJrZXIgLSBTZXJ2ZXItU2lkZSBUZW1wbGF0ZSBJbmplY3Rpb24iCiAgIGNsYXNzaWZpY2F0aW9uOgogICAgIC0gYXR0YWNrLlQxNTk1CiAgICAgLSBhdHRhY2suVDExOTA=",
@@ -10328,10 +10413,13 @@
         "crowdsecurity/generic-wordpress-uploads-php",
         "crowdsecurity/generic-wordpress-uploads-listing",
         "crowdsecurity/appsec-generic-test",
-        "crowdsecurity/experimental-no-user-agent"
+        "crowdsecurity/experimental-no-user-agent",
+        "crowdsecurity/generic-agentic-pentest-user-agent",
+        "crowdsecurity/generic-agentic-pentest-markers",
+        "crowdsecurity/generic-ai-assistant-config-probe"
       ],
       "author": "crowdsecurity",
-      "content": "bmFtZTogY3Jvd2RzZWN1cml0eS9hcHBzZWMtZ2VuZXJpYy1ydWxlcwphcHBzZWMtcnVsZXM6CiAgLSBjcm93ZHNlY3VyaXR5L2Jhc2UtY29uZmlnCiAgLSBjcm93ZHNlY3VyaXR5L2dlbmVyaWMtZnJlZW1hcmtlci1zc3RpCiAgLSBjcm93ZHNlY3VyaXR5L2dlbmVyaWMtd29yZHByZXNzLXVwbG9hZHMtcGhwCiAgLSBjcm93ZHNlY3VyaXR5L2dlbmVyaWMtd29yZHByZXNzLXVwbG9hZHMtbGlzdGluZwogIC0gY3Jvd2RzZWN1cml0eS9hcHBzZWMtZ2VuZXJpYy10ZXN0CiAgLSBjcm93ZHNlY3VyaXR5L2V4cGVyaW1lbnRhbC1uby11c2VyLWFnZW50CmFwcHNlYy1jb25maWdzOgogIC0gY3Jvd2RzZWN1cml0eS9nZW5lcmljLXJ1bGVzCiAgLSBjcm93ZHNlY3VyaXR5L2FwcHNlYy1kZWZhdWx0CnBhcnNlcnM6CiAgLSBjcm93ZHNlY3VyaXR5L2FwcHNlYy1sb2dzCnNjZW5hcmlvczoKICAtIGNyb3dkc2VjdXJpdHkvYXBwc2VjLXZwYXRjaAogIC0gY3Jvd2RzZWN1cml0eS9hcHBzZWMtbmF0aXZlCiAgLSBjcm93ZHNlY3VyaXR5L2FwcHNlYy1nZW5lcmljLXRlc3QKY29udGV4dHM6CiAgLSBjcm93ZHNlY3VyaXR5L2FwcHNlY19iYXNlCmRlc2NyaXB0aW9uOiAiQSBjb2xsZWN0aW9uIG9mIGdlbmVyaWMgYXR0YWNrIHZlY3RvcnMgZm9yIGFkZGl0aW9uYWwgcHJvdGVjdGlvbi4iCmxhYmVsczoKICBsYWJlbDogIldBRiAtIEdlbmVyaWMgUnVsZXMiCmF1dGhvcjogY3Jvd2RzZWN1cml0eQp0YWdzOgogIC0gd2FmCg==",
+      "content": "bmFtZTogY3Jvd2RzZWN1cml0eS9hcHBzZWMtZ2VuZXJpYy1ydWxlcwphcHBzZWMtcnVsZXM6CiAgLSBjcm93ZHNlY3VyaXR5L2Jhc2UtY29uZmlnCiAgLSBjcm93ZHNlY3VyaXR5L2dlbmVyaWMtZnJlZW1hcmtlci1zc3RpCiAgLSBjcm93ZHNlY3VyaXR5L2dlbmVyaWMtd29yZHByZXNzLXVwbG9hZHMtcGhwCiAgLSBjcm93ZHNlY3VyaXR5L2dlbmVyaWMtd29yZHByZXNzLXVwbG9hZHMtbGlzdGluZwogIC0gY3Jvd2RzZWN1cml0eS9hcHBzZWMtZ2VuZXJpYy10ZXN0CiAgLSBjcm93ZHNlY3VyaXR5L2V4cGVyaW1lbnRhbC1uby11c2VyLWFnZW50CiAgLSBjcm93ZHNlY3VyaXR5L2dlbmVyaWMtYWdlbnRpYy1wZW50ZXN0LXVzZXItYWdlbnQKICAtIGNyb3dkc2VjdXJpdHkvZ2VuZXJpYy1hZ2VudGljLXBlbnRlc3QtbWFya2VycwogIC0gY3Jvd2RzZWN1cml0eS9nZW5lcmljLWFpLWFzc2lzdGFudC1jb25maWctcHJvYmUKYXBwc2VjLWNvbmZpZ3M6CiAgLSBjcm93ZHNlY3VyaXR5L2dlbmVyaWMtcnVsZXMKICAtIGNyb3dkc2VjdXJpdHkvYXBwc2VjLWRlZmF1bHQKcGFyc2VyczoKICAtIGNyb3dkc2VjdXJpdHkvYXBwc2VjLWxvZ3MKc2NlbmFyaW9zOgogIC0gY3Jvd2RzZWN1cml0eS9hcHBzZWMtdnBhdGNoCiAgLSBjcm93ZHNlY3VyaXR5L2FwcHNlYy1uYXRpdmUKICAtIGNyb3dkc2VjdXJpdHkvYXBwc2VjLWdlbmVyaWMtdGVzdApjb250ZXh0czoKICAtIGNyb3dkc2VjdXJpdHkvYXBwc2VjX2Jhc2UKZGVzY3JpcHRpb246ICJBIGNvbGxlY3Rpb24gb2YgZ2VuZXJpYyBhdHRhY2sgdmVjdG9ycyBmb3IgYWRkaXRpb25hbCBwcm90ZWN0aW9uLiIKbGFiZWxzOgogIGxhYmVsOiAiV0FGIC0gR2VuZXJpYyBSdWxlcyIKYXV0aG9yOiBjcm93ZHNlY3VyaXR5CnRhZ3M6CiAgLSB3YWYK",
       "contexts": [
         "crowdsecurity/appsec_base"
       ],
@@ -10349,7 +10437,7 @@
         "crowdsecurity/appsec-native",
         "crowdsecurity/appsec-generic-test"
       ],
-      "version": "1.1",
+      "version": "1.2",
       "versions": {
         "0.1": {
           "deprecated": false,
@@ -10394,6 +10482,10 @@
         "1.1": {
           "deprecated": false,
           "digest": "2227aa3d4dd1f0a2cd255e14cbb369cdb8e19c9f05cf09fcab810220b38866d8"
+        },
+        "1.2": {
+          "deprecated": false,
+          "digest": "de13679a3a24b6762c48216a5b7f18004b639a96e6165b296d7ab28199c52c20"
         }
       }
     },
