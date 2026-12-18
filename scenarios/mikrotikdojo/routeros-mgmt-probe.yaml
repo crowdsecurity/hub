@@ -1,13 +1,13 @@
 type: trigger
 name: mikrotikdojo/routeros-mgmt-probe
-description: "Detect a source knocking on the RouterOS management ports (Winbox 8291, API 8728, API-SSL 8729) from the outside, where they should never be open"
-filter: "evt.Meta.log_type == 'routeros_input_log' && evt.Meta.proto == 'TCP' && evt.Meta.dest_port in ['8291', '8728', '8729']"
+description: "Detect a source knocking on the RouterOS management ports (Winbox 8291, API 8728, API-SSL 8729) from the outside, where they should never be open. A single new SYN triggers it, so it is low confidence and opt-in (not in a default collection)."
+filter: "evt.Meta.log_type == 'mikrotik_drop' && evt.Parsed.proto == 'TCP' && evt.Parsed.tcp_flags matches 'SYN' && evt.Parsed.connection_state == 'new' && evt.Meta.dst_port in ['8291', '8728', '8729']"
 groupby: evt.Meta.source_ip
 blackhole: 5m
 labels:
   service: mikrotik
   behavior: "generic:scan"
-  confidence: 1
+  confidence: 0
   spoofable: 2
   classification:
     - attack.T1595.001
