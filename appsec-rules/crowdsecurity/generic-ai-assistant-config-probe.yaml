@@ -1,0 +1,29 @@
+name: crowdsecurity/generic-ai-assistant-config-probe
+description: "Detect requests for AI coding assistant credentials and MCP configuration files at the web root"
+rules:
+  - and:
+      ## Claude Code OAuth tokens / settings, and Claude Code, Cursor and VS Code MCP client configs.
+      ## Anchored at the web root, where they have no reason to be served.
+      - zones:
+          - URI
+        transform:
+          - urldecode
+          - normalize_path
+          - lowercase
+        match:
+          type: regex
+          value: '^/(?:\.claude/(?:\.credentials|settings|settings\.local|mcp)\.json|\.config/claude/\.credentials\.json|\.mcp\.json|\.mcp/config\.json|\.cursor/mcp(?:_config)?\.json|\.vscode/mcp\.json)'
+
+labels:
+   type: scan
+   service: http
+   confidence: 2
+   spoofable: 0
+   behavior: "http:scan"
+   label: "AI Assistant Credentials/Config Probing"
+   references:
+     - https://isc.sans.edu/diary/33150
+     - https://github.com/ThreatDefence/agentic-attack-detections
+   classification:
+     - attack.T1595
+     - attack.T1552
