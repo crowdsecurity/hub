@@ -2,24 +2,25 @@ onsuccess: next_stage
 #debug: true
 filter: "evt.Parsed.program == 'mikrotik'"
 name: a1ad/mikrotik-logs
-description: "Parse Mikrotik logs"
+description: "Parse Mikrotik (RouterOS) logs, in both the rsyslog file format and RouterOS's native remote syslog"
+# One header grok handles both shapes, then the message patterns match on the part
+# after the header, so the same RouterOS messages are parsed whichever way they arrive:
+#   rsyslog file : "2023-03-18T20:35:05+01:00 host firewall,info <msg>"
+#   native syslog: "<30>Dec 15 04:51:05 host <msg>"   (no topics field)
+# The message patterns are anchored at both ends (^…$): the login-failure username
+# is chosen by the client, so without anchoring a crafted name like
+# "x from 1.2.3.4 via ssh" would hand an attacker any source_ip (and any IP banned).
 pattern_syntax:
-  MIKROTIK_FIREWALL_DROP: "%{TIMESTAMP_ISO8601:timestamp} %{HOSTNAME} %{DATA:topics} (%{DATA:tag} )?%{DATA:chain}: in:%{DATA:if_in} out:%{DATA:if_out}, connection-state:%{DATA:connection_state} (src-mac %{MAC:src_mac}, )?proto %{WORD:proto}.*, \\[?%{IP:source_ip}\\]?:%{INT:src_port}->\\[?%{IP:dst_ip}\\]?:%{INT:dst_port}, len %{INT:length}"
-  MIKROTIK_AUTH_FAILED: "%{TIMESTAMP_ISO8601:timestamp} %{HOSTNAME} %{DATA:topics} login failure for user %{USERNAME:invalid_user} from %{IP:source_ip}"
+  MIKROTIK_HEAD: '^(?:%{TIMESTAMP_ISO8601:ts_iso} %{HOSTNAME} %{NOTSPACE:topics}|(?:<%{NONNEGINT}>)?%{SYSLOGTIMESTAMP:ts_bsd} %{SYSLOGHOST}) %{GREEDYDATA:mt_message}$'
+  MIKROTIK_AUTH_FAILED: '^login:? failure for user %{DATA:invalid_user} from %{IP:source_ip}(?: via %{WORD:method})?$'
+  MIKROTIK_FIREWALL_DROP: '^(?:%{DATA:tag} )?%{NOTSPACE:chain}: in:%{DATA:if_in} out:%{DATA:if_out}, connection-state:%{NOTSPACE:connection_state} (?:src-mac %{MAC:src_mac}, )?proto %{WORD:proto}(?: \(%{DATA:tcp_flags}\))?, \[?%{IP:source_ip}\]?:%{INT:src_port}->\[?%{IP:dst_ip}\]?:%{INT:dst_port}, len %{INT:length}$'
+grok:
+  name: MIKROTIK_HEAD
+  apply_on: message
 nodes:
   - grok:
-     name: "MIKROTIK_FIREWALL_DROP"
-     apply_on: message
-    statics:
-      - meta: service
-        value: tcp_udp
-      - meta: log_type
-        value: mikrotik_drop
-      - meta: dst_port
-        expression: "evt.Parsed.dst_port"
-  - grok:
-     name : "MIKROTIK_AUTH_FAILED"
-     apply_on: message
+      name: MIKROTIK_AUTH_FAILED
+      apply_on: mt_message
     statics:
       - meta: service
         value: mikrotik
@@ -27,8 +28,18 @@ nodes:
         value: mikrotik_failed_auth
       - meta: user
         expression: "evt.Parsed.invalid_user"
+  - grok:
+      name: MIKROTIK_FIREWALL_DROP
+      apply_on: mt_message
+    statics:
+      - meta: service
+        value: tcp_udp
+      - meta: log_type
+        value: mikrotik_drop
+      - meta: dst_port
+        expression: "evt.Parsed.dst_port"
 statics:
- - meta: source_ip
-   expression: "evt.Parsed.source_ip"
- - target: evt.StrTime
-   expression: evt.Parsed.timestamp
+  - meta: source_ip
+    expression: "evt.Parsed.source_ip"
+  - target: evt.StrTime
+    expression: "evt.Parsed.ts_iso != '' ? evt.Parsed.ts_iso : evt.Parsed.ts_bsd"
