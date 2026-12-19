@@ -1,0 +1,20 @@
+name: crowdsecurity/appsec-fake-bots
+# Opt-in: not part of any default collection, as it blocks tools that legitimately spoof
+# a crawler user-agent (e.g. SEO audit tools configured to send a Googlebot user-agent).
+appsec-configs:
+  - crowdsecurity/appsec-fake-bots
+parsers:
+  - crowdsecurity/appsec-logs
+scenarios:
+  - crowdsecurity/appsec-fake-bot
+contexts:
+  - crowdsecurity/appsec_base
+description: "AppSec: block and ban clients impersonating well-known bots (search engines, AI crawlers, social bots)"
+labels:
+  label: "WAF - Fake Bots"
+author: crowdsecurity
+tags:
+  - waf
+  - appsec
+  - http
+  - bot
