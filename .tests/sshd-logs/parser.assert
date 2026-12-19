@@ -1,5 +1,5 @@
 len(results) == 3
-len(results["s00-raw"]["crowdsecurity/syslog-logs"]) == 31
+len(results["s00-raw"]["crowdsecurity/syslog-logs"]) == 40
 results["s00-raw"]["crowdsecurity/syslog-logs"][0].Success == true
 results["s00-raw"]["crowdsecurity/syslog-logs"][0].Evt.Parsed["logsource"] == "syslog"
 results["s00-raw"]["crowdsecurity/syslog-logs"][0].Evt.Parsed["message"] == "Invalid user pascal from 35.188.49.176 port 53502"
@@ -314,7 +314,97 @@ basename(results["s00-raw"]["crowdsecurity/syslog-logs"][30].Evt.Meta["datasourc
 results["s00-raw"]["crowdsecurity/syslog-logs"][30].Evt.Meta["datasource_type"] == "file"
 results["s00-raw"]["crowdsecurity/syslog-logs"][30].Evt.Meta["machine"] == "myhost"
 results["s00-raw"]["crowdsecurity/syslog-logs"][30].Evt.Whitelisted == false
-len(results["s01-parse"]["crowdsecurity/sshd-logs"]) == 31
+results["s00-raw"]["crowdsecurity/syslog-logs"][31].Success == true
+results["s00-raw"]["crowdsecurity/syslog-logs"][31].Evt.Parsed["logsource"] == "syslog"
+results["s00-raw"]["crowdsecurity/syslog-logs"][31].Evt.Parsed["message"] == "drop connection #0 from [192.0.2.31]:36760 on [198.51.100.2]:22 penalty: connections without attempting authentication"
+results["s00-raw"]["crowdsecurity/syslog-logs"][31].Evt.Parsed["pid"] == "1088"
+results["s00-raw"]["crowdsecurity/syslog-logs"][31].Evt.Parsed["program"] == "sshd"
+results["s00-raw"]["crowdsecurity/syslog-logs"][31].Evt.Parsed["timestamp"] == "Dec 19 17:51:02"
+basename(results["s00-raw"]["crowdsecurity/syslog-logs"][31].Evt.Meta["datasource_path"]) == "sshd-logs.log"
+results["s00-raw"]["crowdsecurity/syslog-logs"][31].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/syslog-logs"][31].Evt.Meta["machine"] == "myhost"
+results["s00-raw"]["crowdsecurity/syslog-logs"][31].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][32].Success == true
+results["s00-raw"]["crowdsecurity/syslog-logs"][32].Evt.Parsed["logsource"] == "syslog"
+results["s00-raw"]["crowdsecurity/syslog-logs"][32].Evt.Parsed["message"] == "drop connection #0 from [192.0.2.32]:41022 on [198.51.100.2]:22 penalty: failed authentication"
+results["s00-raw"]["crowdsecurity/syslog-logs"][32].Evt.Parsed["pid"] == "1088"
+results["s00-raw"]["crowdsecurity/syslog-logs"][32].Evt.Parsed["program"] == "sshd"
+results["s00-raw"]["crowdsecurity/syslog-logs"][32].Evt.Parsed["timestamp"] == "Dec 19 17:51:05"
+basename(results["s00-raw"]["crowdsecurity/syslog-logs"][32].Evt.Meta["datasource_path"]) == "sshd-logs.log"
+results["s00-raw"]["crowdsecurity/syslog-logs"][32].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/syslog-logs"][32].Evt.Meta["machine"] == "myhost"
+results["s00-raw"]["crowdsecurity/syslog-logs"][32].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][33].Success == true
+results["s00-raw"]["crowdsecurity/syslog-logs"][33].Evt.Parsed["logsource"] == "syslog"
+results["s00-raw"]["crowdsecurity/syslog-logs"][33].Evt.Parsed["message"] == "drop connection #1 from [2001:db8::33]:50114 on [2001:db8::2]:22 penalty: attempted authentication by invalid user"
+results["s00-raw"]["crowdsecurity/syslog-logs"][33].Evt.Parsed["pid"] == "1088"
+results["s00-raw"]["crowdsecurity/syslog-logs"][33].Evt.Parsed["program"] == "sshd"
+results["s00-raw"]["crowdsecurity/syslog-logs"][33].Evt.Parsed["timestamp"] == "Dec 19 17:51:07"
+basename(results["s00-raw"]["crowdsecurity/syslog-logs"][33].Evt.Meta["datasource_path"]) == "sshd-logs.log"
+results["s00-raw"]["crowdsecurity/syslog-logs"][33].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/syslog-logs"][33].Evt.Meta["machine"] == "myhost"
+results["s00-raw"]["crowdsecurity/syslog-logs"][33].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][34].Success == true
+results["s00-raw"]["crowdsecurity/syslog-logs"][34].Evt.Parsed["logsource"] == "syslog"
+results["s00-raw"]["crowdsecurity/syslog-logs"][34].Evt.Parsed["message"] == "drop connection #0 from [192.0.2.34]:43318 on [198.51.100.2]:22 penalty: exceeded LoginGraceTime"
+results["s00-raw"]["crowdsecurity/syslog-logs"][34].Evt.Parsed["pid"] == "1088"
+results["s00-raw"]["crowdsecurity/syslog-logs"][34].Evt.Parsed["program"] == "sshd"
+results["s00-raw"]["crowdsecurity/syslog-logs"][34].Evt.Parsed["timestamp"] == "Dec 19 17:51:09"
+basename(results["s00-raw"]["crowdsecurity/syslog-logs"][34].Evt.Meta["datasource_path"]) == "sshd-logs.log"
+results["s00-raw"]["crowdsecurity/syslog-logs"][34].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/syslog-logs"][34].Evt.Meta["machine"] == "myhost"
+results["s00-raw"]["crowdsecurity/syslog-logs"][34].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][35].Success == true
+results["s00-raw"]["crowdsecurity/syslog-logs"][35].Evt.Parsed["logsource"] == "syslog"
+results["s00-raw"]["crowdsecurity/syslog-logs"][35].Evt.Parsed["message"] == "drop connection #0 from [192.0.2.35]:43320 on [198.51.100.2]:22 penalty: connection prohibited by RefuseConnection"
+results["s00-raw"]["crowdsecurity/syslog-logs"][35].Evt.Parsed["pid"] == "1088"
+results["s00-raw"]["crowdsecurity/syslog-logs"][35].Evt.Parsed["program"] == "sshd"
+results["s00-raw"]["crowdsecurity/syslog-logs"][35].Evt.Parsed["timestamp"] == "Dec 19 17:51:11"
+basename(results["s00-raw"]["crowdsecurity/syslog-logs"][35].Evt.Meta["datasource_path"]) == "sshd-logs.log"
+results["s00-raw"]["crowdsecurity/syslog-logs"][35].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/syslog-logs"][35].Evt.Meta["machine"] == "myhost"
+results["s00-raw"]["crowdsecurity/syslog-logs"][35].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][36].Success == true
+results["s00-raw"]["crowdsecurity/syslog-logs"][36].Evt.Parsed["logsource"] == "syslog"
+results["s00-raw"]["crowdsecurity/syslog-logs"][36].Evt.Parsed["message"] == "drop connection #0 from [192.0.2.36]:43322 on [198.51.100.2]:22 penalty: caused crash"
+results["s00-raw"]["crowdsecurity/syslog-logs"][36].Evt.Parsed["pid"] == "1088"
+results["s00-raw"]["crowdsecurity/syslog-logs"][36].Evt.Parsed["program"] == "sshd"
+results["s00-raw"]["crowdsecurity/syslog-logs"][36].Evt.Parsed["timestamp"] == "Dec 19 17:51:13"
+basename(results["s00-raw"]["crowdsecurity/syslog-logs"][36].Evt.Meta["datasource_path"]) == "sshd-logs.log"
+results["s00-raw"]["crowdsecurity/syslog-logs"][36].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/syslog-logs"][36].Evt.Meta["machine"] == "myhost"
+results["s00-raw"]["crowdsecurity/syslog-logs"][36].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][37].Success == true
+results["s00-raw"]["crowdsecurity/syslog-logs"][37].Evt.Parsed["logsource"] == "syslog"
+results["s00-raw"]["crowdsecurity/syslog-logs"][37].Evt.Parsed["message"] == "drop connection #12 from [192.0.2.37]:43324 on [198.51.100.2]:22 MaxStartups"
+results["s00-raw"]["crowdsecurity/syslog-logs"][37].Evt.Parsed["pid"] == "1088"
+results["s00-raw"]["crowdsecurity/syslog-logs"][37].Evt.Parsed["program"] == "sshd"
+results["s00-raw"]["crowdsecurity/syslog-logs"][37].Evt.Parsed["timestamp"] == "Dec 19 17:51:15"
+basename(results["s00-raw"]["crowdsecurity/syslog-logs"][37].Evt.Meta["datasource_path"]) == "sshd-logs.log"
+results["s00-raw"]["crowdsecurity/syslog-logs"][37].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/syslog-logs"][37].Evt.Meta["machine"] == "myhost"
+results["s00-raw"]["crowdsecurity/syslog-logs"][37].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][38].Success == true
+results["s00-raw"]["crowdsecurity/syslog-logs"][38].Evt.Parsed["logsource"] == "syslog"
+results["s00-raw"]["crowdsecurity/syslog-logs"][38].Evt.Parsed["message"] == "drop connection #0 from [192.0.2.38]:43326 on [198.51.100.2]:22 too many penalised addresses"
+results["s00-raw"]["crowdsecurity/syslog-logs"][38].Evt.Parsed["pid"] == "1088"
+results["s00-raw"]["crowdsecurity/syslog-logs"][38].Evt.Parsed["program"] == "sshd"
+results["s00-raw"]["crowdsecurity/syslog-logs"][38].Evt.Parsed["timestamp"] == "Dec 19 17:51:17"
+basename(results["s00-raw"]["crowdsecurity/syslog-logs"][38].Evt.Meta["datasource_path"]) == "sshd-logs.log"
+results["s00-raw"]["crowdsecurity/syslog-logs"][38].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/syslog-logs"][38].Evt.Meta["machine"] == "myhost"
+results["s00-raw"]["crowdsecurity/syslog-logs"][38].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][39].Success == true
+results["s00-raw"]["crowdsecurity/syslog-logs"][39].Evt.Parsed["logsource"] == "syslog"
+results["s00-raw"]["crowdsecurity/syslog-logs"][39].Evt.Parsed["message"] == "PerSourcePenalties logging rate-limited: additional 7 connections dropped"
+results["s00-raw"]["crowdsecurity/syslog-logs"][39].Evt.Parsed["pid"] == "1088"
+results["s00-raw"]["crowdsecurity/syslog-logs"][39].Evt.Parsed["program"] == "sshd"
+results["s00-raw"]["crowdsecurity/syslog-logs"][39].Evt.Parsed["timestamp"] == "Dec 19 17:51:19"
+basename(results["s00-raw"]["crowdsecurity/syslog-logs"][39].Evt.Meta["datasource_path"]) == "sshd-logs.log"
+results["s00-raw"]["crowdsecurity/syslog-logs"][39].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/syslog-logs"][39].Evt.Meta["machine"] == "myhost"
+results["s00-raw"]["crowdsecurity/syslog-logs"][39].Evt.Whitelisted == false
+len(results["s01-parse"]["crowdsecurity/sshd-logs"]) == 40
 results["s01-parse"]["crowdsecurity/sshd-logs"][0].Success == true
 results["s01-parse"]["crowdsecurity/sshd-logs"][0].Evt.Parsed["logsource"] == "syslog"
 results["s01-parse"]["crowdsecurity/sshd-logs"][0].Evt.Parsed["message"] == "Invalid user pascal from 35.188.49.176 port 53502"
@@ -771,4 +861,91 @@ results["s01-parse"]["crowdsecurity/sshd-logs"][29].Evt.Meta["source_ip"] == "20
 results["s01-parse"]["crowdsecurity/sshd-logs"][29].Evt.Meta["target_user"] == "bob"
 results["s01-parse"]["crowdsecurity/sshd-logs"][29].Evt.Whitelisted == false
 results["s01-parse"]["crowdsecurity/sshd-logs"][30].Success == false
+results["s01-parse"]["crowdsecurity/sshd-logs"][31].Success == true
+results["s01-parse"]["crowdsecurity/sshd-logs"][31].Evt.Parsed["logsource"] == "syslog"
+results["s01-parse"]["crowdsecurity/sshd-logs"][31].Evt.Parsed["message"] == "drop connection #0 from [192.0.2.31]:36760 on [198.51.100.2]:22 penalty: connections without attempting authentication"
+results["s01-parse"]["crowdsecurity/sshd-logs"][31].Evt.Parsed["pid"] == "1088"
+results["s01-parse"]["crowdsecurity/sshd-logs"][31].Evt.Parsed["program"] == "sshd"
+results["s01-parse"]["crowdsecurity/sshd-logs"][31].Evt.Parsed["sshd_client_ip"] == "192.0.2.31"
+results["s01-parse"]["crowdsecurity/sshd-logs"][31].Evt.Parsed["timestamp"] == "Dec 19 17:51:02"
+basename(results["s01-parse"]["crowdsecurity/sshd-logs"][31].Evt.Meta["datasource_path"]) == "sshd-logs.log"
+results["s01-parse"]["crowdsecurity/sshd-logs"][31].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["crowdsecurity/sshd-logs"][31].Evt.Meta["log_type"] == "ssh_failed-auth"
+results["s01-parse"]["crowdsecurity/sshd-logs"][31].Evt.Meta["machine"] == "myhost"
+results["s01-parse"]["crowdsecurity/sshd-logs"][31].Evt.Meta["service"] == "ssh"
+results["s01-parse"]["crowdsecurity/sshd-logs"][31].Evt.Meta["source_ip"] == "192.0.2.31"
+results["s01-parse"]["crowdsecurity/sshd-logs"][31].Evt.Whitelisted == false
+results["s01-parse"]["crowdsecurity/sshd-logs"][32].Success == true
+results["s01-parse"]["crowdsecurity/sshd-logs"][32].Evt.Parsed["logsource"] == "syslog"
+results["s01-parse"]["crowdsecurity/sshd-logs"][32].Evt.Parsed["message"] == "drop connection #0 from [192.0.2.32]:41022 on [198.51.100.2]:22 penalty: failed authentication"
+results["s01-parse"]["crowdsecurity/sshd-logs"][32].Evt.Parsed["pid"] == "1088"
+results["s01-parse"]["crowdsecurity/sshd-logs"][32].Evt.Parsed["program"] == "sshd"
+results["s01-parse"]["crowdsecurity/sshd-logs"][32].Evt.Parsed["sshd_client_ip"] == "192.0.2.32"
+results["s01-parse"]["crowdsecurity/sshd-logs"][32].Evt.Parsed["timestamp"] == "Dec 19 17:51:05"
+basename(results["s01-parse"]["crowdsecurity/sshd-logs"][32].Evt.Meta["datasource_path"]) == "sshd-logs.log"
+results["s01-parse"]["crowdsecurity/sshd-logs"][32].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["crowdsecurity/sshd-logs"][32].Evt.Meta["log_type"] == "ssh_failed-auth"
+results["s01-parse"]["crowdsecurity/sshd-logs"][32].Evt.Meta["machine"] == "myhost"
+results["s01-parse"]["crowdsecurity/sshd-logs"][32].Evt.Meta["service"] == "ssh"
+results["s01-parse"]["crowdsecurity/sshd-logs"][32].Evt.Meta["source_ip"] == "192.0.2.32"
+results["s01-parse"]["crowdsecurity/sshd-logs"][32].Evt.Whitelisted == false
+results["s01-parse"]["crowdsecurity/sshd-logs"][33].Success == true
+results["s01-parse"]["crowdsecurity/sshd-logs"][33].Evt.Parsed["logsource"] == "syslog"
+results["s01-parse"]["crowdsecurity/sshd-logs"][33].Evt.Parsed["message"] == "drop connection #1 from [2001:db8::33]:50114 on [2001:db8::2]:22 penalty: attempted authentication by invalid user"
+results["s01-parse"]["crowdsecurity/sshd-logs"][33].Evt.Parsed["pid"] == "1088"
+results["s01-parse"]["crowdsecurity/sshd-logs"][33].Evt.Parsed["program"] == "sshd"
+results["s01-parse"]["crowdsecurity/sshd-logs"][33].Evt.Parsed["sshd_client_ip"] == "2001:db8::33"
+results["s01-parse"]["crowdsecurity/sshd-logs"][33].Evt.Parsed["timestamp"] == "Dec 19 17:51:07"
+basename(results["s01-parse"]["crowdsecurity/sshd-logs"][33].Evt.Meta["datasource_path"]) == "sshd-logs.log"
+results["s01-parse"]["crowdsecurity/sshd-logs"][33].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["crowdsecurity/sshd-logs"][33].Evt.Meta["log_type"] == "ssh_failed-auth"
+results["s01-parse"]["crowdsecurity/sshd-logs"][33].Evt.Meta["machine"] == "myhost"
+results["s01-parse"]["crowdsecurity/sshd-logs"][33].Evt.Meta["service"] == "ssh"
+results["s01-parse"]["crowdsecurity/sshd-logs"][33].Evt.Meta["source_ip"] == "2001:db8::33"
+results["s01-parse"]["crowdsecurity/sshd-logs"][33].Evt.Whitelisted == false
+results["s01-parse"]["crowdsecurity/sshd-logs"][34].Success == true
+results["s01-parse"]["crowdsecurity/sshd-logs"][34].Evt.Parsed["logsource"] == "syslog"
+results["s01-parse"]["crowdsecurity/sshd-logs"][34].Evt.Parsed["message"] == "drop connection #0 from [192.0.2.34]:43318 on [198.51.100.2]:22 penalty: exceeded LoginGraceTime"
+results["s01-parse"]["crowdsecurity/sshd-logs"][34].Evt.Parsed["pid"] == "1088"
+results["s01-parse"]["crowdsecurity/sshd-logs"][34].Evt.Parsed["program"] == "sshd"
+results["s01-parse"]["crowdsecurity/sshd-logs"][34].Evt.Parsed["sshd_client_ip"] == "192.0.2.34"
+results["s01-parse"]["crowdsecurity/sshd-logs"][34].Evt.Parsed["timestamp"] == "Dec 19 17:51:09"
+basename(results["s01-parse"]["crowdsecurity/sshd-logs"][34].Evt.Meta["datasource_path"]) == "sshd-logs.log"
+results["s01-parse"]["crowdsecurity/sshd-logs"][34].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["crowdsecurity/sshd-logs"][34].Evt.Meta["log_type"] == "ssh_auth_timeout"
+results["s01-parse"]["crowdsecurity/sshd-logs"][34].Evt.Meta["machine"] == "myhost"
+results["s01-parse"]["crowdsecurity/sshd-logs"][34].Evt.Meta["service"] == "ssh"
+results["s01-parse"]["crowdsecurity/sshd-logs"][34].Evt.Meta["source_ip"] == "192.0.2.34"
+results["s01-parse"]["crowdsecurity/sshd-logs"][34].Evt.Whitelisted == false
+results["s01-parse"]["crowdsecurity/sshd-logs"][35].Success == true
+results["s01-parse"]["crowdsecurity/sshd-logs"][35].Evt.Parsed["logsource"] == "syslog"
+results["s01-parse"]["crowdsecurity/sshd-logs"][35].Evt.Parsed["message"] == "drop connection #0 from [192.0.2.35]:43320 on [198.51.100.2]:22 penalty: connection prohibited by RefuseConnection"
+results["s01-parse"]["crowdsecurity/sshd-logs"][35].Evt.Parsed["pid"] == "1088"
+results["s01-parse"]["crowdsecurity/sshd-logs"][35].Evt.Parsed["program"] == "sshd"
+results["s01-parse"]["crowdsecurity/sshd-logs"][35].Evt.Parsed["sshd_client_ip"] == "192.0.2.35"
+results["s01-parse"]["crowdsecurity/sshd-logs"][35].Evt.Parsed["timestamp"] == "Dec 19 17:51:11"
+basename(results["s01-parse"]["crowdsecurity/sshd-logs"][35].Evt.Meta["datasource_path"]) == "sshd-logs.log"
+results["s01-parse"]["crowdsecurity/sshd-logs"][35].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["crowdsecurity/sshd-logs"][35].Evt.Meta["log_type"] == "ssh_refused_conn"
+results["s01-parse"]["crowdsecurity/sshd-logs"][35].Evt.Meta["machine"] == "myhost"
+results["s01-parse"]["crowdsecurity/sshd-logs"][35].Evt.Meta["service"] == "ssh"
+results["s01-parse"]["crowdsecurity/sshd-logs"][35].Evt.Meta["source_ip"] == "192.0.2.35"
+results["s01-parse"]["crowdsecurity/sshd-logs"][35].Evt.Whitelisted == false
+results["s01-parse"]["crowdsecurity/sshd-logs"][36].Success == true
+results["s01-parse"]["crowdsecurity/sshd-logs"][36].Evt.Parsed["logsource"] == "syslog"
+results["s01-parse"]["crowdsecurity/sshd-logs"][36].Evt.Parsed["message"] == "drop connection #0 from [192.0.2.36]:43322 on [198.51.100.2]:22 penalty: caused crash"
+results["s01-parse"]["crowdsecurity/sshd-logs"][36].Evt.Parsed["pid"] == "1088"
+results["s01-parse"]["crowdsecurity/sshd-logs"][36].Evt.Parsed["program"] == "sshd"
+results["s01-parse"]["crowdsecurity/sshd-logs"][36].Evt.Parsed["sshd_client_ip"] == "192.0.2.36"
+results["s01-parse"]["crowdsecurity/sshd-logs"][36].Evt.Parsed["timestamp"] == "Dec 19 17:51:13"
+basename(results["s01-parse"]["crowdsecurity/sshd-logs"][36].Evt.Meta["datasource_path"]) == "sshd-logs.log"
+results["s01-parse"]["crowdsecurity/sshd-logs"][36].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["crowdsecurity/sshd-logs"][36].Evt.Meta["log_type"] == "ssh_failed-auth"
+results["s01-parse"]["crowdsecurity/sshd-logs"][36].Evt.Meta["machine"] == "myhost"
+results["s01-parse"]["crowdsecurity/sshd-logs"][36].Evt.Meta["service"] == "ssh"
+results["s01-parse"]["crowdsecurity/sshd-logs"][36].Evt.Meta["source_ip"] == "192.0.2.36"
+results["s01-parse"]["crowdsecurity/sshd-logs"][36].Evt.Whitelisted == false
+results["s01-parse"]["crowdsecurity/sshd-logs"][37].Success == false
+results["s01-parse"]["crowdsecurity/sshd-logs"][38].Success == false
+results["s01-parse"]["crowdsecurity/sshd-logs"][39].Success == false
 len(results["success"][""]) == 0
