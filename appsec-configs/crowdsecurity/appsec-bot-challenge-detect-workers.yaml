@@ -1,0 +1,43 @@
+name: crowdsecurity/appsec-bot-challenge-detect-workers
+# Browser identity read from a SharedWorker.
+#
+# CDP's user-agent override (Playwright/patchright/rebrowser personas) reaches
+# the page and dedicated workers but not SharedWorkers, so a SharedWorker still
+# reports the real browser. Engines that spoof inside the binary (camoufox,
+# cloakbrowser, rayobrowse) stay consistent here; this config does not target them.
+data:
+  - source_url: https://hub-data.crowdsec.net/custom-bot-detections/workers-v1.js
+    dest_file: challenge/workers.js
+    type: challenge-js
+
+inband:
+  on_challenge_submit:
+    # iOS desktop mode reports a Mac in the page and the device in workers;
+    # same exemption as mismatch_platform_worker. DevTools device emulation
+    # and UA-switcher extensions also change the page only, hence experimental.
+    - filter: >-
+        fingerprint.Custom["cfSwStatus"].Str == "ok" &&
+        fingerprint.Custom["cfSwUa"].Str != "" &&
+        fingerprint.Custom["cfSwUa"].Str != fingerprint.Signals.Browser.UserAgent &&
+        !(fingerprint.Signals.Browser.UserAgent contains "Macintosh" &&
+          (fingerprint.Custom["cfSwUa"].Str contains "iPhone" || fingerprint.Custom["cfSwUa"].Str contains "iPad"))
+      apply:
+        - AddRequestScore(0, "shared_worker_ua_mismatch", "detect-experimental-workers")  # intended weight: 50
+
+    - filter: >-
+        fingerprint.HasCustom("cfSwChPlatform") &&
+        fingerprint.Custom["cfSwChPlatform"].Str != "" &&
+        fingerprint.Signals.Browser.HighEntropyValues.Platform not in ["", "NA", "ERROR", "INIT"] &&
+        fingerprint.Custom["cfSwChPlatform"].Str != fingerprint.Signals.Browser.HighEntropyValues.Platform
+      apply:
+        - AddRequestScore(0, "shared_worker_ch_platform_mismatch", "detect-experimental-workers")  # intended weight: 50
+
+    # The worker missed the module's deadline: no comparison was made.
+    - filter: 'fingerprint.Custom["cfSwStatus"].Str == "timeout"'
+      apply:
+        - AddRequestScore(0, "shared_worker_timeout", "detect-experimental-workers")
+
+    # Also track skips.
+    - filter: '!fingerprint.HasCustom("cfSwStatus")'
+      apply:
+        - AddRequestScore(0, "missing_cf_sw_status", "detect-experimental-workers")

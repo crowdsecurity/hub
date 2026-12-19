@@ -1,0 +1,48 @@
+name: crowdsecurity/appsec-bot-challenge-detect-js-errors
+# JavaScript error traits for the bot challenge: the shipped module reports how
+# the engine words and shapes its errors; the rules below interpret them.
+data:
+  - source_url: https://hub-data.crowdsec.net/custom-bot-detections/js-errors-v1.js
+    dest_file: challenge/js-errors.js
+    type: challenge-js
+
+inband:
+  on_challenge_submit:
+    # Meaning of the raw traits:
+    #   cfErrNull: crp/crpo = V8, cap/oin = SpiderMonkey, nino = JavaScriptCore
+    #   cfErrProps: fileName/lineNumber = SpiderMonkey, sourceURL/line = JSC,
+    #               exactly message+stack = V8
+    #   cfMoz: -moz-appearance support, SpiderMonkey only
+    # All three must agree. Every iOS browser is WebKit; elsewhere Firefox/ is
+    # Gecko and Chrome/ is V8. A Firefox user with a UA-switcher extension
+    # trips this too, hence experimental until real traffic says how often.
+    - filter: >-
+        fingerprint.Custom["cfErrNull"].Str in ["cap", "oin"] &&
+        "fileName" in fingerprint.Custom["cfErrProps"].Strings &&
+        fingerprint.Custom["cfMoz"].Bool &&
+        (req.UserAgent() contains "Chrome/" || req.UserAgent() contains "iPhone" || req.UserAgent() contains "iPad" ||
+         (req.UserAgent() contains "Macintosh" && req.UserAgent() contains "Version/" && req.UserAgent() contains "Safari/")) &&
+        !(req.UserAgent() contains "Firefox/")
+      apply:
+        - AddRequestScore(0, "engine_ua_mismatch", "detect-experimental-engine")
+
+    - filter: >-
+        fingerprint.Custom["cfErrNull"].Str in ["crp", "crpo"] &&
+        len(fingerprint.Custom["cfErrProps"].Strings) == 2 &&
+        "stack" in fingerprint.Custom["cfErrProps"].Strings &&
+        "message" in fingerprint.Custom["cfErrProps"].Strings &&
+        !fingerprint.Custom["cfMoz"].Bool &&
+        (req.UserAgent() contains "Firefox/" || req.UserAgent() contains "iPhone" || req.UserAgent() contains "iPad" ||
+         (req.UserAgent() contains "Macintosh" && req.UserAgent() contains "Version/" && req.UserAgent() contains "Safari/" &&
+          !(req.UserAgent() contains "Chrome/")))
+      apply:
+        - AddRequestScore(0, "engine_ua_mismatch", "detect-experimental-engine")
+
+    - filter: >-
+        fingerprint.Custom["cfErrNull"].Str == "nino" &&
+        "sourceURL" in fingerprint.Custom["cfErrProps"].Strings &&
+        !fingerprint.Custom["cfMoz"].Bool &&
+        !(req.UserAgent() contains "iPhone" || req.UserAgent() contains "iPad") &&
+        (req.UserAgent() contains "Firefox/" || req.UserAgent() contains "Chrome/")
+      apply:
+        - AddRequestScore(0, "engine_ua_mismatch", "detect-experimental-engine")
