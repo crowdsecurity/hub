@@ -33,6 +33,13 @@ pattern_syntax:
   SSHD_AUTH_TIMEOUT: '^(fatal: )?Timeout before authentication for %{IP_WORKAROUND:sshd_client_ip}( port \d+)?'
   SSHD_DISPATCH_FATAL: '^ssh_dispatch_run_fatal: Connection from %{IP_WORKAROUND:sshd_client_ip}( port \d+)?: message authentication code incorrect \[preauth\]'
   SSHD_REFUSED_CONN: '^refused connect from.*\((::ffff:)?%{IP_WORKAROUND:sshd_client_ip}\)'
+  # OpenSSH 9.8+ PerSourcePenalties: the listener drops new connections from an address it has
+  # penalised, so while the penalty lasts these lines are the only trace of that address.
+  # "MaxStartups" and "too many penalised addresses" drops are not attributable to the source, so they are not matched.
+  SSHD_PENALTY_DROP_PREFIX: '^drop connection #\d+ from \[%{IP_WORKAROUND:sshd_client_ip}\]:\d+ on \[%{IP_WORKAROUND}\]:\d+ penalty:'
+  SSHD_PENALTY_FAILED_AUTH: '%{SSHD_PENALTY_DROP_PREFIX} (failed authentication|connections without attempting authentication|attempted authentication by invalid user|caused crash)$'
+  SSHD_PENALTY_AUTH_TIMEOUT: '%{SSHD_PENALTY_DROP_PREFIX} exceeded LoginGraceTime$'
+  SSHD_PENALTY_REFUSED_CONN: '%{SSHD_PENALTY_DROP_PREFIX} connection prohibited by RefuseConnection$'
 nodes:
   - grok:
       name: "SSHD_FAIL_ANCHORED"
@@ -148,6 +155,24 @@ nodes:
           value: ssh_dispatch_fatal
   - grok:
       name: "SSHD_REFUSED_CONN"
+      apply_on: message
+      statics:
+        - meta: log_type
+          value: ssh_refused_conn
+  - grok:
+      name: "SSHD_PENALTY_FAILED_AUTH"
+      apply_on: message
+      statics:
+        - meta: log_type
+          value: ssh_failed-auth
+  - grok:
+      name: "SSHD_PENALTY_AUTH_TIMEOUT"
+      apply_on: message
+      statics:
+        - meta: log_type
+          value: ssh_auth_timeout
+  - grok:
+      name: "SSHD_PENALTY_REFUSED_CONN"
       apply_on: message
       statics:
         - meta: log_type
