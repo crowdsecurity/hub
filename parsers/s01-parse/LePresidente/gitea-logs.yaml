@@ -43,6 +43,19 @@ nodes:
       statics:
         - meta: log_type
           value: gitea_failed_auth
+  # API 401 from the auth middleware only (wrong credentials, not missing ones)
+  - grok:
+      pattern: '^%{GITEA_CUSTOMDATE:timestamp}.*?router: completed %{WORD:method} %{NOTSPACE:path} for %{IP:remote_ip}:%{NUMBER:remote_port}, 401 Unauthorized in \S+ @ \S+\(\S*\.apiAuth(entication)?\)'
+      apply_on: message
+      statics:
+        - meta: log_type
+          value: gitea_failed_auth
+  - grok:
+      pattern: '^%{GITEA_CUSTOMDATE:timestamp}.*?router: completed %{WORD:method} %{NOTSPACE:path} for \[%{IP:remote_ip}\]:%{NUMBER:remote_port}, 401 Unauthorized in \S+ @ \S+\(\S*\.apiAuth(entication)?\)'
+      apply_on: message
+      statics:
+        - meta: log_type
+          value: gitea_failed_auth
 
 statics:
     - meta: service
