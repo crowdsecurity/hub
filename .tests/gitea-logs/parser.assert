@@ -1,5 +1,5 @@
 len(results) == 4
-len(results["s00-raw"]["crowdsecurity/non-syslog"]) == 7
+len(results["s00-raw"]["crowdsecurity/non-syslog"]) == 10
 results["s00-raw"]["crowdsecurity/non-syslog"][0].Success == true
 results["s00-raw"]["crowdsecurity/non-syslog"][0].Evt.Parsed["message"] == "2022/03/01 12:57:58 ...ers/web/auth/auth.go:200:SignInPost() [I] Failed authentication attempt for test from 1.1.1.1:39522: user does not exist [uid: 0, name: test, keyid: 0]"
 results["s00-raw"]["crowdsecurity/non-syslog"][0].Evt.Parsed["program"] == "gitea"
@@ -42,7 +42,25 @@ results["s00-raw"]["crowdsecurity/non-syslog"][6].Evt.Parsed["program"] == "gite
 basename(results["s00-raw"]["crowdsecurity/non-syslog"][6].Evt.Meta["datasource_path"]) == "gitea-logs.log"
 results["s00-raw"]["crowdsecurity/non-syslog"][6].Evt.Meta["datasource_type"] == "file"
 results["s00-raw"]["crowdsecurity/non-syslog"][6].Evt.Whitelisted == false
-len(results["s00-raw"]["crowdsecurity/syslog-logs"]) == 7
+results["s00-raw"]["crowdsecurity/non-syslog"][7].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][7].Evt.Parsed["message"] == "2026/07/22 19:40:17 ...eb/routing/logger.go:102:func1() [I] router: completed POST /api/v1/repos/x/y/hooks for 203.0.113.10:0, 401 Unauthorized in 1.8ms @ shared/middleware.go:60(shared.Middlewares.apiAuthentication)"
+results["s00-raw"]["crowdsecurity/non-syslog"][7].Evt.Parsed["program"] == "gitea"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][7].Evt.Meta["datasource_path"]) == "gitea-logs.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][7].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][7].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][8].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][8].Evt.Parsed["message"] == "2026/12/20 23:06:07 HTTPRequest [I] router: completed GET /api/v1/user for [2001:db8::10]:48212, 401 Unauthorized in 0.5ms @ v1/api.go:936(v1.apiAuth)"
+results["s00-raw"]["crowdsecurity/non-syslog"][8].Evt.Parsed["program"] == "gitea"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][8].Evt.Meta["datasource_path"]) == "gitea-logs.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][8].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][8].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][9].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][9].Evt.Parsed["message"] == "2026/12/20 23:06:09 HTTPRequest [I] router: completed GET /api/v1/user for 203.0.113.11:48224, 401 Unauthorized in 0.6ms @ v1/api.go:388(v1.reqToken.1)"
+results["s00-raw"]["crowdsecurity/non-syslog"][9].Evt.Parsed["program"] == "gitea"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][9].Evt.Meta["datasource_path"]) == "gitea-logs.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][9].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][9].Evt.Whitelisted == false
+len(results["s00-raw"]["crowdsecurity/syslog-logs"]) == 10
 results["s00-raw"]["crowdsecurity/syslog-logs"][0].Success == false
 results["s00-raw"]["crowdsecurity/syslog-logs"][1].Success == false
 results["s00-raw"]["crowdsecurity/syslog-logs"][2].Success == false
@@ -50,7 +68,10 @@ results["s00-raw"]["crowdsecurity/syslog-logs"][3].Success == false
 results["s00-raw"]["crowdsecurity/syslog-logs"][4].Success == false
 results["s00-raw"]["crowdsecurity/syslog-logs"][5].Success == false
 results["s00-raw"]["crowdsecurity/syslog-logs"][6].Success == false
-len(results["s01-parse"]["LePresidente/gitea-logs"]) == 7
+results["s00-raw"]["crowdsecurity/syslog-logs"][7].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][8].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][9].Success == false
+len(results["s01-parse"]["LePresidente/gitea-logs"]) == 10
 results["s01-parse"]["LePresidente/gitea-logs"][0].Success == true
 results["s01-parse"]["LePresidente/gitea-logs"][0].Evt.Parsed["message"] == "2022/03/01 12:57:58 ...ers/web/auth/auth.go:200:SignInPost() [I] Failed authentication attempt for test from 1.1.1.1:39522: user does not exist [uid: 0, name: test, keyid: 0]"
 results["s01-parse"]["LePresidente/gitea-logs"][0].Evt.Parsed["program"] == "gitea"
@@ -147,7 +168,36 @@ results["s01-parse"]["LePresidente/gitea-logs"][6].Evt.Meta["service"] == "gitea
 results["s01-parse"]["LePresidente/gitea-logs"][6].Evt.Meta["source_ip"] == "1.1.1.1"
 results["s01-parse"]["LePresidente/gitea-logs"][6].Evt.Meta["user"] == "test"
 results["s01-parse"]["LePresidente/gitea-logs"][6].Evt.Whitelisted == false
-len(results["s02-enrich"]["crowdsecurity/dateparse-enrich"]) == 7
+results["s01-parse"]["LePresidente/gitea-logs"][7].Success == true
+results["s01-parse"]["LePresidente/gitea-logs"][7].Evt.Parsed["message"] == "2026/07/22 19:40:17 ...eb/routing/logger.go:102:func1() [I] router: completed POST /api/v1/repos/x/y/hooks for 203.0.113.10:0, 401 Unauthorized in 1.8ms @ shared/middleware.go:60(shared.Middlewares.apiAuthentication)"
+results["s01-parse"]["LePresidente/gitea-logs"][7].Evt.Parsed["method"] == "POST"
+results["s01-parse"]["LePresidente/gitea-logs"][7].Evt.Parsed["path"] == "/api/v1/repos/x/y/hooks"
+results["s01-parse"]["LePresidente/gitea-logs"][7].Evt.Parsed["program"] == "gitea"
+results["s01-parse"]["LePresidente/gitea-logs"][7].Evt.Parsed["remote_ip"] == "203.0.113.10"
+results["s01-parse"]["LePresidente/gitea-logs"][7].Evt.Parsed["remote_port"] == "0"
+results["s01-parse"]["LePresidente/gitea-logs"][7].Evt.Parsed["timestamp"] == "2026/07/22 19:40:17"
+basename(results["s01-parse"]["LePresidente/gitea-logs"][7].Evt.Meta["datasource_path"]) == "gitea-logs.log"
+results["s01-parse"]["LePresidente/gitea-logs"][7].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["LePresidente/gitea-logs"][7].Evt.Meta["log_type"] == "gitea_failed_auth"
+results["s01-parse"]["LePresidente/gitea-logs"][7].Evt.Meta["service"] == "gitea"
+results["s01-parse"]["LePresidente/gitea-logs"][7].Evt.Meta["source_ip"] == "203.0.113.10"
+results["s01-parse"]["LePresidente/gitea-logs"][7].Evt.Whitelisted == false
+results["s01-parse"]["LePresidente/gitea-logs"][8].Success == true
+results["s01-parse"]["LePresidente/gitea-logs"][8].Evt.Parsed["message"] == "2026/12/20 23:06:07 HTTPRequest [I] router: completed GET /api/v1/user for [2001:db8::10]:48212, 401 Unauthorized in 0.5ms @ v1/api.go:936(v1.apiAuth)"
+results["s01-parse"]["LePresidente/gitea-logs"][8].Evt.Parsed["method"] == "GET"
+results["s01-parse"]["LePresidente/gitea-logs"][8].Evt.Parsed["path"] == "/api/v1/user"
+results["s01-parse"]["LePresidente/gitea-logs"][8].Evt.Parsed["program"] == "gitea"
+results["s01-parse"]["LePresidente/gitea-logs"][8].Evt.Parsed["remote_ip"] == "2001:db8::10"
+results["s01-parse"]["LePresidente/gitea-logs"][8].Evt.Parsed["remote_port"] == "48212"
+results["s01-parse"]["LePresidente/gitea-logs"][8].Evt.Parsed["timestamp"] == "2026/12/20 23:06:07"
+basename(results["s01-parse"]["LePresidente/gitea-logs"][8].Evt.Meta["datasource_path"]) == "gitea-logs.log"
+results["s01-parse"]["LePresidente/gitea-logs"][8].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["LePresidente/gitea-logs"][8].Evt.Meta["log_type"] == "gitea_failed_auth"
+results["s01-parse"]["LePresidente/gitea-logs"][8].Evt.Meta["service"] == "gitea"
+results["s01-parse"]["LePresidente/gitea-logs"][8].Evt.Meta["source_ip"] == "2001:db8::10"
+results["s01-parse"]["LePresidente/gitea-logs"][8].Evt.Whitelisted == false
+results["s01-parse"]["LePresidente/gitea-logs"][9].Success == false
+len(results["s02-enrich"]["crowdsecurity/dateparse-enrich"]) == 9
 results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Success == true
 results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["message"] == "2022/03/01 12:57:58 ...ers/web/auth/auth.go:200:SignInPost() [I] Failed authentication attempt for test from 1.1.1.1:39522: user does not exist [uid: 0, name: test, keyid: 0]"
 results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["program"] == "gitea"
@@ -258,4 +308,36 @@ results["s02-enrich"]["crowdsecurity/dateparse-enrich"][6].Evt.Meta["timestamp"]
 results["s02-enrich"]["crowdsecurity/dateparse-enrich"][6].Evt.Meta["user"] == "test"
 results["s02-enrich"]["crowdsecurity/dateparse-enrich"][6].Evt.Enriched["MarshaledTime"] == "2025-04-29T12:35:50Z"
 results["s02-enrich"]["crowdsecurity/dateparse-enrich"][6].Evt.Whitelisted == false
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][7].Success == true
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][7].Evt.Parsed["message"] == "2026/07/22 19:40:17 ...eb/routing/logger.go:102:func1() [I] router: completed POST /api/v1/repos/x/y/hooks for 203.0.113.10:0, 401 Unauthorized in 1.8ms @ shared/middleware.go:60(shared.Middlewares.apiAuthentication)"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][7].Evt.Parsed["method"] == "POST"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][7].Evt.Parsed["path"] == "/api/v1/repos/x/y/hooks"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][7].Evt.Parsed["program"] == "gitea"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][7].Evt.Parsed["remote_ip"] == "203.0.113.10"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][7].Evt.Parsed["remote_port"] == "0"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][7].Evt.Parsed["timestamp"] == "2026/07/22 19:40:17"
+basename(results["s02-enrich"]["crowdsecurity/dateparse-enrich"][7].Evt.Meta["datasource_path"]) == "gitea-logs.log"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][7].Evt.Meta["datasource_type"] == "file"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][7].Evt.Meta["log_type"] == "gitea_failed_auth"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][7].Evt.Meta["service"] == "gitea"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][7].Evt.Meta["source_ip"] == "203.0.113.10"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][7].Evt.Meta["timestamp"] == "2026-07-22T19:40:17Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][7].Evt.Enriched["MarshaledTime"] == "2026-07-22T19:40:17Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][7].Evt.Whitelisted == false
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][8].Success == true
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][8].Evt.Parsed["message"] == "2026/12/20 23:06:07 HTTPRequest [I] router: completed GET /api/v1/user for [2001:db8::10]:48212, 401 Unauthorized in 0.5ms @ v1/api.go:936(v1.apiAuth)"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][8].Evt.Parsed["method"] == "GET"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][8].Evt.Parsed["path"] == "/api/v1/user"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][8].Evt.Parsed["program"] == "gitea"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][8].Evt.Parsed["remote_ip"] == "2001:db8::10"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][8].Evt.Parsed["remote_port"] == "48212"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][8].Evt.Parsed["timestamp"] == "2026/12/20 23:06:07"
+basename(results["s02-enrich"]["crowdsecurity/dateparse-enrich"][8].Evt.Meta["datasource_path"]) == "gitea-logs.log"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][8].Evt.Meta["datasource_type"] == "file"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][8].Evt.Meta["log_type"] == "gitea_failed_auth"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][8].Evt.Meta["service"] == "gitea"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][8].Evt.Meta["source_ip"] == "2001:db8::10"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][8].Evt.Meta["timestamp"] == "2026-12-20T23:06:07Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][8].Evt.Enriched["MarshaledTime"] == "2026-12-20T23:06:07Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][8].Evt.Whitelisted == false
 len(results["success"][""]) == 0

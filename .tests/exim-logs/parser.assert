@@ -1,5 +1,5 @@
 len(results) == 4
-len(results["s00-raw"]["crowdsecurity/non-syslog"]) == 13
+len(results["s00-raw"]["crowdsecurity/non-syslog"]) == 18
 results["s00-raw"]["crowdsecurity/non-syslog"][0].Success == true
 results["s00-raw"]["crowdsecurity/non-syslog"][0].Evt.Parsed["message"] == "2022-06-29 16:04:19 dovecot_login authenticator failed for ([1.2.3.5]) [1.2.3.4]:55379: 535 Incorrect authentication data (set_id=abuse@test.com)"
 results["s00-raw"]["crowdsecurity/non-syslog"][0].Evt.Parsed["program"] == "exim"
@@ -65,7 +65,7 @@ results["s00-raw"]["crowdsecurity/non-syslog"][12].Evt.Parsed["message"] == "202
 results["s00-raw"]["crowdsecurity/non-syslog"][12].Evt.Parsed["program"] == "exim"
 results["s00-raw"]["crowdsecurity/non-syslog"][12].Evt.Meta["datasource_path"] == "exim-logs.log"
 results["s00-raw"]["crowdsecurity/non-syslog"][12].Evt.Meta["datasource_type"] == "file"
-len(results["s00-raw"]["crowdsecurity/syslog-logs"]) == 13
+len(results["s00-raw"]["crowdsecurity/syslog-logs"]) == 18
 results["s00-raw"]["crowdsecurity/syslog-logs"][0].Success == false
 results["s00-raw"]["crowdsecurity/syslog-logs"][1].Success == false
 results["s00-raw"]["crowdsecurity/syslog-logs"][2].Success == false
@@ -79,7 +79,7 @@ results["s00-raw"]["crowdsecurity/syslog-logs"][9].Success == false
 results["s00-raw"]["crowdsecurity/syslog-logs"][10].Success == false
 results["s00-raw"]["crowdsecurity/syslog-logs"][11].Success == false
 results["s00-raw"]["crowdsecurity/syslog-logs"][12].Success == false
-len(results["s01-parse"]["crowdsecurity/exim-logs"]) == 13
+len(results["s01-parse"]["crowdsecurity/exim-logs"]) == 18
 results["s01-parse"]["crowdsecurity/exim-logs"][0].Success == true
 results["s01-parse"]["crowdsecurity/exim-logs"][0].Evt.Parsed["source_helo"] == "[1.2.3.5]"
 results["s01-parse"]["crowdsecurity/exim-logs"][0].Evt.Parsed["target_user"] == "abuse@test.com"
@@ -308,7 +308,7 @@ results["s01-parse"]["crowdsecurity/exim-logs"][12].Evt.Meta["source_helo"] == "
 results["s01-parse"]["crowdsecurity/exim-logs"][12].Evt.Meta["source_ip"] == "192.0.2.14"
 results["s01-parse"]["crowdsecurity/exim-logs"][12].Evt.Meta["datasource_path"] == "exim-logs.log"
 results["s01-parse"]["crowdsecurity/exim-logs"][12].Evt.Meta["datasource_type"] == "file"
-len(results["s02-enrich"]["crowdsecurity/dateparse-enrich"]) == 13
+len(results["s02-enrich"]["crowdsecurity/dateparse-enrich"]) == 18
 results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Success == true
 results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["source_ip"] == "1.2.3.4"
 results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["source_port"] == "55379"
@@ -559,4 +559,240 @@ results["s02-enrich"]["crowdsecurity/dateparse-enrich"][12].Evt.Meta["timestamp"
 results["s02-enrich"]["crowdsecurity/dateparse-enrich"][12].Evt.Meta["datasource_path"] == "exim-logs.log"
 results["s02-enrich"]["crowdsecurity/dateparse-enrich"][12].Evt.Meta["datasource_type"] == "file"
 results["s02-enrich"]["crowdsecurity/dateparse-enrich"][12].Evt.Enriched["MarshaledTime"] == "2023-05-30T06:10:15Z"
+results["s00-raw"]["crowdsecurity/non-syslog"][13].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][13].Evt.Parsed["message"] == "2025-01-02 03:04:05 login authenticator failed for H=with-host.example.org (helo.example.org) [192.0.2.15]:5432: 535 Incorrect authentication data (set_id=user)"
+results["s00-raw"]["crowdsecurity/non-syslog"][13].Evt.Parsed["program"] == "exim"
+results["s00-raw"]["crowdsecurity/non-syslog"][13].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][13].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][14].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][14].Evt.Parsed["message"] == "2025-01-02 03:04:06 plain authenticator failed for H=(U8kjDR) [192.0.2.16]: 535 Incorrect authentication data (set_id=user)"
+results["s00-raw"]["crowdsecurity/non-syslog"][14].Evt.Parsed["program"] == "exim"
+results["s00-raw"]["crowdsecurity/non-syslog"][14].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][14].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][15].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][15].Evt.Parsed["message"] == "2025-01-02 03:04:07 login authenticator failed for H=(U8kjDR) [192.0.2.17]: 535 Incorrect authentication data"
+results["s00-raw"]["crowdsecurity/non-syslog"][15].Evt.Parsed["program"] == "exim"
+results["s00-raw"]["crowdsecurity/non-syslog"][15].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][15].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][13].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][14].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][15].Success == false
+results["s01-parse"]["crowdsecurity/exim-logs"][13].Success == true
+results["s01-parse"]["crowdsecurity/exim-logs"][13].Evt.Parsed["date"] == "2025-01-02 03:04:05"
+results["s01-parse"]["crowdsecurity/exim-logs"][13].Evt.Parsed["exim_auth"] == "login"
+results["s01-parse"]["crowdsecurity/exim-logs"][13].Evt.Parsed["exim_day"] == "02"
+results["s01-parse"]["crowdsecurity/exim-logs"][13].Evt.Parsed["exim_month"] == "01"
+results["s01-parse"]["crowdsecurity/exim-logs"][13].Evt.Parsed["exim_time"] == "03:04:05"
+results["s01-parse"]["crowdsecurity/exim-logs"][13].Evt.Parsed["exim_year"] == "2025"
+results["s01-parse"]["crowdsecurity/exim-logs"][13].Evt.Parsed["message"] == "2025-01-02 03:04:05 login authenticator failed for H=with-host.example.org (helo.example.org) [192.0.2.15]:5432: 535 Incorrect authentication data (set_id=user)"
+results["s01-parse"]["crowdsecurity/exim-logs"][13].Evt.Parsed["program"] == "exim"
+results["s01-parse"]["crowdsecurity/exim-logs"][13].Evt.Parsed["source_dns"] == "with-host.example.org"
+results["s01-parse"]["crowdsecurity/exim-logs"][13].Evt.Parsed["source_helo"] == "helo.example.org"
+results["s01-parse"]["crowdsecurity/exim-logs"][13].Evt.Parsed["source_ip"] == "192.0.2.15"
+results["s01-parse"]["crowdsecurity/exim-logs"][13].Evt.Parsed["source_port"] == "5432"
+results["s01-parse"]["crowdsecurity/exim-logs"][13].Evt.Parsed["target_user"] == "user"
+results["s01-parse"]["crowdsecurity/exim-logs"][13].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["crowdsecurity/exim-logs"][13].Evt.Meta["log_type"] == "exim_failed_auth"
+results["s01-parse"]["crowdsecurity/exim-logs"][13].Evt.Meta["service"] == "exim"
+results["s01-parse"]["crowdsecurity/exim-logs"][13].Evt.Meta["source_dns"] == "with-host.example.org"
+results["s01-parse"]["crowdsecurity/exim-logs"][13].Evt.Meta["source_helo"] == "helo.example.org"
+results["s01-parse"]["crowdsecurity/exim-logs"][13].Evt.Meta["source_ip"] == "192.0.2.15"
+results["s01-parse"]["crowdsecurity/exim-logs"][13].Evt.Meta["username"] == "user"
+results["s01-parse"]["crowdsecurity/exim-logs"][13].Evt.Whitelisted == false
+results["s01-parse"]["crowdsecurity/exim-logs"][14].Success == true
+results["s01-parse"]["crowdsecurity/exim-logs"][14].Evt.Parsed["date"] == "2025-01-02 03:04:06"
+results["s01-parse"]["crowdsecurity/exim-logs"][14].Evt.Parsed["exim_auth"] == "plain"
+results["s01-parse"]["crowdsecurity/exim-logs"][14].Evt.Parsed["exim_day"] == "02"
+results["s01-parse"]["crowdsecurity/exim-logs"][14].Evt.Parsed["exim_month"] == "01"
+results["s01-parse"]["crowdsecurity/exim-logs"][14].Evt.Parsed["exim_time"] == "03:04:06"
+results["s01-parse"]["crowdsecurity/exim-logs"][14].Evt.Parsed["exim_year"] == "2025"
+results["s01-parse"]["crowdsecurity/exim-logs"][14].Evt.Parsed["message"] == "2025-01-02 03:04:06 plain authenticator failed for H=(U8kjDR) [192.0.2.16]: 535 Incorrect authentication data (set_id=user)"
+results["s01-parse"]["crowdsecurity/exim-logs"][14].Evt.Parsed["program"] == "exim"
+results["s01-parse"]["crowdsecurity/exim-logs"][14].Evt.Parsed["source_helo"] == "U8kjDR"
+results["s01-parse"]["crowdsecurity/exim-logs"][14].Evt.Parsed["source_ip"] == "192.0.2.16"
+results["s01-parse"]["crowdsecurity/exim-logs"][14].Evt.Parsed["target_user"] == "user"
+results["s01-parse"]["crowdsecurity/exim-logs"][14].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["crowdsecurity/exim-logs"][14].Evt.Meta["log_type"] == "exim_failed_auth"
+results["s01-parse"]["crowdsecurity/exim-logs"][14].Evt.Meta["service"] == "exim"
+results["s01-parse"]["crowdsecurity/exim-logs"][14].Evt.Meta["source_helo"] == "U8kjDR"
+results["s01-parse"]["crowdsecurity/exim-logs"][14].Evt.Meta["source_ip"] == "192.0.2.16"
+results["s01-parse"]["crowdsecurity/exim-logs"][14].Evt.Meta["username"] == "user"
+results["s01-parse"]["crowdsecurity/exim-logs"][14].Evt.Whitelisted == false
+results["s01-parse"]["crowdsecurity/exim-logs"][15].Success == true
+results["s01-parse"]["crowdsecurity/exim-logs"][15].Evt.Parsed["date"] == "2025-01-02 03:04:07"
+results["s01-parse"]["crowdsecurity/exim-logs"][15].Evt.Parsed["exim_auth"] == "login"
+results["s01-parse"]["crowdsecurity/exim-logs"][15].Evt.Parsed["exim_day"] == "02"
+results["s01-parse"]["crowdsecurity/exim-logs"][15].Evt.Parsed["exim_month"] == "01"
+results["s01-parse"]["crowdsecurity/exim-logs"][15].Evt.Parsed["exim_time"] == "03:04:07"
+results["s01-parse"]["crowdsecurity/exim-logs"][15].Evt.Parsed["exim_year"] == "2025"
+results["s01-parse"]["crowdsecurity/exim-logs"][15].Evt.Parsed["message"] == "2025-01-02 03:04:07 login authenticator failed for H=(U8kjDR) [192.0.2.17]: 535 Incorrect authentication data"
+results["s01-parse"]["crowdsecurity/exim-logs"][15].Evt.Parsed["program"] == "exim"
+results["s01-parse"]["crowdsecurity/exim-logs"][15].Evt.Parsed["source_helo"] == "U8kjDR"
+results["s01-parse"]["crowdsecurity/exim-logs"][15].Evt.Parsed["source_ip"] == "192.0.2.17"
+results["s01-parse"]["crowdsecurity/exim-logs"][15].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["crowdsecurity/exim-logs"][15].Evt.Meta["log_type"] == "exim_failed_auth"
+results["s01-parse"]["crowdsecurity/exim-logs"][15].Evt.Meta["service"] == "exim"
+results["s01-parse"]["crowdsecurity/exim-logs"][15].Evt.Meta["source_helo"] == "U8kjDR"
+results["s01-parse"]["crowdsecurity/exim-logs"][15].Evt.Meta["source_ip"] == "192.0.2.17"
+results["s01-parse"]["crowdsecurity/exim-logs"][15].Evt.Whitelisted == false
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][13].Success == true
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][13].Evt.Parsed["date"] == "2025-01-02 03:04:05"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][13].Evt.Parsed["exim_auth"] == "login"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][13].Evt.Parsed["exim_day"] == "02"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][13].Evt.Parsed["exim_month"] == "01"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][13].Evt.Parsed["exim_time"] == "03:04:05"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][13].Evt.Parsed["exim_year"] == "2025"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][13].Evt.Parsed["message"] == "2025-01-02 03:04:05 login authenticator failed for H=with-host.example.org (helo.example.org) [192.0.2.15]:5432: 535 Incorrect authentication data (set_id=user)"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][13].Evt.Parsed["program"] == "exim"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][13].Evt.Parsed["source_dns"] == "with-host.example.org"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][13].Evt.Parsed["source_helo"] == "helo.example.org"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][13].Evt.Parsed["source_ip"] == "192.0.2.15"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][13].Evt.Parsed["source_port"] == "5432"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][13].Evt.Parsed["target_user"] == "user"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][13].Evt.Meta["datasource_type"] == "file"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][13].Evt.Meta["log_type"] == "exim_failed_auth"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][13].Evt.Meta["service"] == "exim"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][13].Evt.Meta["source_dns"] == "with-host.example.org"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][13].Evt.Meta["source_helo"] == "helo.example.org"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][13].Evt.Meta["source_ip"] == "192.0.2.15"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][13].Evt.Meta["timestamp"] == "2025-01-02T03:04:05Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][13].Evt.Meta["username"] == "user"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][13].Evt.Enriched["MarshaledTime"] == "2025-01-02T03:04:05Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][13].Evt.Whitelisted == false
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][14].Success == true
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][14].Evt.Parsed["date"] == "2025-01-02 03:04:06"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][14].Evt.Parsed["exim_auth"] == "plain"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][14].Evt.Parsed["exim_day"] == "02"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][14].Evt.Parsed["exim_month"] == "01"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][14].Evt.Parsed["exim_time"] == "03:04:06"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][14].Evt.Parsed["exim_year"] == "2025"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][14].Evt.Parsed["message"] == "2025-01-02 03:04:06 plain authenticator failed for H=(U8kjDR) [192.0.2.16]: 535 Incorrect authentication data (set_id=user)"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][14].Evt.Parsed["program"] == "exim"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][14].Evt.Parsed["source_helo"] == "U8kjDR"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][14].Evt.Parsed["source_ip"] == "192.0.2.16"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][14].Evt.Parsed["target_user"] == "user"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][14].Evt.Meta["datasource_type"] == "file"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][14].Evt.Meta["log_type"] == "exim_failed_auth"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][14].Evt.Meta["service"] == "exim"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][14].Evt.Meta["source_helo"] == "U8kjDR"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][14].Evt.Meta["source_ip"] == "192.0.2.16"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][14].Evt.Meta["timestamp"] == "2025-01-02T03:04:06Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][14].Evt.Meta["username"] == "user"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][14].Evt.Enriched["MarshaledTime"] == "2025-01-02T03:04:06Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][14].Evt.Whitelisted == false
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][15].Success == true
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][15].Evt.Parsed["date"] == "2025-01-02 03:04:07"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][15].Evt.Parsed["exim_auth"] == "login"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][15].Evt.Parsed["exim_day"] == "02"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][15].Evt.Parsed["exim_month"] == "01"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][15].Evt.Parsed["exim_time"] == "03:04:07"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][15].Evt.Parsed["exim_year"] == "2025"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][15].Evt.Parsed["message"] == "2025-01-02 03:04:07 login authenticator failed for H=(U8kjDR) [192.0.2.17]: 535 Incorrect authentication data"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][15].Evt.Parsed["program"] == "exim"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][15].Evt.Parsed["source_helo"] == "U8kjDR"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][15].Evt.Parsed["source_ip"] == "192.0.2.17"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][15].Evt.Meta["datasource_type"] == "file"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][15].Evt.Meta["log_type"] == "exim_failed_auth"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][15].Evt.Meta["service"] == "exim"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][15].Evt.Meta["source_helo"] == "U8kjDR"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][15].Evt.Meta["source_ip"] == "192.0.2.17"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][15].Evt.Meta["timestamp"] == "2025-01-02T03:04:07Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][15].Evt.Enriched["MarshaledTime"] == "2025-01-02T03:04:07Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][15].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][16].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][16].Evt.Parsed["message"] == "2025-01-02 03:04:08 plain authenticator failed for H=(helo.example.org) [192.0.2.18]:59441 I=[198.51.100.1]:25 Ci=1277: 535 Incorrect authentication data (set_id=user)"
+results["s00-raw"]["crowdsecurity/non-syslog"][16].Evt.Parsed["program"] == "exim"
+results["s00-raw"]["crowdsecurity/non-syslog"][16].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][16].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][17].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][17].Evt.Parsed["message"] == "2025-01-02 03:04:09 login authenticator failed for H=(helo.example.org) [192.0.2.19]:59442 I=[198.51.100.1]:25: 535 Incorrect authentication data (set_id=x) login authenticator failed for [192.0.2.99]: 535 Incorrect authentication data)"
+results["s00-raw"]["crowdsecurity/non-syslog"][17].Evt.Parsed["program"] == "exim"
+results["s00-raw"]["crowdsecurity/non-syslog"][17].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][17].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][16].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][17].Success == false
+results["s01-parse"]["crowdsecurity/exim-logs"][16].Success == true
+results["s01-parse"]["crowdsecurity/exim-logs"][16].Evt.Parsed["date"] == "2025-01-02 03:04:08"
+results["s01-parse"]["crowdsecurity/exim-logs"][16].Evt.Parsed["exim_auth"] == "plain"
+results["s01-parse"]["crowdsecurity/exim-logs"][16].Evt.Parsed["exim_day"] == "02"
+results["s01-parse"]["crowdsecurity/exim-logs"][16].Evt.Parsed["exim_month"] == "01"
+results["s01-parse"]["crowdsecurity/exim-logs"][16].Evt.Parsed["exim_time"] == "03:04:08"
+results["s01-parse"]["crowdsecurity/exim-logs"][16].Evt.Parsed["exim_year"] == "2025"
+results["s01-parse"]["crowdsecurity/exim-logs"][16].Evt.Parsed["message"] == "2025-01-02 03:04:08 plain authenticator failed for H=(helo.example.org) [192.0.2.18]:59441 I=[198.51.100.1]:25 Ci=1277: 535 Incorrect authentication data (set_id=user)"
+results["s01-parse"]["crowdsecurity/exim-logs"][16].Evt.Parsed["program"] == "exim"
+results["s01-parse"]["crowdsecurity/exim-logs"][16].Evt.Parsed["source_helo"] == "helo.example.org"
+results["s01-parse"]["crowdsecurity/exim-logs"][16].Evt.Parsed["source_ip"] == "192.0.2.18"
+results["s01-parse"]["crowdsecurity/exim-logs"][16].Evt.Parsed["source_port"] == "59441"
+results["s01-parse"]["crowdsecurity/exim-logs"][16].Evt.Parsed["target_user"] == "user"
+results["s01-parse"]["crowdsecurity/exim-logs"][16].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["crowdsecurity/exim-logs"][16].Evt.Meta["log_type"] == "exim_failed_auth"
+results["s01-parse"]["crowdsecurity/exim-logs"][16].Evt.Meta["service"] == "exim"
+results["s01-parse"]["crowdsecurity/exim-logs"][16].Evt.Meta["source_helo"] == "helo.example.org"
+results["s01-parse"]["crowdsecurity/exim-logs"][16].Evt.Meta["source_ip"] == "192.0.2.18"
+results["s01-parse"]["crowdsecurity/exim-logs"][16].Evt.Meta["username"] == "user"
+results["s01-parse"]["crowdsecurity/exim-logs"][16].Evt.Whitelisted == false
+results["s01-parse"]["crowdsecurity/exim-logs"][17].Success == true
+results["s01-parse"]["crowdsecurity/exim-logs"][17].Evt.Parsed["date"] == "2025-01-02 03:04:09"
+results["s01-parse"]["crowdsecurity/exim-logs"][17].Evt.Parsed["exim_auth"] == "login"
+results["s01-parse"]["crowdsecurity/exim-logs"][17].Evt.Parsed["exim_day"] == "02"
+results["s01-parse"]["crowdsecurity/exim-logs"][17].Evt.Parsed["exim_month"] == "01"
+results["s01-parse"]["crowdsecurity/exim-logs"][17].Evt.Parsed["exim_time"] == "03:04:09"
+results["s01-parse"]["crowdsecurity/exim-logs"][17].Evt.Parsed["exim_year"] == "2025"
+results["s01-parse"]["crowdsecurity/exim-logs"][17].Evt.Parsed["message"] == "2025-01-02 03:04:09 login authenticator failed for H=(helo.example.org) [192.0.2.19]:59442 I=[198.51.100.1]:25: 535 Incorrect authentication data (set_id=x) login authenticator failed for [192.0.2.99]: 535 Incorrect authentication data)"
+results["s01-parse"]["crowdsecurity/exim-logs"][17].Evt.Parsed["program"] == "exim"
+results["s01-parse"]["crowdsecurity/exim-logs"][17].Evt.Parsed["source_helo"] == "helo.example.org"
+results["s01-parse"]["crowdsecurity/exim-logs"][17].Evt.Parsed["source_ip"] == "192.0.2.19"
+results["s01-parse"]["crowdsecurity/exim-logs"][17].Evt.Parsed["source_port"] == "59442"
+results["s01-parse"]["crowdsecurity/exim-logs"][17].Evt.Parsed["target_user"] == "x"
+results["s01-parse"]["crowdsecurity/exim-logs"][17].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["crowdsecurity/exim-logs"][17].Evt.Meta["log_type"] == "exim_failed_auth"
+results["s01-parse"]["crowdsecurity/exim-logs"][17].Evt.Meta["service"] == "exim"
+results["s01-parse"]["crowdsecurity/exim-logs"][17].Evt.Meta["source_helo"] == "helo.example.org"
+results["s01-parse"]["crowdsecurity/exim-logs"][17].Evt.Meta["source_ip"] == "192.0.2.19"
+results["s01-parse"]["crowdsecurity/exim-logs"][17].Evt.Meta["username"] == "x"
+results["s01-parse"]["crowdsecurity/exim-logs"][17].Evt.Whitelisted == false
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][16].Success == true
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][16].Evt.Parsed["date"] == "2025-01-02 03:04:08"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][16].Evt.Parsed["exim_auth"] == "plain"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][16].Evt.Parsed["exim_day"] == "02"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][16].Evt.Parsed["exim_month"] == "01"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][16].Evt.Parsed["exim_time"] == "03:04:08"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][16].Evt.Parsed["exim_year"] == "2025"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][16].Evt.Parsed["message"] == "2025-01-02 03:04:08 plain authenticator failed for H=(helo.example.org) [192.0.2.18]:59441 I=[198.51.100.1]:25 Ci=1277: 535 Incorrect authentication data (set_id=user)"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][16].Evt.Parsed["program"] == "exim"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][16].Evt.Parsed["source_helo"] == "helo.example.org"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][16].Evt.Parsed["source_ip"] == "192.0.2.18"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][16].Evt.Parsed["source_port"] == "59441"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][16].Evt.Parsed["target_user"] == "user"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][16].Evt.Meta["datasource_type"] == "file"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][16].Evt.Meta["log_type"] == "exim_failed_auth"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][16].Evt.Meta["service"] == "exim"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][16].Evt.Meta["source_helo"] == "helo.example.org"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][16].Evt.Meta["source_ip"] == "192.0.2.18"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][16].Evt.Meta["timestamp"] == "2025-01-02T03:04:08Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][16].Evt.Meta["username"] == "user"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][16].Evt.Enriched["MarshaledTime"] == "2025-01-02T03:04:08Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][16].Evt.Whitelisted == false
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][17].Success == true
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][17].Evt.Parsed["date"] == "2025-01-02 03:04:09"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][17].Evt.Parsed["exim_auth"] == "login"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][17].Evt.Parsed["exim_day"] == "02"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][17].Evt.Parsed["exim_month"] == "01"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][17].Evt.Parsed["exim_time"] == "03:04:09"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][17].Evt.Parsed["exim_year"] == "2025"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][17].Evt.Parsed["message"] == "2025-01-02 03:04:09 login authenticator failed for H=(helo.example.org) [192.0.2.19]:59442 I=[198.51.100.1]:25: 535 Incorrect authentication data (set_id=x) login authenticator failed for [192.0.2.99]: 535 Incorrect authentication data)"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][17].Evt.Parsed["program"] == "exim"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][17].Evt.Parsed["source_helo"] == "helo.example.org"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][17].Evt.Parsed["source_ip"] == "192.0.2.19"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][17].Evt.Parsed["source_port"] == "59442"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][17].Evt.Parsed["target_user"] == "x"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][17].Evt.Meta["datasource_type"] == "file"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][17].Evt.Meta["log_type"] == "exim_failed_auth"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][17].Evt.Meta["service"] == "exim"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][17].Evt.Meta["source_helo"] == "helo.example.org"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][17].Evt.Meta["source_ip"] == "192.0.2.19"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][17].Evt.Meta["timestamp"] == "2025-01-02T03:04:09Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][17].Evt.Meta["username"] == "x"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][17].Evt.Enriched["MarshaledTime"] == "2025-01-02T03:04:09Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][17].Evt.Whitelisted == false
 len(results["success"][""]) == 0
