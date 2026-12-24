@@ -1,0 +1,71 @@
+id: base-config-content-type
+info:
+  name: base-config-content-type
+  author: crowdsec
+  severity: info
+  description: base-config picks the JSON body processor from the content-type
+  tags: appsec-testing
+# vpatch-CVE-2021-3129 is only used as a probe: it matches a parsed JSON argument
+http:
+  - raw:
+      - |
+        POST /_ignition/execute-solution HTTP/1.1
+        Host: {{Hostname}}
+        Content-Type: application/json
+
+        {"parameters": {"viewFile": "phar://test"}}
+
+      - |
+        POST /_ignition/execute-solution HTTP/1.1
+        Host: {{Hostname}}
+        Content-Type: Application/JSON; charset=utf-8
+
+        {"parameters": {"viewFile": "phar://test"}}
+
+      - |
+        POST /_ignition/execute-solution HTTP/1.1
+        Host: {{Hostname}}
+        Content-Type: text/json
+
+        {"parameters": {"viewFile": "phar://test"}}
+
+      - |
+        POST /_ignition/execute-solution HTTP/1.1
+        Host: {{Hostname}}
+        Content-Type: application/vnd.api+json
+
+        {"parameters": {"viewFile": "phar://test"}}
+
+      - |
+        POST /_ignition/execute-solution HTTP/1.1
+        Host: {{Hostname}}
+        Content-Type: application/problem+JSON;charset=utf-8
+
+        {"parameters": {"viewFile": "phar://test"}}
+
+      - |
+        POST /_ignition/execute-solution HTTP/1.1
+        Host: {{Hostname}}
+        Content-Type: text/plain; a=b/c+json
+
+        {"parameters": {"viewFile": "phar://test"}}
+
+      - |
+        POST /_ignition/execute-solution HTTP/1.1
+        Host: {{Hostname}}
+        Content-Type: application/xml+json
+
+        {"parameters": {"viewFile": "phar://test"}}
+
+    cookie-reuse: true
+    matchers:
+      - type: dsl
+        condition: and
+        dsl:
+          - "status_code_1 == 403"
+          - "status_code_2 == 403"
+          - "status_code_3 == 403"
+          - "status_code_4 == 403"
+          - "status_code_5 == 403"
+          - "status_code_6 != 403"
+          - "status_code_7 == 403"
