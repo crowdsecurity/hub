@@ -1,7 +1,13 @@
 # CI-only appsec config, loaded alongside crowdsecurity/virtual-patching by waf-check/config/acquis.yaml.
-# Not part of the hub: it only raises SecArgumentsLimit so the legitimate-traffic dataset (some JSON
+# Not part of the hub: it raises SecArgumentsLimit so the legitimate-traffic dataset (some JSON
 # bodies have ~100k values) is not dropped as a too_many_args protocol error.
+# It also allows multipart/form-data without a boundary: the dataset has requests to a third-party API that
+# sends binary bodies with that content-type, which are dropped as an invalid_multipart protocol error.
 name: crowdsecurity/waf-check-ci
 on_load:
   - apply:
       - SetArgumentsLimit(200000)
+pre_eval:
+  - filter: req.Header.Get("Content-Type") == "multipart/form-data"
+    apply:
+      - AllowProtocolError(ProtocolErrorInvalidMultipart)
