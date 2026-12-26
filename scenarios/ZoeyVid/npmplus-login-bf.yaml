@@ -1,0 +1,22 @@
+# NPMplus BF scan
+type: leaky
+name: ZoeyVid/npmplus-login-bf
+description: "Detect NPMplus web UI bruteforce"
+filter: "evt.Meta.service == 'npmplus' && evt.Meta.log_type == 'npmplus_failed-login'"
+#debug: true
+groupby: "IpToRange(evt.Meta.source_ip, evt.Meta.source_ip contains ':' ? '/48' : '/32')"
+leakspeed: 3m
+capacity: 10
+blackhole: 5m
+scope:
+  type: Range
+  expression: "IpToRange(evt.Meta.source_ip, evt.Meta.source_ip contains ':' ? '/48' : '/32')"
+labels:
+  service: npmplus
+  behavior: "http:bruteforce"
+  spoofable: 0
+  confidence: 3
+  classification:
+    - attack.T1110
+  label: "NPMplus web UI bruteforce"
+  remediation: true
