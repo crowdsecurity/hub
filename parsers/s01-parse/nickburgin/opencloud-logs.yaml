@@ -1,0 +1,24 @@
+onsuccess: next_stage
+debug: false
+# The substring check keeps the JSON decoding off every other line OpenCloud writes.
+filter: "evt.Parsed.program == 'opencloud' && evt.Parsed.message contains '/signin/v1/identifier/_/logon'"
+name: nickburgin/opencloud-logs
+description: "Parse OpenCloud proxy access logs for failed logons to the built-in IdP"
+nodes:
+  - filter: UnmarshalJSON(evt.Parsed.message, evt.Unmarshaled, "opencloud") in ["", nil]
+    nodes:
+      - filter: >-
+          evt.Unmarshaled.opencloud.message == "access-log" &&
+          evt.Unmarshaled.opencloud.method == "POST" &&
+          evt.Unmarshaled.opencloud.path == "/signin/v1/identifier/_/logon" &&
+          evt.Unmarshaled.opencloud.status == 204
+        statics:
+          - meta: log_type
+            value: opencloud_failed_auth
+statics:
+  - meta: service
+    value: opencloud
+  - meta: source_ip
+    expression: evt.Unmarshaled.opencloud["remote-addr"]
+  - target: evt.StrTime
+    expression: evt.Unmarshaled.opencloud.time
