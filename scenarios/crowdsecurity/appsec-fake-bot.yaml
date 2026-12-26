@@ -1,0 +1,22 @@
+type: leaky
+format: 3.0
+#debug: true
+name: crowdsecurity/appsec-fake-bot
+description: "Detect clients impersonating a well-known bot (user-agent of a known crawler, unverified source IP)"
+# Fed by the crowdsecurity/appsec-fake-bots appsec-config, which blocks each request with
+# the rule name "fake-bot:<bot>". The bucket tolerates a few hits so a transient reverse DNS
+# failure on a genuine crawler does not immediately ban it.
+filter: "evt.Meta.log_type == 'appsec-block' && evt.Meta.rule_name startsWith 'fake-bot:'"
+leakspeed: "30s"
+capacity: 3
+groupby: evt.Meta.source_ip
+blackhole: 1m
+labels:
+  service: http
+  confidence: 2
+  spoofable: 0
+  classification:
+    - attack.T1595
+  label: "Known bot impersonation"
+  behavior: "http:likely-bot"
+  remediation: true
