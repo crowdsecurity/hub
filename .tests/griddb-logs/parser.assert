@@ -1,0 +1,26 @@
+len(results["s01-parse"]["crowdsecurity/griddb-logs"]) == 4
+len(results["s02-enrich"]["crowdsecurity/dateparse-enrich"]) == 4
+results["s01-parse"]["crowdsecurity/griddb-logs"][0].Success == true
+results["s01-parse"]["crowdsecurity/griddb-logs"][0].Evt.Meta["log_type"] == "griddb_failed_auth"
+results["s01-parse"]["crowdsecurity/griddb-logs"][0].Evt.Meta["service"] == "griddb"
+results["s01-parse"]["crowdsecurity/griddb-logs"][0].Evt.Meta["source_ip"] == "10.89.3.10"
+results["s01-parse"]["crowdsecurity/griddb-logs"][0].Evt.Meta["user"] == "admin"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Enriched["MarshaledTime"] == "2025-01-19T10:18:51.662Z"
+results["s01-parse"]["crowdsecurity/griddb-logs"][1].Success == true
+results["s01-parse"]["crowdsecurity/griddb-logs"][1].Evt.Meta["log_type"] == "griddb_failed_auth"
+results["s01-parse"]["crowdsecurity/griddb-logs"][1].Evt.Meta["service"] == "griddb"
+results["s01-parse"]["crowdsecurity/griddb-logs"][1].Evt.Meta["source_ip"] == "10.89.3.10"
+results["s01-parse"]["crowdsecurity/griddb-logs"][1].Evt.Meta["user"] == "admin"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Enriched["MarshaledTime"] == "2025-01-19T10:18:51.663Z"
+results["s01-parse"]["crowdsecurity/griddb-logs"][2].Success == true
+results["s01-parse"]["crowdsecurity/griddb-logs"][2].Evt.Meta["log_type"] == "griddb_failed_auth"
+results["s01-parse"]["crowdsecurity/griddb-logs"][2].Evt.Meta["service"] == "griddb"
+results["s01-parse"]["crowdsecurity/griddb-logs"][2].Evt.Meta["source_ip"] == "192.168.1.192"
+results["s01-parse"]["crowdsecurity/griddb-logs"][2].Evt.Meta["user"] == "example user"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Enriched["MarshaledTime"] == "2025-01-19T10:19:02.104Z"
+results["s01-parse"]["crowdsecurity/griddb-logs"][3].Success == true
+results["s01-parse"]["crowdsecurity/griddb-logs"][3].Evt.Meta["log_type"] == "griddb_failed_auth"
+results["s01-parse"]["crowdsecurity/griddb-logs"][3].Evt.Meta["service"] == "griddb"
+results["s01-parse"]["crowdsecurity/griddb-logs"][3].Evt.Meta["source_ip"] == "172.17.0.5"
+results["s01-parse"]["crowdsecurity/griddb-logs"][3].Evt.Meta["user"] == "x) (User error, source={clientId=1, address=10.0.0.1:1}, eventType=LOGIN(102),"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][3].Evt.Enriched["MarshaledTime"] == "2025-01-19T10:19:05.311Z"

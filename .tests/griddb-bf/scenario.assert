@@ -1,0 +1,11 @@
+len(results) == 1
+"10.89.3.10" in results[0].Overflow.GetSources()
+results[0].Overflow.Sources["10.89.3.10"].IP == "10.89.3.10"
+results[0].Overflow.Sources["10.89.3.10"].GetScope() == "Ip"
+results[0].Overflow.Alert.GetScenario() == "crowdsecurity/griddb-bf"
+results[0].Overflow.Alert.Remediation == true
+results[0].Overflow.Alert.GetEventsCount() == 6
+results[0].Overflow.Alert.Events[0].GetMeta("log_type") == "griddb_failed_auth"
+results[0].Overflow.Alert.Events[0].GetMeta("service") == "griddb"
+results[0].Overflow.Alert.Events[0].GetMeta("source_ip") == "10.89.3.10"
+results[0].Overflow.Alert.Events[0].GetMeta("user") == "admin"
