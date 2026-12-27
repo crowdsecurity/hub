@@ -1,0 +1,23 @@
+name: SoftStoneDevelop/lms-logs
+description: "Parse LMS logs"
+filter: "evt.Line.Labels.type == 'lms'"
+onsuccess: next_stage
+nodes:
+  - grok:
+      pattern: '%{TIMESTAMP_ISO8601:timestamp} %{NUMBER} \[%{DATA:log_level}\] \[%{DATA:module}\] %{GREEDYDATA:message}'
+      apply_on: Line.Raw
+    nodes:
+      - filter: "evt.Parsed.module == 'AUTH'"
+        grok:
+          pattern: 'Throttling ''%{IP:client_ip}'''
+          apply_on: message
+        statics:
+          - meta: log_type
+            value: lms_throttling
+          - meta: source_ip
+            expression: "evt.Parsed.client_ip"
+statics:
+  - target: evt.StrTime
+    expression: "evt.Parsed.timestamp"
+  - meta: service
+    value: lms
