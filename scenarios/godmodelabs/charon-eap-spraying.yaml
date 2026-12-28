@@ -1,0 +1,21 @@
+# Password spraying against an IKEv2 mobile VPN with EAP-RADIUS: one source address is rejected
+# for 3 different IKE identities (user names). A real device with an old saved password sends
+# always the same identity and does not trigger the scenario.
+type: leaky
+name: godmodelabs/charon-eap-spraying
+description: "Detect IKEv2 EAP-RADIUS password spraying (3 different user names rejected from one address)"
+filter: "evt.Meta.log_type == 'charon_eap_radius_reject'"
+groupby: evt.Meta.source_ip
+distinct: evt.Meta.user
+capacity: 2
+leakspeed: 12h
+blackhole: 1m
+labels:
+  service: charon_ipsec
+  behavior: "generic:bruteforce"
+  classification:
+    - attack.T1110.003
+  spoofable: 0
+  confidence: 3
+  label: "IKEv2 VPN password spraying"
+  remediation: true
