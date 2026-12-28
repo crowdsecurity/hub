@@ -1,0 +1,10 @@
+name: TheBlackBush/npmpro-bot-exempt
+# NPMpro sends this header in its AppSec request for a proxy host or location where bot detection is turned off. The
+# other AppSec rules still run. Use it only with an NPMpro release newer than 2026.12.1: its bouncer sets or removes the
+# header on every request, while older releases pass a client's own header on, so a bot could skip the check. Before
+# going back to such a release, take this config out of the acquisition file and restart CrowdSec.
+inband:
+  pre_eval:
+    - filter: req.Header.Get('X-Npmpro-Bot-Detection') == 'off'
+      apply:
+        - ExemptFromChallenge("npmpro")
