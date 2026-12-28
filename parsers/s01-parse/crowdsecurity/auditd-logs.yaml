@@ -1,4 +1,5 @@
 #type=SYSCALL msg=audit(1672330955.273:4433): arch=c000003e syscall=263 success=no exit=-2 a0=ffffff9c a1=557162396590 a2=0 a3=0 items=1 ppid=144571 pid=145400 auid=1000 uid=1000 gid=1000 euid=1000 suid=1000 fsuid=1000 egid=1000 sgid=1000 fsgid=1000 tty=pts0 ses=79 comm="rm" exe="/usr/bin/rm" key="file_modification"
+#type=EXECVE msg=audit(1672330955.273:4433): argc=3 a0="rm" a1="-rf" a2="/tmp/foo"
 name: crowdsecurity/auditd-logs
 description: "Parse auditd logs"
 filter: "evt.Parsed.program == 'auditd'"
@@ -28,6 +29,76 @@ nodes:
                 value: evt.Unmarshaled.auditd.exe
                 ttl: 1m
                 size: 100
+              #the EXECVE record carrying the command arguments follows the
+              #SYSCALL record with the same audit stamp, so stash the fields
+              #it does not carry, keyed by that stamp, to hydrate it below
+              - name: auditd_execve_exe
+                key: Sprintf("%s:%s", evt.Parsed.timestamp, evt.Parsed.event_inc_id)
+                value: evt.Unmarshaled.auditd.exe
+                ttl: 1m
+                size: 1000
+              - name: auditd_execve_ppid
+                key: Sprintf("%s:%s", evt.Parsed.timestamp, evt.Parsed.event_inc_id)
+                value: evt.Unmarshaled.auditd.ppid
+                ttl: 1m
+                size: 1000
+              - name: auditd_execve_pid
+                key: Sprintf("%s:%s", evt.Parsed.timestamp, evt.Parsed.event_inc_id)
+                value: evt.Unmarshaled.auditd.pid
+                ttl: 1m
+                size: 1000
+              - name: auditd_execve_uid
+                key: Sprintf("%s:%s", evt.Parsed.timestamp, evt.Parsed.event_inc_id)
+                value: evt.Unmarshaled.auditd.uid
+                ttl: 1m
+                size: 1000
+              - name: auditd_execve_auid
+                key: Sprintf("%s:%s", evt.Parsed.timestamp, evt.Parsed.event_inc_id)
+                value: evt.Unmarshaled.auditd.auid
+                ttl: 1m
+                size: 1000
+              - name: auditd_execve_tty
+                key: Sprintf("%s:%s", evt.Parsed.timestamp, evt.Parsed.event_inc_id)
+                value: evt.Unmarshaled.auditd.tty
+                ttl: 1m
+                size: 1000
+              - name: auditd_execve_parent_progname
+                key: Sprintf("%s:%s", evt.Parsed.timestamp, evt.Parsed.event_inc_id)
+                value: GetFromStash("auditd_pid_progname", evt.Unmarshaled.auditd.ppid)
+                ttl: 1m
+                size: 1000
+          #the EXECVE record holds argc and the arguments (a0, a1, ...) of the
+          #execve reported by the SYSCALL record above. Expose them as
+          #evt.Meta.command_line so scenarios/notifications can show what was
+          #actually executed (eg. what rm deleted). Arguments containing
+          #spaces or special characters are hex-encoded by auditd and are
+          #kept as-is, and only the first 16 arguments are joined.
+          - filter: evt.Unmarshaled.auditd.type == "EXECVE"
+            statics:
+              - meta: log_type
+                value: execve_args
+              - meta: argc
+                expression: evt.Unmarshaled.auditd.argc
+              - meta: command_line
+                expression: |
+                  evt.Unmarshaled.auditd.a0
+                  + (evt.Unmarshaled.auditd.a1 != nil ? " " + evt.Unmarshaled.auditd.a1 : "")
+                  + (evt.Unmarshaled.auditd.a2 != nil ? " " + evt.Unmarshaled.auditd.a2 : "")
+                  + (evt.Unmarshaled.auditd.a3 != nil ? " " + evt.Unmarshaled.auditd.a3 : "")
+                  + (evt.Unmarshaled.auditd.a4 != nil ? " " + evt.Unmarshaled.auditd.a4 : "")
+                  + (evt.Unmarshaled.auditd.a5 != nil ? " " + evt.Unmarshaled.auditd.a5 : "")
+                  + (evt.Unmarshaled.auditd.a6 != nil ? " " + evt.Unmarshaled.auditd.a6 : "")
+                  + (evt.Unmarshaled.auditd.a7 != nil ? " " + evt.Unmarshaled.auditd.a7 : "")
+                  + (evt.Unmarshaled.auditd.a8 != nil ? " " + evt.Unmarshaled.auditd.a8 : "")
+                  + (evt.Unmarshaled.auditd.a9 != nil ? " " + evt.Unmarshaled.auditd.a9 : "")
+                  + (evt.Unmarshaled.auditd.a10 != nil ? " " + evt.Unmarshaled.auditd.a10 : "")
+                  + (evt.Unmarshaled.auditd.a11 != nil ? " " + evt.Unmarshaled.auditd.a11 : "")
+                  + (evt.Unmarshaled.auditd.a12 != nil ? " " + evt.Unmarshaled.auditd.a12 : "")
+                  + (evt.Unmarshaled.auditd.a13 != nil ? " " + evt.Unmarshaled.auditd.a13 : "")
+                  + (evt.Unmarshaled.auditd.a14 != nil ? " " + evt.Unmarshaled.auditd.a14 : "")
+                  + (evt.Unmarshaled.auditd.a15 != nil ? " " + evt.Unmarshaled.auditd.a15 : "")
+              - target: evt.Meta.parent_progname
+                expression: GetFromStash("auditd_execve_parent_progname", Sprintf("%s:%s", evt.Parsed.timestamp, evt.Parsed.event_inc_id))
           - filter: evt.Unmarshaled.auditd.type == "ANOM_ABEND"
             statics:
               - meta: log_type
@@ -35,14 +106,16 @@ nodes:
         statics:
           - target: evt.StrTime
             expression: evt.Parsed.timestamp
+          #EXECVE records do not carry these fields: fall back to the values
+          #stashed from the matching SYSCALL record
           - meta: ppid
-            expression: evt.Unmarshaled.auditd.ppid
+            expression: evt.Unmarshaled.auditd.ppid ?? GetFromStash("auditd_execve_ppid", Sprintf("%s:%s", evt.Parsed.timestamp, evt.Parsed.event_inc_id))
           - meta: exe
-            expression: evt.Unmarshaled.auditd.exe
+            expression: evt.Unmarshaled.auditd.exe ?? GetFromStash("auditd_execve_exe", Sprintf("%s:%s", evt.Parsed.timestamp, evt.Parsed.event_inc_id))
           - meta: uid
-            expression: evt.Unmarshaled.auditd.uid
+            expression: evt.Unmarshaled.auditd.uid ?? GetFromStash("auditd_execve_uid", Sprintf("%s:%s", evt.Parsed.timestamp, evt.Parsed.event_inc_id))
           - meta: auid
-            expression: evt.Unmarshaled.auditd.auid
+            expression: evt.Unmarshaled.auditd.auid ?? GetFromStash("auditd_execve_auid", Sprintf("%s:%s", evt.Parsed.timestamp, evt.Parsed.event_inc_id))
           - meta: euid
             expression: evt.Unmarshaled.auditd.euid
           - meta: gid
@@ -52,13 +125,13 @@ nodes:
           - meta: subj
             expression: evt.Unmarshaled.auditd.subj
           - meta: pid
-            expression: evt.Unmarshaled.auditd.pid
+            expression: evt.Unmarshaled.auditd.pid ?? GetFromStash("auditd_execve_pid", Sprintf("%s:%s", evt.Parsed.timestamp, evt.Parsed.event_inc_id))
           - meta: comm
             expression: evt.Unmarshaled.auditd.comm
           - meta: sig
             expression: evt.Unmarshaled.auditd.sig
           - meta: tty
-            expression: evt.Unmarshaled.auditd.tty
+            expression: evt.Unmarshaled.auditd.tty ?? GetFromStash("auditd_execve_tty", Sprintf("%s:%s", evt.Parsed.timestamp, evt.Parsed.event_inc_id))
           - meta: res
             expression: evt.Unmarshaled.auditd.res
           - meta: str_UID
