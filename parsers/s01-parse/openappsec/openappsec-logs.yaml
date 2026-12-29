@@ -38,3 +38,53 @@ statics:
     expression: evt.Unmarshaled.openappsec.eventData.matchedLocation
   - meta: incident_type
     expression: evt.Unmarshaled.openappsec.eventData.waapIncidentType
+  - meta: event_type
+    expression: evt.Unmarshaled.openappsec.eventType
+  - meta: event_level
+    expression: evt.Unmarshaled.openappsec.eventLevel
+  - meta: event_log_level
+    expression: evt.Unmarshaled.openappsec.eventLogLevel
+  - meta: event_audience_team
+    expression: evt.Unmarshaled.openappsec.eventAudienceTeam
+  - meta: event_frequency
+    expression: "evt.Unmarshaled.openappsec.eventFrequency != nil ? string(int(evt.Unmarshaled.openappsec.eventFrequency)) : nil"
+  - meta: event_tags
+    expression: "evt.Unmarshaled.openappsec.eventTags != nil ? join(evt.Unmarshaled.openappsec.eventTags, ', ') : nil"
+  - meta: event_reference_id
+    expression: evt.Unmarshaled.openappsec.eventData.eventReferenceId
+  - meta: http_verb
+    expression: evt.Unmarshaled.openappsec.eventData.httpMethod
+  - meta: http_path
+    expression: evt.Unmarshaled.openappsec.eventData.httpUriPath
+  - meta: http_args
+    expression: evt.Unmarshaled.openappsec.eventData.httpUriQuery
+  - meta: waap_override
+    expression: evt.Unmarshaled.openappsec.eventData.waapOverride
+  - meta: practice_type
+    expression: evt.Unmarshaled.openappsec.eventData.practiceType
+  - meta: practice_sub_type
+    expression: evt.Unmarshaled.openappsec.eventData.practiceSubType
+  - meta: practice_id
+    expression: evt.Unmarshaled.openappsec.eventData.practiceId
+  - meta: practice_name
+    expression: evt.Unmarshaled.openappsec.eventData.practiceName
+  - meta: waap_found_indicators
+    expression: evt.Unmarshaled.openappsec.eventData.waapFoundIndicators
+  - meta: matched_indicators
+    expression: evt.Unmarshaled.openappsec.eventData.matchedIndicators
+  - meta: learned_indicators
+    expression: evt.Unmarshaled.openappsec.eventData.learnedIndicators
+  - meta: waap_user_reputation_score
+    expression: "evt.Unmarshaled.openappsec.eventData.waapUserReputationScore != nil ? string(int(evt.Unmarshaled.openappsec.eventData.waapUserReputationScore)) : nil"
+  - meta: waap_user_reputation
+    expression: evt.Unmarshaled.openappsec.eventData.waapUserReputation
+  - meta: waap_uri_false_positive_score
+    expression: "evt.Unmarshaled.openappsec.eventData.waapUriFalsePositiveScore != nil ? string(int(evt.Unmarshaled.openappsec.eventData.waapUriFalsePositiveScore)) : nil"
+  - meta: waap_keywords_score
+    expression: "evt.Unmarshaled.openappsec.eventData.waapKeywordsScore != nil ? string(int(evt.Unmarshaled.openappsec.eventData.waapKeywordsScore)) : nil"
+  - meta: reserved_ngen_a
+    expression: "evt.Unmarshaled.openappsec.eventData.reservedNgenA != nil ? string(int(evt.Unmarshaled.openappsec.eventData.reservedNgenA)) : nil"
+  - meta: waap_final_score
+    expression: "evt.Unmarshaled.openappsec.eventData.waapFinalScore != nil ? string(int(evt.Unmarshaled.openappsec.eventData.waapFinalScore)) : nil"
+  - meta: waap_calculated_threat_level
+    expression: "evt.Unmarshaled.openappsec.eventData.waapCalculatedThreatLevel != nil ? string(int(evt.Unmarshaled.openappsec.eventData.waapCalculatedThreatLevel)) : nil"
