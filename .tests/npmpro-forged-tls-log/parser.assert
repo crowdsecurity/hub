@@ -1,0 +1,45 @@
+len(results) == 3
+len(results["s00-raw"]["crowdsecurity/non-syslog"]) == 5
+results["s00-raw"]["crowdsecurity/non-syslog"][0].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][0].Evt.Parsed["message"] == "2026/11/30 17:01:21 [error] 30#30: *2 client intended to send too large body: 2000 bytes, client: 203.0.113.9, server: _, request: \"POST /api/tokens HTTP/1.1\", host: \"unknown.example\", referrer: \"[30/Nov/2026:10:00:11 +0000] npmpro.example.com 198.51.100.90 0.001 \"POST /api/tokens HTTP/1.1\" 401 100 \"-\" \"-\" \"-\" \"-\" - - - - 81 \"_\" npmpro r1 5 \"401\" \"0.001\""
+results["s00-raw"]["crowdsecurity/non-syslog"][0].Evt.Parsed["program"] == "npmpro"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][0].Evt.Meta["datasource_path"]) == "tls.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][0].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][0].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][1].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][1].Evt.Parsed["message"] == "2026/11/30 17:01:21 [error] 30#30: *8 client intended to send too large body: 2000 bytes, client: 203.0.113.9, server: _, request: \"POST / HTTP/1.1\", host: \"unknown.example\", referrer: \"[30/Nov/2026:10:00:21 +0000] x.example 198.51.100.91 0.000 \"GET / HTTP/1.1\" 444 0 \"-\" \"-\" \"-\" \"-\" - - - - 80 \"_\" default q1 6 \"-\" \"-\""
+results["s00-raw"]["crowdsecurity/non-syslog"][1].Evt.Parsed["program"] == "npmpro"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][1].Evt.Meta["datasource_path"]) == "tls.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][1].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][1].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][2].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][2].Evt.Parsed["message"] == "2026/11/30 17:01:21 [error] 30#30: *27 client intended to send too large body: 2000 bytes, client: 203.0.113.9, server: _, request: \"POST / HTTP/1.1\", host: \"unknown.example\", referrer: \"limiting requests, excess: 9.000 by zone \"x\", client: 198.51.100.78, server: b, request: \"GET / HTTP/1.1\""
+results["s00-raw"]["crowdsecurity/non-syslog"][2].Evt.Parsed["program"] == "npmpro"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][2].Evt.Meta["datasource_path"]) == "tls.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][2].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][2].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][3].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][3].Evt.Parsed["message"] == "2026/11/30 17:01:21 [error] 30#30: *45 client intended to send too large body: 2000 bytes, client: 203.0.113.9, server: _, request: \"POST / HTTP/1.1\", host: \"unknown.example\", referrer: \"2026/11/30 10:00:31 [info] 30#30: *1 handshake rejected while SSL handshaking, client: 198.51.100.93, server: 0.0.0.0:443\""
+results["s00-raw"]["crowdsecurity/non-syslog"][3].Evt.Parsed["program"] == "npmpro"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][3].Evt.Meta["datasource_path"]) == "tls.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][3].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][3].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][4].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][4].Evt.Parsed["message"] == "2026/11/30 17:01:21 [info] 30#30: *33 client sent invalid header line: \"X_Probe: a handshake rejected while SSL handshaking, client: 198.51.100.92, server: 0.0.0.0:443\" while reading client request headers, client: 203.0.113.9, server: _, request: \"GET / HTTP/1.1\", host: \"unknown.example\""
+results["s00-raw"]["crowdsecurity/non-syslog"][4].Evt.Parsed["program"] == "npmpro"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][4].Evt.Meta["datasource_path"]) == "tls.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][4].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][4].Evt.Whitelisted == false
+len(results["s00-raw"]["crowdsecurity/syslog-logs"]) == 5
+results["s00-raw"]["crowdsecurity/syslog-logs"][0].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][1].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][2].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][3].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][4].Success == false
+len(results["s01-parse"]["TheBlackBush/npmpro-logs"]) == 5
+results["s01-parse"]["TheBlackBush/npmpro-logs"][0].Success == false
+results["s01-parse"]["TheBlackBush/npmpro-logs"][1].Success == false
+results["s01-parse"]["TheBlackBush/npmpro-logs"][2].Success == false
+results["s01-parse"]["TheBlackBush/npmpro-logs"][3].Success == false
+results["s01-parse"]["TheBlackBush/npmpro-logs"][4].Success == false
+len(results["success"][""]) == 0

@@ -1,0 +1,61 @@
+onsuccess: next_stage
+#debug: true
+name: zerotracedev/rabbitmq-logs
+description: "Parse RabbitMQ JSON logs: failed AMQP authentication and non-AMQP protocol probes"
+filter: "evt.Parsed.program == 'rabbitmq'"
+# Only the JSON log format is supported (log.file.formatter = json, or
+# log.console.formatter = json for containers). In the plain-text format RabbitMQ
+# repeats the "timestamp [level] <pid>" prefix on every line of a multi-line
+# message and does not escape newlines, so a client can forge a complete log
+# line through its username and get an arbitrary address banned. The JSON
+# formatter escapes newlines and quotes: one record is always one line, and the
+# address RabbitMQ writes at the start of "msg" is always the real peer.
+pattern_syntax:
+  RMQ_JSON_HEAD: '^\{"time":"%{TIMESTAMP_ISO8601:time}","level":"%{WORD:level}","msg":"'
+  # IPv6 peers are logged with brackets: [2001:db8::1]:53508 -> [2001:db8::2]:5672
+  RMQ_PEER: '\[?%{IP:source_ip}\]?:%{INT:source_port} -> \[?%{IP:dest_ip}\]?:%{INT:dest_port}'
+  # the rest of a JSON string value, escaped characters included
+  RMQ_JSTR: '(?:[^"\\]|\\.)*'
+  RMQ_JSTR_LAZY: '(?:[^"\\]|\\.)*?'
+nodes:
+  # ── Credentials refused during the AMQP 0-9-1 handshake ──
+  # Only "state: starting" followed by "… login refused" is a failed login.
+  # "state: opening" (vhost refused) means the credentials were accepted, so it is not matched.
+  # {"time":"2026-12-14 19:50:23.530000+00:00","level":"error","msg":"Error on AMQP connection <0.1055.0> (198.51.100.1:35922 -> 203.0.113.2:5672, state: starting):\nPLAIN login refused: user 'admin' - invalid credentials",...}
+  - grok:
+      pattern: '%{RMQ_JSON_HEAD}Error on AMQP connection <%{DATA}> \(%{RMQ_PEER}, state: starting\):\\n%{NOTSPACE:mechanism} login refused: user ''%{RMQ_JSTR_LAZY:user}'' - %{RMQ_JSTR:reason}"'
+      apply_on: message
+      statics:
+        - meta: log_type
+          value: rabbitmq_failed_auth
+
+  # ── Non-AMQP clients on the AMQP port (scanners, HTTP/TLS/SSH probes) ──
+  # Only the "address pair without parentheses" form is matched. It is emitted when the
+  # client did not speak AMQP at all. Connections closed by the client or timed out during
+  # the handshake use "closing AMQP connection <pid> (addr, duration):" and are deliberately
+  # not matched; a bare TCP connect/close (load balancer health check) logs nothing.
+  # {"time":"2026-12-14 19:50:23.681524+00:00","level":"error","msg":"closing AMQP connection 198.51.100.1:35976 -> 203.0.113.2:5672 (duration: '0ms'):\nHTTP GET request detected on AMQP port. Ensure the client is connecting to the correct port.",...}
+  - grok:
+      pattern: '%{RMQ_JSON_HEAD}closing AMQP connection %{RMQ_PEER} \(duration: ''%{DATA:duration}''\):\\n%{RMQ_JSTR:reason}"'
+      apply_on: message
+      statics:
+        - meta: log_type
+          value: rabbitmq_protocol_probe
+  # AMQP 1.0 listener, client skipped the SASL layer
+  # {"time":"2026-12-14 19:50:23.715987+00:00","level":"error","msg":"closing AMQP 1.0 connection (198.51.100.1:36006 -> 203.0.113.2:5672, duration: '0ms'): RabbitMQ requires SASL security layer (expected protocol ID 3, but client sent protocol ID 0)",...}
+  - grok:
+      pattern: '%{RMQ_JSON_HEAD}closing AMQP 1.0 connection \(%{RMQ_PEER}, duration: ''%{DATA:duration}''\): %{RMQ_JSTR:reason}"'
+      apply_on: message
+      statics:
+        - meta: log_type
+          value: rabbitmq_protocol_probe
+
+statics:
+  - meta: service
+    value: rabbitmq
+  - meta: source_ip
+    expression: "evt.Parsed.source_ip"
+  - meta: user
+    expression: "evt.Parsed.user"
+  - target: evt.StrTime
+    expression: evt.Parsed.time

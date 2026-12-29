@@ -1,0 +1,115 @@
+len(results) == 4
+len(results["s00-raw"]["crowdsecurity/non-syslog"]) == 4
+results["s00-raw"]["crowdsecurity/non-syslog"][0].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][0].Evt.Parsed["message"] == "2024/09/23 07:13:04 [error] 53#53: *13 FastCGI sent in stderr: \"PHP message: user admin authentication failure for Baikal\" while reading response header from upstream, client: 192.168.90.254, server: _, request: \"POST /admin/ HTTP/1.1\", upstream: \"fastcgi://unix:/var/run/php-fpm.sock:\", host: \"SUBDOMAIN\", referrer: \"https://subdomain/admin/\""
+results["s00-raw"]["crowdsecurity/non-syslog"][0].Evt.Parsed["program"] == "baikal"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][0].Evt.Meta["datasource_path"]) == "baikal-logs-nginx.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][0].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][0].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][1].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][1].Evt.Parsed["message"] == "2024/09/23 07:14:10 [error] 53#53: *21 FastCGI sent in stderr: \"PHP message: user root authentication failure for Baikal\" while reading response header from upstream, client: 192.168.90.12, server: baikal.example.com, request: \"POST /dav.php/ HTTP/1.1\", upstream: \"fastcgi://127.0.0.1:9000\", host: \"baikal.example.com\""
+results["s00-raw"]["crowdsecurity/non-syslog"][1].Evt.Parsed["program"] == "baikal"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][1].Evt.Meta["datasource_path"]) == "baikal-logs-nginx.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][1].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][1].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][2].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][2].Evt.Parsed["message"] == "2024/09/23 07:15:42 [error] 53#53: *34 FastCGI sent in stderr: \"PHP message: user (name stripped-out) authentication failure for Baikal\" while reading response header from upstream, client: 192.168.90.13, server: baikal.example.com, request: \"PROPFIND /dav.php/ HTTP/1.1\", upstream: \"fastcgi://127.0.0.1:9000\", host: \"baikal.example.com\""
+results["s00-raw"]["crowdsecurity/non-syslog"][2].Evt.Parsed["program"] == "baikal"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][2].Evt.Meta["datasource_path"]) == "baikal-logs-nginx.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][2].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][2].Evt.Whitelisted == false
+results["s00-raw"]["crowdsecurity/non-syslog"][3].Success == true
+results["s00-raw"]["crowdsecurity/non-syslog"][3].Evt.Parsed["message"] == "2024/09/23 07:16:05 [error] 53#53: *40 FastCGI sent in stderr: \"PHP message: PHP Warning:  Undefined array key \\\"foo\\\" in /var/www/baikal/Core/Frameworks/Baikal/Model/Config.php on line 42\" while reading response header from upstream, client: 192.168.90.14, server: baikal.example.com, request: \"GET /admin/ HTTP/1.1\", upstream: \"fastcgi://127.0.0.1:9000\", host: \"baikal.example.com\""
+results["s00-raw"]["crowdsecurity/non-syslog"][3].Evt.Parsed["program"] == "baikal"
+basename(results["s00-raw"]["crowdsecurity/non-syslog"][3].Evt.Meta["datasource_path"]) == "baikal-logs-nginx.log"
+results["s00-raw"]["crowdsecurity/non-syslog"][3].Evt.Meta["datasource_type"] == "file"
+results["s00-raw"]["crowdsecurity/non-syslog"][3].Evt.Whitelisted == false
+len(results["s00-raw"]["crowdsecurity/syslog-logs"]) == 4
+results["s00-raw"]["crowdsecurity/syslog-logs"][0].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][1].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][2].Success == false
+results["s00-raw"]["crowdsecurity/syslog-logs"][3].Success == false
+len(results["s01-parse"]["andreasbrett/baikal-logs"]) == 4
+results["s01-parse"]["andreasbrett/baikal-logs"][0].Success == true
+results["s01-parse"]["andreasbrett/baikal-logs"][0].Evt.Parsed["message"] == "2024/09/23 07:13:04 [error] 53#53: *13 FastCGI sent in stderr: \"PHP message: user admin authentication failure for Baikal\" while reading response header from upstream, client: 192.168.90.254, server: _, request: \"POST /admin/ HTTP/1.1\", upstream: \"fastcgi://unix:/var/run/php-fpm.sock:\", host: \"SUBDOMAIN\", referrer: \"https://subdomain/admin/\""
+results["s01-parse"]["andreasbrett/baikal-logs"][0].Evt.Parsed["program"] == "baikal"
+results["s01-parse"]["andreasbrett/baikal-logs"][0].Evt.Parsed["source_ip"] == "192.168.90.254"
+results["s01-parse"]["andreasbrett/baikal-logs"][0].Evt.Parsed["timestamp"] == "2024/09/23 07:13:04"
+results["s01-parse"]["andreasbrett/baikal-logs"][0].Evt.Parsed["username"] == "admin"
+basename(results["s01-parse"]["andreasbrett/baikal-logs"][0].Evt.Meta["datasource_path"]) == "baikal-logs-nginx.log"
+results["s01-parse"]["andreasbrett/baikal-logs"][0].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["andreasbrett/baikal-logs"][0].Evt.Meta["log_type"] == "baikal_failed_auth"
+results["s01-parse"]["andreasbrett/baikal-logs"][0].Evt.Meta["service"] == "baikal"
+results["s01-parse"]["andreasbrett/baikal-logs"][0].Evt.Meta["source_ip"] == "192.168.90.254"
+results["s01-parse"]["andreasbrett/baikal-logs"][0].Evt.Meta["username"] == "admin"
+results["s01-parse"]["andreasbrett/baikal-logs"][0].Evt.Whitelisted == false
+results["s01-parse"]["andreasbrett/baikal-logs"][1].Success == true
+results["s01-parse"]["andreasbrett/baikal-logs"][1].Evt.Parsed["message"] == "2024/09/23 07:14:10 [error] 53#53: *21 FastCGI sent in stderr: \"PHP message: user root authentication failure for Baikal\" while reading response header from upstream, client: 192.168.90.12, server: baikal.example.com, request: \"POST /dav.php/ HTTP/1.1\", upstream: \"fastcgi://127.0.0.1:9000\", host: \"baikal.example.com\""
+results["s01-parse"]["andreasbrett/baikal-logs"][1].Evt.Parsed["program"] == "baikal"
+results["s01-parse"]["andreasbrett/baikal-logs"][1].Evt.Parsed["source_ip"] == "192.168.90.12"
+results["s01-parse"]["andreasbrett/baikal-logs"][1].Evt.Parsed["timestamp"] == "2024/09/23 07:14:10"
+results["s01-parse"]["andreasbrett/baikal-logs"][1].Evt.Parsed["username"] == "root"
+basename(results["s01-parse"]["andreasbrett/baikal-logs"][1].Evt.Meta["datasource_path"]) == "baikal-logs-nginx.log"
+results["s01-parse"]["andreasbrett/baikal-logs"][1].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["andreasbrett/baikal-logs"][1].Evt.Meta["log_type"] == "baikal_failed_auth"
+results["s01-parse"]["andreasbrett/baikal-logs"][1].Evt.Meta["service"] == "baikal"
+results["s01-parse"]["andreasbrett/baikal-logs"][1].Evt.Meta["source_ip"] == "192.168.90.12"
+results["s01-parse"]["andreasbrett/baikal-logs"][1].Evt.Meta["username"] == "root"
+results["s01-parse"]["andreasbrett/baikal-logs"][1].Evt.Whitelisted == false
+results["s01-parse"]["andreasbrett/baikal-logs"][2].Success == true
+results["s01-parse"]["andreasbrett/baikal-logs"][2].Evt.Parsed["message"] == "2024/09/23 07:15:42 [error] 53#53: *34 FastCGI sent in stderr: \"PHP message: user (name stripped-out) authentication failure for Baikal\" while reading response header from upstream, client: 192.168.90.13, server: baikal.example.com, request: \"PROPFIND /dav.php/ HTTP/1.1\", upstream: \"fastcgi://127.0.0.1:9000\", host: \"baikal.example.com\""
+results["s01-parse"]["andreasbrett/baikal-logs"][2].Evt.Parsed["program"] == "baikal"
+results["s01-parse"]["andreasbrett/baikal-logs"][2].Evt.Parsed["source_ip"] == "192.168.90.13"
+results["s01-parse"]["andreasbrett/baikal-logs"][2].Evt.Parsed["timestamp"] == "2024/09/23 07:15:42"
+basename(results["s01-parse"]["andreasbrett/baikal-logs"][2].Evt.Meta["datasource_path"]) == "baikal-logs-nginx.log"
+results["s01-parse"]["andreasbrett/baikal-logs"][2].Evt.Meta["datasource_type"] == "file"
+results["s01-parse"]["andreasbrett/baikal-logs"][2].Evt.Meta["log_type"] == "baikal_failed_auth_no_user"
+results["s01-parse"]["andreasbrett/baikal-logs"][2].Evt.Meta["service"] == "baikal"
+results["s01-parse"]["andreasbrett/baikal-logs"][2].Evt.Meta["source_ip"] == "192.168.90.13"
+results["s01-parse"]["andreasbrett/baikal-logs"][2].Evt.Whitelisted == false
+results["s01-parse"]["andreasbrett/baikal-logs"][3].Success == false
+len(results["s02-enrich"]["crowdsecurity/dateparse-enrich"]) == 3
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Success == true
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["message"] == "2024/09/23 07:13:04 [error] 53#53: *13 FastCGI sent in stderr: \"PHP message: user admin authentication failure for Baikal\" while reading response header from upstream, client: 192.168.90.254, server: _, request: \"POST /admin/ HTTP/1.1\", upstream: \"fastcgi://unix:/var/run/php-fpm.sock:\", host: \"SUBDOMAIN\", referrer: \"https://subdomain/admin/\""
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["program"] == "baikal"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["source_ip"] == "192.168.90.254"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["timestamp"] == "2024/09/23 07:13:04"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Parsed["username"] == "admin"
+basename(results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Meta["datasource_path"]) == "baikal-logs-nginx.log"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Meta["datasource_type"] == "file"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Meta["log_type"] == "baikal_failed_auth"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Meta["service"] == "baikal"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Meta["source_ip"] == "192.168.90.254"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Meta["timestamp"] == "2024-09-23T07:13:04Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Meta["username"] == "admin"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Enriched["MarshaledTime"] == "2024-09-23T07:13:04Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][0].Evt.Whitelisted == false
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Success == true
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Parsed["message"] == "2024/09/23 07:14:10 [error] 53#53: *21 FastCGI sent in stderr: \"PHP message: user root authentication failure for Baikal\" while reading response header from upstream, client: 192.168.90.12, server: baikal.example.com, request: \"POST /dav.php/ HTTP/1.1\", upstream: \"fastcgi://127.0.0.1:9000\", host: \"baikal.example.com\""
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Parsed["program"] == "baikal"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Parsed["source_ip"] == "192.168.90.12"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Parsed["timestamp"] == "2024/09/23 07:14:10"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Parsed["username"] == "root"
+basename(results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Meta["datasource_path"]) == "baikal-logs-nginx.log"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Meta["datasource_type"] == "file"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Meta["log_type"] == "baikal_failed_auth"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Meta["service"] == "baikal"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Meta["source_ip"] == "192.168.90.12"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Meta["timestamp"] == "2024-09-23T07:14:10Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Meta["username"] == "root"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Enriched["MarshaledTime"] == "2024-09-23T07:14:10Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][1].Evt.Whitelisted == false
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Success == true
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Parsed["message"] == "2024/09/23 07:15:42 [error] 53#53: *34 FastCGI sent in stderr: \"PHP message: user (name stripped-out) authentication failure for Baikal\" while reading response header from upstream, client: 192.168.90.13, server: baikal.example.com, request: \"PROPFIND /dav.php/ HTTP/1.1\", upstream: \"fastcgi://127.0.0.1:9000\", host: \"baikal.example.com\""
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Parsed["program"] == "baikal"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Parsed["source_ip"] == "192.168.90.13"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Parsed["timestamp"] == "2024/09/23 07:15:42"
+basename(results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Meta["datasource_path"]) == "baikal-logs-nginx.log"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Meta["datasource_type"] == "file"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Meta["log_type"] == "baikal_failed_auth_no_user"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Meta["service"] == "baikal"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Meta["source_ip"] == "192.168.90.13"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Meta["timestamp"] == "2024-09-23T07:15:42Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Enriched["MarshaledTime"] == "2024-09-23T07:15:42Z"
+results["s02-enrich"]["crowdsecurity/dateparse-enrich"][2].Evt.Whitelisted == false
+len(results["success"][""]) == 0

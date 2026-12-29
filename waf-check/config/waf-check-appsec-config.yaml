@@ -1,0 +1,7 @@
+# CI-only appsec config, loaded alongside crowdsecurity/virtual-patching by waf-check/config/acquis.yaml.
+# Not part of the hub: it only raises SecArgumentsLimit so the legitimate-traffic dataset (some JSON
+# bodies have ~100k values) is not dropped as a too_many_args protocol error.
+name: crowdsecurity/waf-check-ci
+on_load:
+  - apply:
+      - SetArgumentsLimit(200000)

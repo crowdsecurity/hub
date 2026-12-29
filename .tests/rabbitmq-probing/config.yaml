@@ -1,0 +1,12 @@
+parsers:
+- crowdsecurity/syslog-logs
+- crowdsecurity/dateparse-enrich
+- ./parsers/s01-parse/zerotracedev/rabbitmq-logs.yaml
+scenarios:
+- ./scenarios/zerotracedev/rabbitmq-probing.yaml
+postoverflows:
+- ""
+log_file: rabbitmq-probing.log
+log_type: rabbitmq
+labels: {}
+ignore_parsers: true

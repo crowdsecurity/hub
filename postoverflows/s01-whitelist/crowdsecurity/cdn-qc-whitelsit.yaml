@@ -1,0 +1,12 @@
+name: crowdsecurity/quic-cdn-whitelist
+description: "Whitelist CDN provider QUIC.cloud"
+whitelist:
+  reason: "CDN provider QUIC.cloud"
+  expression: 
+    - "evt.Overflow.Alert.Source.IP in File('quic_cloud_ips.txt')"
+
+data:
+  - source_url: https://hub-data.crowdsec.net/whitelists/cdn_providers/quic_cloud_ips.txt
+    dest_file: quic_cloud_ips.txt
+    type: string
+

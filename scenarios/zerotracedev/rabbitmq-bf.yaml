@@ -1,0 +1,19 @@
+# RabbitMQ AMQP bruteforce
+type: leaky
+#debug: true
+name: zerotracedev/rabbitmq-bf
+description: "Detect RabbitMQ AMQP authentication bruteforce"
+filter: "evt.Meta.log_type == 'rabbitmq_failed_auth'"
+groupby: evt.Meta.source_ip
+leakspeed: "10s"
+capacity: 5
+blackhole: 5m
+labels:
+  service: rabbitmq
+  behavior: "generic:bruteforce"
+  classification:
+    - attack.T1110
+  spoofable: 0
+  confidence: 3
+  label: "RabbitMQ Bruteforce"
+  remediation: true

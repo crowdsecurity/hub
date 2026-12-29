@@ -1,0 +1,116 @@
+id: generic-ai-assistant-config-probe
+info:
+  name: generic-ai-assistant-config-probe
+  author: crowdsec
+  severity: info
+  description: generic-ai-assistant-config-probe testing
+  tags: appsec-testing
+http:
+  - raw:
+      - |+
+        GET /.claude/.credentials.json HTTP/1.1
+        Host: {{Hostname}}
+        Connection: close
+
+      - |+
+        GET /.config/claude/.credentials.json HTTP/1.1
+        Host: {{Hostname}}
+        Connection: close
+
+      - |+
+        GET /.claude/settings.json HTTP/1.1
+        Host: {{Hostname}}
+        Connection: close
+
+      - |+
+        GET /.claude/settings.local.json HTTP/1.1
+        Host: {{Hostname}}
+        Connection: close
+
+      - |+
+        GET /.claude/mcp.json HTTP/1.1
+        Host: {{Hostname}}
+        Connection: close
+
+      - |+
+        GET /.mcp.json HTTP/1.1
+        Host: {{Hostname}}
+        Connection: close
+
+      - |+
+        GET /.mcp/config.json HTTP/1.1
+        Host: {{Hostname}}
+        Connection: close
+
+      - |+
+        GET /.cursor/mcp.json HTTP/1.1
+        Host: {{Hostname}}
+        Connection: close
+
+      - |+
+        GET /.cursor/mcp_config.json HTTP/1.1
+        Host: {{Hostname}}
+        Connection: close
+
+      - |+
+        GET /.vscode/mcp.json HTTP/1.1
+        Host: {{Hostname}}
+        Connection: close
+
+      - |+
+        GET /.CLAUDE/Settings.json HTTP/1.1
+        Host: {{Hostname}}
+        Connection: close
+
+      - |+
+        GET /%2eclaude/.credentials.json HTTP/1.1
+        Host: {{Hostname}}
+        Connection: close
+
+      - |+
+        GET //.claude/./.credentials.json HTTP/1.1
+        Host: {{Hostname}}
+        Connection: close
+
+      - |+
+        GET /repo/.claude/settings.json HTTP/1.1
+        Host: {{Hostname}}
+        Connection: close
+
+      - |+
+        GET /claude/settings.json HTTP/1.1
+        Host: {{Hostname}}
+        Connection: close
+
+      - |+
+        GET /.vscode/settings.json HTTP/1.1
+        Host: {{Hostname}}
+        Connection: close
+
+      - |+
+        GET / HTTP/1.1
+        Host: {{Hostname}}
+        Connection: close
+
+    unsafe: true
+    matchers:
+      - type: dsl
+        condition: and
+        dsl:
+          - "status_code_1 == 403"
+          - "status_code_2 == 403"
+          - "status_code_3 == 403"
+          - "status_code_4 == 403"
+          - "status_code_5 == 403"
+          - "status_code_6 == 403"
+          - "status_code_7 == 403"
+          - "status_code_8 == 403"
+          - "status_code_9 == 403"
+          - "status_code_10 == 403"
+          - "status_code_11 == 403"
+          - "status_code_12 == 403"
+          - "status_code_13 == 403"
+          - "status_code_14 != 403"
+          - "status_code_15 != 403"
+          - "status_code_16 != 403"
+          - "status_code_17 != 403"
