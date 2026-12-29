@@ -10,30 +10,69 @@ nodes:
       # BusyBox syslogd places facility.severity after the hostname.
       pattern: '^%{SYSLOGTIMESTAMP:timestamp} %{SYSLOGHOST:logsource} %{WORD:facility}\.%{WORD:severity} %{SYSLOGPROG}: %{GREEDYDATA:message}$'
       apply_on: Line.Raw
+    nodes:
+      - grok:
+          # rsyslog collapses identical consecutive lines into
+          # "message repeated N times: [ <original message>]" (Ubuntu 24.04+).
+          # Unwrap it so the s01 parsers, whose patterns are anchored, see the
+          # original message instead of dropping the line. The count is kept
+          # in meta: a parser cannot pour the event N times into a scenario
+          # bucket, so this restores one counted event per summary line
+          # rather than the full N. This must be a child of each grok node:
+          # as a sibling it never runs, because onsuccess: next_stage stops
+          # at the first node that matches.
+          pattern: '^message repeated %{INT:syslog_repeat_count} times: \[ %{GREEDYDATA:syslog_repeated_message}\]$'
+          apply_on: message
+          statics:
+            - parsed: message
+              expression: evt.Parsed.syslog_repeated_message
+            - meta: syslog_repeat_count
+              expression: evt.Parsed.syslog_repeat_count
   - grok:
       #this is a named regular expression. grok patterns can be kept into separate files for readability
       pattern: "^%{SYSLOGLINE}"
       #This is the field of the `Event` to which the regexp should be applied
       apply_on: Line.Raw
+    nodes:
+      - grok:
+          # rsyslog collapses identical consecutive lines into
+          # "message repeated N times: [ <original message>]" (Ubuntu 24.04+).
+          # Unwrap it so the s01 parsers, whose patterns are anchored, see the
+          # original message instead of dropping the line. The count is kept
+          # in meta: a parser cannot pour the event N times into a scenario
+          # bucket, so this restores one counted event per summary line
+          # rather than the full N. This must be a child of each grok node:
+          # as a sibling it never runs, because onsuccess: next_stage stops
+          # at the first node that matches.
+          pattern: '^message repeated %{INT:syslog_repeat_count} times: \[ %{GREEDYDATA:syslog_repeated_message}\]$'
+          apply_on: message
+          statics:
+            - parsed: message
+              expression: evt.Parsed.syslog_repeated_message
+            - meta: syslog_repeat_count
+              expression: evt.Parsed.syslog_repeat_count
   - grok:
       #RFC5424 syslog format (used by pfSense and OPNsense with alternative logging)
       pattern: '%{RAW_SYSLOG_PREFIX} - (?:%{RAW_SYSLOG_META} |- )%{GREEDYDATA:message}'
       apply_on: Line.Raw
-  - grok:
-      # rsyslog collapses identical consecutive lines into
-      # "message repeated N times: [ <original message>]" (Ubuntu 24.04+).
-      # Unwrap it so the s01 parsers, whose patterns are anchored, see the
-      # original message instead of dropping the line. The count is kept
-      # in meta: a parser cannot pour the event N times into a scenario
-      # bucket, so this restores one counted event per summary line
-      # rather than the full N.
-      pattern: '^message repeated %{INT:syslog_repeat_count} times: \[ %{GREEDYDATA:syslog_repeated_message}\]$'
-      apply_on: message
-      statics:
-        - parsed: message
-          expression: evt.Parsed.syslog_repeated_message
-        - meta: syslog_repeat_count
-          expression: evt.Parsed.syslog_repeat_count
+    nodes:
+      - grok:
+          # rsyslog collapses identical consecutive lines into
+          # "message repeated N times: [ <original message>]" (Ubuntu 24.04+).
+          # Unwrap it so the s01 parsers, whose patterns are anchored, see the
+          # original message instead of dropping the line. The count is kept
+          # in meta: a parser cannot pour the event N times into a scenario
+          # bucket, so this restores one counted event per summary line
+          # rather than the full N. This must be a child of each grok node:
+          # as a sibling it never runs, because onsuccess: next_stage stops
+          # at the first node that matches.
+          pattern: '^message repeated %{INT:syslog_repeat_count} times: \[ %{GREEDYDATA:syslog_repeated_message}\]$'
+          apply_on: message
+          statics:
+            - parsed: message
+              expression: evt.Parsed.syslog_repeated_message
+            - meta: syslog_repeat_count
+              expression: evt.Parsed.syslog_repeat_count
 #if the node was successfull, statics will be applied.
 statics:
   - meta: machine
