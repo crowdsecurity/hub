@@ -14,6 +14,9 @@ A patch release (e.g. 4.31.1) only regenerates the appsec-rule, so it reaches
 everyone already on that line through a regular upgrade. The other files are
 only created when missing.
 
+The appsec-rule is also added to src/cshub/.scenariosignore, as CRS rules have
+no taxonomy labels.
+
 The CRS files come from appsec/crs/<version>/ in crowdsecurity/sec-lists,
 where the data file references have been rewritten to crs/<version>/.
 """
@@ -190,6 +193,18 @@ def write(path: Path, content: str, *, overwrite: bool) -> None:
     print(f"wrote   {path}")
 
 
+def ignore_taxonomy(path: Path, name: str) -> None:
+    """Add the rule to the taxonomy ignore list, after the other CRS versions."""
+    lines = path.read_text().splitlines()
+    if name in lines:
+        print(f"kept    {path}")
+        return
+    versions = [i for i, line in enumerate(lines) if re.fullmatch(rf"{AUTHOR}/crs(-\d+\.\d+)?", line)]
+    lines.insert(versions[-1] + 1 if versions else len(lines), name)
+    path.write_text("\n".join(lines) + "\n")
+    print(f"updated {path}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("version", help="CRS version, e.g. 4.31.0")
@@ -209,6 +224,7 @@ def main() -> None:
     hub = args.hub
     base = f"crs-{line}"
     write(hub / "appsec-rules" / AUTHOR / f"{base}.yaml", rule_item(f"{AUTHOR}/{base}", args.version, crs_dir), overwrite=True)
+    ignore_taxonomy(hub / "src" / "cshub" / ".scenariosignore", f"{AUTHOR}/{base}")
 
     for inband in (False, True):
         name = f"{base}-inband" if inband else base
