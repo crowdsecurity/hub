@@ -1,28 +1,37 @@
 name: dilolabs/kamal-proxy-logs
 description: "Parse Kamal proxy logs"
-filter: "evt.Parsed.program startsWith 'kamal-proxy'"
-#debug: true
+filter: >-
+  evt.Parsed.program in ['kamal-proxy', 'kamal-proxy-logs'] &&
+  TrimSpace(evt.Parsed.message) startsWith '{'
 onsuccess: next_stage
 nodes:
-  - filter: UnmarshalJSON(evt.Parsed.message, evt.Unmarshaled, "kamalproxy") in ["", nil]
+  - filter: >-
+      UnmarshalJSON(evt.Parsed.message, evt.Unmarshaled, "kamalproxy") in ["", nil] &&
+      evt.Unmarshaled.kamalproxy.msg == 'Request' &&
+      IsIP(evt.Unmarshaled.kamalproxy.client_addr ?? '') &&
+      evt.Unmarshaled.kamalproxy.status != nil &&
+      evt.Unmarshaled.kamalproxy.method != nil &&
+      evt.Unmarshaled.kamalproxy.path != nil
     statics:
       - parsed: host
         expression: evt.Unmarshaled.kamalproxy.host
-      - parsed: remote_addr
-        expression: evt.Unmarshaled.kamalproxy.remote_addr
+      # remote_addr can come from an untrusted X-Forwarded-For header.
+      - parsed: client_addr
+        expression: evt.Unmarshaled.kamalproxy.client_addr
       - parsed: http_user_agent
         expression: evt.Unmarshaled.kamalproxy.user_agent
       - parsed: time_local
         expression: evt.Unmarshaled.kamalproxy.time
       - parsed: verb
         expression: evt.Unmarshaled.kamalproxy.method
-        # TODO: Add query after path
       - parsed: request
-        expression: evt.Unmarshaled.kamalproxy.path
+        expression: >-
+          let query = evt.Unmarshaled.kamalproxy.query ?? '';
+          evt.Unmarshaled.kamalproxy.path + (query == '' ? '' : '?' + query)
       - parsed: http_version
-        expression: Split(evt.Unmarshaled.kamalproxy.proto, '/')[1]
+        expression: "TrimPrefix(evt.Unmarshaled.kamalproxy.proto ?? '', 'HTTP/')"
       - parsed: status
-        expression: evt.Unmarshaled.kamalproxy.status
+        expression: int(evt.Unmarshaled.kamalproxy.status)
 statics:
   - meta: target_fqdn
     expression: "evt.Parsed.host"
@@ -32,10 +41,8 @@ statics:
     expression: "evt.Parsed.status"
   - meta: http_path
     expression: "evt.Parsed.request"
-#  - meta: user
-#    expression: "evt.Parsed.remote_user"
   - meta: source_ip
-    expression: "evt.Parsed.remote_addr"
+    expression: "evt.Parsed.client_addr"
   - meta: http_user_agent
     expression: "evt.Parsed.http_user_agent"
   - meta: log_type

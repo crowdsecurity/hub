@@ -1,8 +1,10 @@
 parsers:
   - crowdsecurity/syslog-logs
   - ./parsers/s01-parse/dilolabs/kamal-proxy-logs.yaml
+  - crowdsecurity/dateparse-enrich
+  - crowdsecurity/http-logs
 scenarios:
 postoverflows:
 log_file: kamal-proxy-logs.log
-log_type: kamal-proxy-logs
+log_type: kamal-proxy
 ignore_parsers: false
