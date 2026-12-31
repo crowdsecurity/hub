@@ -8,7 +8,6 @@ without any error (see https://github.com/crowdsecurity/hub/issues/1464).
 import json
 from collections.abc import Iterable
 from pathlib import Path
-from typing import Any
 
 DEFAULT_GLOBS = ("taxonomy/*.json", "blockers/*.json")
 
@@ -17,8 +16,8 @@ def check_text(text: str) -> list[str]:
     """Return one message per problem found in a JSON document, or an empty list."""
     duplicates: list[str] = []
 
-    def keep_pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
-        obj: dict[str, Any] = {}
+    def keep_pairs(pairs: list[tuple[str, object]]) -> dict[str, object]:
+        obj: dict[str, object] = {}
         for key, value in pairs:
             if key in obj:
                 duplicates.append(key)
