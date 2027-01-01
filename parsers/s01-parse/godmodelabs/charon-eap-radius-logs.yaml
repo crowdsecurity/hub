@@ -1,0 +1,40 @@
+# strongSwan (charon) with the eap-radius plugin logs a RADIUS reject only as
+#   14[CFG] <con1|14> received RADIUS Access-Reject from server 'server1'
+# without the source address. The address and the IKE identity come earlier in
+#   05[CFG] <14> looking for peer configs matching 192.0.2.1[%any]...203.0.113.10[anna]
+# This parser stores address + identity per IKE_SA number and adds them to the reject event.
+# The IKE_SA number is <n> or the part after '|' in <name|n>.
+name: godmodelabs/charon-eap-radius-logs
+description: "Parse strongSwan (charon) EAP-RADIUS rejects with source address and IKE identity"
+filter: "evt.Parsed.program == 'charon'"
+onsuccess: next_stage
+pattern_syntax:
+  CHARON_IKE_SA: '<(?:[^|>]*\|)?%{INT:ike_sa}>'
+nodes:
+  - grok:
+      pattern: '^%{INT}\[CFG\] %{CHARON_IKE_SA} looking for peer configs matching .*\.\.\.%{IP:peer_ip}\[%{DATA:ike_id}\]$'
+      apply_on: message
+    stash:
+      - name: charon_eap_radius_ike_sa
+        key: evt.Parsed.ike_sa
+        value: evt.Parsed.peer_ip + " " + evt.Parsed.ike_id
+        ttl: 10m
+        size: 10000
+    statics:
+      - meta: log_type
+        value: charon_peer_config
+  - grok:
+      pattern: '^%{INT}\[CFG\] %{CHARON_IKE_SA} received RADIUS Access-Reject from server .*$'
+      apply_on: message
+    nodes:
+      - filter: "GetFromStash('charon_eap_radius_ike_sa', evt.Parsed.ike_sa) != ''"
+        statics:
+          - meta: log_type
+            value: charon_eap_radius_reject
+          - meta: source_ip
+            expression: "Split(GetFromStash('charon_eap_radius_ike_sa', evt.Parsed.ike_sa), ' ')[0]"
+          - meta: user
+            expression: "Split(GetFromStash('charon_eap_radius_ike_sa', evt.Parsed.ike_sa), ' ')[1]"
+statics:
+  - meta: service
+    value: charon_ipsec

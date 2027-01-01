@@ -1,0 +1,11 @@
+parsers:
+- crowdsecurity/syslog-logs
+- crowdsecurity/dateparse-enrich
+- ./parsers/s01-parse/godmodelabs/charon-eap-radius-logs.yaml
+scenarios:
+- ./scenarios/godmodelabs/charon-eap-spraying.yaml
+postoverflows:
+- ""
+log_file: charon-eap-spraying.log
+log_type: syslog
+ignore_parsers: true
