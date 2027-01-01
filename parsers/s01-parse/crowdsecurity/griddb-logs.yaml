@@ -1,0 +1,23 @@
+onsuccess: next_stage
+name: crowdsecurity/griddb-logs
+description: "Parse GridDB authentication failure logs"
+filter: "evt.Parsed.program == 'griddb'"
+pattern_syntax:
+  # greedy on purpose: the user name is client supplied, so the match must end at the last "(User error, source=" of the line
+  GRIDDB_USER: ".*"
+nodes:
+  - grok:
+      pattern: "^%{TIMESTAMP_ISO8601:timestamp} %{NOTSPACE} %{INT} ERROR TRANSACTION_SERVICE \\[10005:TXN_AUTH_FAILED\\] invalid user name or password \\(user name = %{GRIDDB_USER:user}\\) \\(User error, source=\\{clientId=%{INT}, address=%{IP:source_ip}:%{INT}\\}, eventType=LOGIN\\(%{INT}\\),"
+      apply_on: message
+      statics:
+        - meta: log_type
+          value: griddb_failed_auth
+        - meta: user
+          expression: evt.Parsed.user
+        - meta: source_ip
+          expression: evt.Parsed.source_ip
+statics:
+  - meta: service
+    value: griddb
+  - target: evt.StrTime
+    expression: evt.Parsed.timestamp

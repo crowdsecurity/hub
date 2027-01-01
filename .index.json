@@ -12340,6 +12340,29 @@
         }
       }
     },
+    "crowdsecurity/griddb": {
+      "author": "crowdsecurity",
+      "content": "bmFtZTogY3Jvd2RzZWN1cml0eS9ncmlkZGIKcGFyc2VyczoKICAtIGNyb3dkc2VjdXJpdHkvZ3JpZGRiLWxvZ3MKc2NlbmFyaW9zOgogIC0gY3Jvd2RzZWN1cml0eS9ncmlkZGItYmYKZGVzY3JpcHRpb246ICJncmlkZGIgc3VwcG9ydCA6IGxvZ3MgYW5kIGJydXRlLWZvcmNlIHNjZW5hcmlvcyIKbGFiZWxzOgogIGxhYmVsOiAiR3JpZERCIC0gQnJ1dGVmb3JjZSBQcm90ZWN0aW9uIgphdXRob3I6IGNyb3dkc2VjdXJpdHkKdGFnczoKICAtIHNlY3VyaXR5X2VuZ2luZQogIC0gbGludXgKICAtIGdyaWRkYgogIC0gYnJ1dGVmb3JjZQo=",
+      "description": "griddb support : logs and brute-force scenarios",
+      "labels": {
+        "label": "GridDB - Bruteforce Protection"
+      },
+      "long_description": "IyMgR3JpZERCIGNvbGxlY3Rpb24KCkEgY29sbGVjdGlvbiBmb3IgR3JpZERCIDoKIC0gR3JpZERCIGxvZ3MgcGFyc2VyCiAtIGJydXRlZm9yY2UgZGV0ZWN0aW9uCgojIyBBY3F1aXNpdGlvbiB0ZW1wbGF0ZQoKRXhhbXBsZSBhY3F1aXNpdGlvbiBmb3IgdGhpcyBjb2xsZWN0aW9uIDoKCmBgYHlhbWwKZmlsZW5hbWVzOgogIC0gL3Zhci9saWIvZ3JpZHN0b3JlL2xvZy9ncmlkc3RvcmUtKi5sb2cKbGFiZWxzOgogIHR5cGU6IGdyaWRkYgpgYGAKCm5vdGVzIDoKIC0gIERlcGVuZGluZyBvbiB5b3VyIGluc3RhbGxhdGlvbiwgcGF0aHMgdG8gbG9nIGZpbGVzIG1pZ2h0IGNoYW5nZQogLSAgT25seSByZWxldmFudCBpZiB5b3UgYXJlIG1hbnVhbGx5IGluc3RhbGxpbmcgY29sbGVjdGlvbgo=",
+      "parsers": [
+        "crowdsecurity/griddb-logs"
+      ],
+      "path": "collections/crowdsecurity/griddb.yaml",
+      "scenarios": [
+        "crowdsecurity/griddb-bf"
+      ],
+      "version": "0.1",
+      "versions": {
+        "0.1": {
+          "deprecated": false,
+          "digest": "254a3c2caccb083a07b98d4c1df0b74fd78d073a0b0808f1fe456c9cf2b0c7a3"
+        }
+      }
+    },
     "crowdsecurity/haproxy": {
       "author": "crowdsecurity",
       "collections": [
@@ -17831,6 +17854,22 @@
         "0.5": {
           "deprecated": false,
           "digest": "56ec28d85c75e55af349b8165f2d494534e2f4144f27a985ece316e8ac5303ae"
+        }
+      }
+    },
+    "crowdsecurity/griddb-logs": {
+      "author": "crowdsecurity",
+      "content": "b25zdWNjZXNzOiBuZXh0X3N0YWdlCm5hbWU6IGNyb3dkc2VjdXJpdHkvZ3JpZGRiLWxvZ3MKZGVzY3JpcHRpb246ICJQYXJzZSBHcmlkREIgYXV0aGVudGljYXRpb24gZmFpbHVyZSBsb2dzIgpmaWx0ZXI6ICJldnQuUGFyc2VkLnByb2dyYW0gPT0gJ2dyaWRkYiciCnBhdHRlcm5fc3ludGF4OgogICMgZ3JlZWR5IG9uIHB1cnBvc2U6IHRoZSB1c2VyIG5hbWUgaXMgY2xpZW50IHN1cHBsaWVkLCBzbyB0aGUgbWF0Y2ggbXVzdCBlbmQgYXQgdGhlIGxhc3QgIihVc2VyIGVycm9yLCBzb3VyY2U9IiBvZiB0aGUgbGluZQogIEdSSUREQl9VU0VSOiAiLioiCm5vZGVzOgogIC0gZ3JvazoKICAgICAgcGF0dGVybjogIl4le1RJTUVTVEFNUF9JU084NjAxOnRpbWVzdGFtcH0gJXtOT1RTUEFDRX0gJXtJTlR9IEVSUk9SIFRSQU5TQUNUSU9OX1NFUlZJQ0UgXFxbMTAwMDU6VFhOX0FVVEhfRkFJTEVEXFxdIGludmFsaWQgdXNlciBuYW1lIG9yIHBhc3N3b3JkIFxcKHVzZXIgbmFtZSA9ICV7R1JJRERCX1VTRVI6dXNlcn1cXCkgXFwoVXNlciBlcnJvciwgc291cmNlPVxce2NsaWVudElkPSV7SU5UfSwgYWRkcmVzcz0le0lQOnNvdXJjZV9pcH06JXtJTlR9XFx9LCBldmVudFR5cGU9TE9HSU5cXCgle0lOVH1cXCksIgogICAgICBhcHBseV9vbjogbWVzc2FnZQogICAgICBzdGF0aWNzOgogICAgICAgIC0gbWV0YTogbG9nX3R5cGUKICAgICAgICAgIHZhbHVlOiBncmlkZGJfZmFpbGVkX2F1dGgKICAgICAgICAtIG1ldGE6IHVzZXIKICAgICAgICAgIGV4cHJlc3Npb246IGV2dC5QYXJzZWQudXNlcgogICAgICAgIC0gbWV0YTogc291cmNlX2lwCiAgICAgICAgICBleHByZXNzaW9uOiBldnQuUGFyc2VkLnNvdXJjZV9pcApzdGF0aWNzOgogIC0gbWV0YTogc2VydmljZQogICAgdmFsdWU6IGdyaWRkYgogIC0gdGFyZ2V0OiBldnQuU3RyVGltZQogICAgZXhwcmVzc2lvbjogZXZ0LlBhcnNlZC50aW1lc3RhbXAK",
+      "description": "Parse GridDB authentication failure logs",
+      "labels": null,
+      "long_description": "R3JpZERCIGF1dGhlbnRpY2F0aW9uIGZhaWx1cmUgcGFyc2VyLgoKTWF0Y2hlcyBgVFhOX0FVVEhfRkFJTEVEYCAoZXJyb3IgMTAwMDUpIGxvZ2luIGVycm9ycyBmcm9tIHRoZSBHcmlkREIgZXZlbnQgbG9nIGFuZCBleHRyYWN0cyB0aGUgdGltZXN0YW1wLCB1c2VyIG5hbWUgYW5kIGNsaWVudCBJUC4K",
+      "path": "parsers/s01-parse/crowdsecurity/griddb-logs.yaml",
+      "stage": "s01-parse",
+      "version": "0.1",
+      "versions": {
+        "0.1": {
+          "deprecated": false,
+          "digest": "5b8f85ef7c1844de82c7713da80c6107d0738885a40a780a16789d99ce7dfe8e"
         }
       }
     },
@@ -25035,6 +25074,31 @@
         "0.3": {
           "deprecated": false,
           "digest": "e0945fcf280fc340a3b8a3d1414352845a7e3b8fedefdc8b3fd4fa5d0a0862e8"
+        }
+      }
+    },
+    "crowdsecurity/griddb-bf": {
+      "author": "crowdsecurity",
+      "content": "IyBncmlkZGIgYnJ1dGVmb3JjZQp0eXBlOiBsZWFreQpuYW1lOiBjcm93ZHNlY3VyaXR5L2dyaWRkYi1iZgpkZXNjcmlwdGlvbjogIkRldGVjdCBHcmlkREIgYnJ1dGVmb3JjZSIKZmlsdGVyOiBldnQuTWV0YS5sb2dfdHlwZSA9PSAnZ3JpZGRiX2ZhaWxlZF9hdXRoJwpsZWFrc3BlZWQ6ICIxMHMiCmNhcGFjaXR5OiA1Cmdyb3VwYnk6IGV2dC5NZXRhLnNvdXJjZV9pcApibGFja2hvbGU6IDVtCmxhYmVsczoKICByZW1lZGlhdGlvbjogdHJ1ZQogIHNlcnZpY2U6IGdyaWRkYgogIGNsYXNzaWZpY2F0aW9uOgogICAgLSBhdHRhY2suVDExMTAKICBiZWhhdmlvcjogImRhdGFiYXNlOmJydXRlZm9yY2UiCiAgbGFiZWw6ICJHcmlkREIgQnJ1dGVmb3JjZSIKICBzcG9vZmFibGU6IDAKICBjb25maWRlbmNlOiAzCg==",
+      "description": "Detect GridDB bruteforce",
+      "labels": {
+        "behavior": "database:bruteforce",
+        "classification": [
+          "attack.T1110"
+        ],
+        "confidence": 3,
+        "label": "GridDB Bruteforce",
+        "remediation": true,
+        "service": "griddb",
+        "spoofable": 0
+      },
+      "long_description": "RGV0ZWN0IHNldmVyYWwgZmFpbGVkIEdyaWREQiBhdXRoZW50aWNhdGlvbnMgZnJvbSB0aGUgc2FtZSBJUC4KCmxlYWtzcGVlZCBvZiAxMHMsIGNhcGFjaXR5IG9mIDUK",
+      "path": "scenarios/crowdsecurity/griddb-bf.yaml",
+      "version": "0.1",
+      "versions": {
+        "0.1": {
+          "deprecated": false,
+          "digest": "1d47d3ad52a90a39b0716a8e72cfef7ff857700022ab26b409971a6df9ed3353"
         }
       }
     },
