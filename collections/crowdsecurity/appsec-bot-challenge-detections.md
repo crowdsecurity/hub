@@ -9,6 +9,8 @@ bundles.
  - `appsec-bot-challenge-detect-codecs` — whether a browser's claimed H.264 support holds.
  - `appsec-bot-challenge-detect-headers` — whether `Sec-CH-UA-Platform` agrees with the user agent.
  - `appsec-bot-challenge-detect-form-factor` — whether the input stack matches the device claimed.
+ - `appsec-bot-challenge-detect-workers` — whether a SharedWorker reports the same browser as the page.
+ - `appsec-bot-challenge-detect-api-integrity` — whether native browser APIs were rewritten in JavaScript.
 
 ## Experimental signals
 
