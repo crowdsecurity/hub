@@ -17,6 +17,8 @@ import requests
 import yaml
 from tap import Tap
 
+from cshub import jsonlint
+
 RED = ""
 GREEN = ""
 YELLOW = ""
@@ -827,6 +829,19 @@ class DefaultsParser(Tap):
     pass
 
 
+class CheckJsonParser(Tap):
+    files: list[Path]
+
+    @override
+    def configure(self) -> None:
+        self.add_argument(
+            "files",
+            nargs="*",
+            type=Path,
+            help=f"JSON files to check (default: {' '.join(jsonlint.DEFAULT_GLOBS)})",
+        )
+
+
 class Parser(Tap):
     @override
     def configure(self) -> None:
@@ -834,6 +849,11 @@ class Parser(Tap):
         self.add_subparser("linters", LinterParser, help="Show all the available linters")
         self.add_subparser(
             "check", CheckParser, help="Validate an index file", formatter_class=argparse.ArgumentDefaultsHelpFormatter
+        )
+        self.add_subparser(
+            "check-json",
+            CheckJsonParser,
+            help="Fail on duplicate keys or invalid JSON in data files",
         )
         self.add_subparser(
             "defaults",
@@ -861,12 +881,15 @@ def main():
 
                         # validate an index file
                         hublint check --index .index.json
+
+                        # check data files for duplicate keys
+                        hublint check-json
                         """),
     )
 
     args = parser.parse_args()
 
-    if args.command not in [None, "defaults"]:
+    if args.command not in [None, "defaults", "check-json"]:
         print(f"Using config: {args.config.name}")
         config = read_config(args.config)
         all_linters = list(linters_from_config(config))
@@ -897,6 +920,11 @@ def main():
             quick=args.quick,
         )
         sys.exit(tot_errors > 0)
+    elif args.command == "check-json":
+        files = args.files or jsonlint.default_paths(Path())
+        problems = jsonlint.check_files(files)
+        print(f"Checked {len(files)} JSON files: {problems} problems")
+        sys.exit(problems > 0)
     elif args.command == "defaults":
         print_default_config()
         sys.exit(0)
