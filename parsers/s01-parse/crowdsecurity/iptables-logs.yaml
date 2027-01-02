@@ -2,7 +2,7 @@ onsuccess: next_stage
 #debug: true
 filter: "evt.Parsed.program == 'kernel' and evt.Parsed.message contains 'IN=' and not (evt.Parsed.message contains 'ACCEPT') and not (evt.Parsed.message contains '[UFW AUDIT]' )"
 name: crowdsecurity/iptables-logs
-description: "Parse iptables drop logs"
+description: "Parse iptables/nftables drop logs"
 statics:
   - parsed: unused #this is never used setting to random var
     expression: ParseKV(evt.Parsed.message, evt.Unmarshaled, "iptables")

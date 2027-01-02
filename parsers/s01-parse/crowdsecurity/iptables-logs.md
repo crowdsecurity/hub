@@ -1,4 +1,4 @@
-A parser for iptables `-j LOG` logs :
+A parser for iptables/nftables logs (iptables `-j LOG`, nftables `log`) :
 
  - Only parse kernel messages containing `IN=`
  - Skip lines if decisions is `ACCEPT`
