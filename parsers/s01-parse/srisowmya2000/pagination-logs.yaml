@@ -1,0 +1,40 @@
+name: srisowmya2000/pagination-logs
+description: Parse application pagination events from a dedicated JSON log
+filter: evt.Parsed.program == 'pagination'
+onsuccess: next_stage
+
+nodes:
+  - grok:
+      pattern: '^%{IP:source_ip}$'
+      expression: JsonExtract(evt.Parsed.message, "source_ip")
+
+    statics:
+      - meta: source_ip
+        expression: evt.Parsed.source_ip
+
+      - meta: log_type
+        value: pagination
+
+      - meta: service
+        value: http
+
+      - target: evt.StrTime
+        expression: JsonExtract(evt.Parsed.message, "ts")
+
+      - parsed: host
+        expression: JsonExtract(evt.Parsed.message, "host")
+
+      - parsed: route
+        expression: JsonExtract(evt.Parsed.message, "route")
+
+      - parsed: auth
+        expression: JsonExtract(evt.Parsed.message, "auth")
+
+      - parsed: status
+        expression: JsonExtract(evt.Parsed.message, "status")
+
+      - parsed: page_key
+        expression: JsonExtract(evt.Parsed.message, "page_key")
+
+      - parsed: items
+        expression: JsonExtract(evt.Parsed.message, "items")
