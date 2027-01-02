@@ -2,12 +2,12 @@ name: crowdsecurity/vpatch-env-access
 description: "Detect access to .env files"
 rules:
   - zones:
-    - URI
+      - URI
     transform:
-    - lowercase
+      - lowercase
     match:
-      type: endsWith
-      value: .env
+      type: regex
+      value: '(^|/)([^/]*\.env|\.env\.[^/]+)$'
 labels:
   type: scan
   service: http
@@ -17,5 +17,5 @@ labels:
   intent: malicious
   label: "Environment File - Exposure"
   classification:
-   - attack.T1595
-   - attack.T1190
+    - attack.T1595
+    - attack.T1190
