@@ -3,11 +3,14 @@ name: crowdsecurity/crs-4.31
 seclang_rules:
  - SecRuleEngine On
  - SecRequestBodyAccess On
- - Secrule REQUEST_HEADERS:Content-Type "@rx ^application/x-www-form-urlencoded" "id:300,phase:1,pass,nolog,noauditlog,ctl:requestBodyProcessor=URLENCODED"
- - Secrule REQUEST_HEADERS:Content-Type "@rx ^multipart/form-data" "id:301,phase:1,pass,nolog,noauditlog,ctl:requestBodyProcessor=MULTIPART"
- - Secrule REQUEST_HEADERS:Content-Type "@rx ^application/xml" "id:302,phase:1,pass,nolog,noauditlog,ctl:requestBodyProcessor=XML"
- - Secrule REQUEST_HEADERS:Content-Type "@rx ^application/json" "id:303,phase:1,pass,nolog,noauditlog,ctl:requestBodyProcessor=JSON"
- - Secrule REQUEST_HEADERS:Content-Type "@rx ^text/xml" "id:304,phase:1,pass,nolog,noauditlog,ctl:requestBodyProcessor=XML"
+ - Secrule REQUEST_HEADERS:Content-Type "@rx ^application/x-www-form-urlencoded" "id:300,phase:1,t:none,t:lowercase,pass,nolog,noauditlog,ctl:requestBodyProcessor=URLENCODED"
+ - Secrule REQUEST_HEADERS:Content-Type "@rx ^multipart/form-data" "id:301,phase:1,t:none,t:lowercase,pass,nolog,noauditlog,ctl:requestBodyProcessor=MULTIPART"
+ - Secrule REQUEST_HEADERS:Content-Type "@rx ^application/xml" "id:302,phase:1,t:none,t:lowercase,pass,nolog,noauditlog,ctl:requestBodyProcessor=XML"
+ - Secrule REQUEST_HEADERS:Content-Type "@rx ^(?:application|text)/json" "id:303,phase:1,t:none,t:lowercase,pass,nolog,noauditlog,ctl:requestBodyProcessor=JSON"
+ - Secrule REQUEST_HEADERS:Content-Type "@rx ^text/xml" "id:304,phase:1,t:none,t:lowercase,pass,nolog,noauditlog,ctl:requestBodyProcessor=XML"
+ # RFC 6839 suffixes. Must stay after the exact types: the last matching rule wins, and application/xml+json is JSON.
+ - Secrule REQUEST_HEADERS:Content-Type "@rx ^[^\s;,/]+/[^\s;,/]+\+json(?:[\s;,]|$)" "id:305,phase:1,t:none,t:lowercase,pass,nolog,noauditlog,ctl:requestBodyProcessor=JSON"
+ - Secrule REQUEST_HEADERS:Content-Type "@rx ^[^\s;,/]+/[^\s;,/]+\+xml(?:[\s;,]|$)" "id:306,phase:1,t:none,t:lowercase,pass,nolog,noauditlog,ctl:requestBodyProcessor=XML"
 seclang_files_rules:
  - crs/4.31.0/crs-setup.conf
  - crs-plugins/*/*-config.conf
