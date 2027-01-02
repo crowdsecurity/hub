@@ -35,3 +35,10 @@ query: |
 labels:
   type: navidrome
 ```
+
+Failed logins are tagged `navidrome_failed_auth` for the brute-force
+scenario, whether they come through the web UI (`401` on `/auth/login`,
+subtype `navidrome_failed_ui_auth`) or through the Subsonic API
+(`API: Invalid login`, subtypes `navidrome_subsonic_invalid_user` and
+`navidrome_subsonic_invalid_password`). The attempted username is kept in
+the `username` meta field when Navidrome logs it.

@@ -7,9 +7,21 @@ description: Parses logs from Navidrome
 statics:
   - meta: service
     value: navidrome
+  # Web UI logins fail as a 401 on /auth/login, but Subsonic API clients
+  # never hit that endpoint: Navidrome logs those failures itself as
+  # msg="API: Invalid login" (with error="data not found" for an unknown
+  # user or error="invalid authentication" for a wrong password/token).
+  # Tag both shapes so navidrome-bf covers the API as well as the UI.
+  # The companion "API: Failed response" line for the same attempt is
+  # deliberately not matched, so one attempt is only counted once.
   - meta: log_type
     expression: |
-      evt.Unmarshaled.navidrome.httpStatus == '401' && evt.Unmarshaled.navidrome.msg contains '/auth/login' ? 'navidrome_failed_auth' : ''
+      (evt.Unmarshaled.navidrome.httpStatus == '401' && evt.Unmarshaled.navidrome.msg contains '/auth/login') || evt.Unmarshaled.navidrome.msg == 'API: Invalid login' ? 'navidrome_failed_auth' : ''
+  - meta: log_subtype
+    expression: |
+      evt.Unmarshaled.navidrome.httpStatus == '401' && evt.Unmarshaled.navidrome.msg contains '/auth/login' ? 'navidrome_failed_ui_auth' : evt.Unmarshaled.navidrome.msg == 'API: Invalid login' && evt.Unmarshaled.navidrome.error == 'data not found' ? 'navidrome_subsonic_invalid_user' : evt.Unmarshaled.navidrome.msg == 'API: Invalid login' && evt.Unmarshaled.navidrome.error == 'invalid authentication' ? 'navidrome_subsonic_invalid_password' : evt.Unmarshaled.navidrome.msg == 'API: Invalid login' ? 'navidrome_subsonic_failed_auth' : ''
+  - meta: username
+    expression: evt.Unmarshaled.navidrome.username
   - meta: http_status
     expression: evt.Unmarshaled.navidrome.httpStatus
   - target: evt.StrTime
