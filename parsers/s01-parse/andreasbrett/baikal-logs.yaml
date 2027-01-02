@@ -5,8 +5,9 @@ description: "Parse baikal logs"
 pattern_syntax:
     BAIKAL_FAILED_AUTH: '\[%{HTTPDERROR_DATE:timestamp}\].*\[client %{IP:source_ip}:%{INT:source_port}\] AH01071: Got error ''PHP message: user %{USERNAME:username} authentication failure for Baikal'''
     BAIKAL_FAILED_AUTH_NO_USER: '\[%{HTTPDERROR_DATE:timestamp}\].*\[client %{IP:source_ip}:%{INT:source_port}\] AH01071: Got error ''PHP message: user \(name stripped-out\) authentication failure for Baikal'''
-    # nginx + php-fpm: the PHP message is forwarded in nginx's error log (FastCGI sent in stderr)
-    BAIKAL_NGINX_PREFIX: '^%{NGINXERRTIME:timestamp} \[%{LOGLEVEL}\] %{NONNEGINT}#%{NONNEGINT}: (?:\*%{NONNEGINT} )?FastCGI sent in stderr: "PHP message: user '
+    # nginx + php-fpm: the PHP message is forwarded in nginx's error log (FastCGI sent in stderr).
+    # php-fpm can join several PHP messages in one line ("...; PHP message: ..."), so the login failure may not come first.
+    BAIKAL_NGINX_PREFIX: '^%{NGINXERRTIME:timestamp} \[%{LOGLEVEL}\] %{NONNEGINT}#%{NONNEGINT}: (?:\*%{NONNEGINT} )?FastCGI sent in stderr: "(?:.*; )?PHP message: user '
     BAIKAL_NGINX_SUFFIX: ' authentication failure for Baikal" while [a-z ]+, client: %{IP:source_ip}, server: '
     BAIKAL_NGINX_FAILED_AUTH: '%{BAIKAL_NGINX_PREFIX}%{USERNAME:username}%{BAIKAL_NGINX_SUFFIX}'
     BAIKAL_NGINX_FAILED_AUTH_NO_USER: '%{BAIKAL_NGINX_PREFIX}\(name stripped-out\)%{BAIKAL_NGINX_SUFFIX}'
