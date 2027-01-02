@@ -1,0 +1,14 @@
+name: crowdsecurity/immich-whitelist
+description: "Whitelist known false positives from Immich timeline and album browsing"
+filter: "evt.Meta.service == 'http' && evt.Meta.log_type in ['http_access-log', 'http_error-log']"
+whitelist:
+  reason: "Immich timeline and album browsing"
+  expression:
+    # http-probing: while scrolling the timeline, the Immich web and mobile apps fetch thumbnails of
+    # dozens of distinct assets per second. Missing thumbnails answer with 404 (asset deleted or
+    # purged from the trash) and revoked access answers with 403 (e.g. stopped partner sharing).
+    # Asset IDs are UUIDs, so requests are only whitelisted when they carry a validly shaped one.
+    - evt.Meta.http_verb == 'GET' && evt.Meta.http_status in ['403', '404'] && evt.Meta.http_path matches '^/api/assets/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/thumbnail([?][A-Za-z0-9_=&-]*)?$'
+    # http-crawl-non_statics: album, asset info and original requests end in the UUID itself, which
+    # makes every request of a burst distinct for the scenario (it counts the last path segment).
+    - evt.Meta.http_verb == 'GET' && evt.Meta.http_status in ['200', '304', '403', '404'] && evt.Meta.http_path matches '^/api/(albums|assets)/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}(/original)?([?][A-Za-z0-9_=&-]*)?$'
