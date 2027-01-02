@@ -1,0 +1,15 @@
+type: leaky
+name: SoftStoneDevelop/lms-bf
+description: "Detect LMS bruteforce"
+filter: "evt.Meta.service == 'lms' && evt.Meta.log_type == 'lms_throttling'"
+leakspeed: "2m"
+capacity: 1
+groupby: evt.Meta.source_ip
+blackhole: 5m
+labels:
+  service: lms
+  behavior: "http:bruteforce"
+  classification:
+    - attack.T1110
+  label: "LMS Bruteforce"
+  remediation: true
